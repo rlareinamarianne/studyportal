@@ -618,6 +618,16 @@
     }
   ];
 
+  GS_EX_META.version = '2026.12.27-p0';
+  GS_EX_BANK.forEach((q) => {
+    const isCoreUnitExt = /^EX-U[1-4]$/.test(q.unit);
+    q.grade = q.grade || 'P5';
+    q.term = q.term || 1;
+    q.period = q.period || 'ext';
+    q.curriculumScope = q.curriculumScope || (isCoreUnitExt ? 'p5a_ext' : 'beyond_p5a');
+    q.outOfP5ACore = !isCoreUnitExt;
+  });
+
   global.GS_EX_META = GS_EX_META;
   global.GS_EX_BANK = GS_EX_BANK;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#34404a" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="css/kid-touch.css" />
   <style>
     :root {
       --bg: #f4f5f7;
@@ -238,11 +239,17 @@
     </div>
 
     <div class="grid" id="portalGrid"></div>
+    <div id="milestoneBar" class="kid-milestone-bar" aria-label="成長里程碑"></div>
+    <div id="versionStrip" style="margin-top:12px;font-size:0.78rem;color:#64748b;" aria-label="題庫版本資訊"></div>
 
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/local-logger.js"></script>
+  <script src="js/state-migrator.js"></script>
+  <script src="js/content-governance.js"></script>
+  <script src="js/learning-engine.js"></script>
   <script>
     (function () {
       const SECTIONS = [
@@ -323,8 +330,10 @@
           ready: true,
           color: '#335c81',
           light: '#e0ecf5',
-          storeKey: 'math_review_mistakes_v1',
-          storePath: 'root'
+          storeKeys: [
+            { key: 'math_review_mistakes_v1', path: 'root' },
+            { key: 'math_review_dyn_mistakes_v1', path: 'root' }
+          ]
         },
         {
           id: 'gs_review',
@@ -355,17 +364,20 @@
       let activeFilter = 'all';
 
       function readMistakeCount(sec) {
-        if (!sec.ready || !sec.storeKey) return 0;
-        try {
-          const raw = localStorage.getItem(sec.storeKey);
-          if (!raw) return 0;
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return 0;
-          const obj = sec.storePath === 'root' ? parsed : parsed[sec.storePath];
-          return obj && typeof obj === 'object' ? Object.keys(obj).length : 0;
-        } catch (e) {
-          return 0;
-        }
+        if (!sec.ready) return 0;
+        const sources = sec.storeKeys || (sec.storeKey ? [{ key: sec.storeKey, path: sec.storePath }] : []);
+        return sources.reduce((sum, src) => {
+          try {
+            const raw = localStorage.getItem(src.key);
+            if (!raw) return sum;
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== 'object') return sum;
+            const obj = src.path === 'root' ? parsed : parsed[src.path];
+            if (Array.isArray(obj)) return sum + obj.length;
+            if (obj && typeof obj === 'object') return sum + Object.keys(obj).length;
+          } catch (e) {}
+          return sum;
+        }, 0);
       }
 
       let toastTimer = null;
@@ -381,7 +393,8 @@
         const wrap = document.getElementById('filterPills');
         wrap.innerHTML = FILTERS.map(f => {
           const n = f.id === 'all' ? SECTIONS.length : SECTIONS.filter(s => s.subject === f.id).length;
-          return `<button type="button" class="pill-btn${activeFilter === f.id ? ' active' : ''}" data-filter="${f.id}">${f.label} (${n})</button>`;
+          const isAct = activeFilter === f.id;
+          return `<button type="button" role="tab" aria-selected="${isAct ? 'true' : 'false'}" class="pill-btn${isAct ? ' active' : ''}" data-filter="${f.id}">${f.label} (${n})</button>`;
         }).join('');
         wrap.querySelectorAll('.pill-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -406,16 +419,34 @@
             sumMistakes += readMistakeCount(s);
           }
         });
-        document.getElementById('statusSummary').textContent = `已啟用 ${readyCount} / ${SECTIONS.length} 個版塊`;
+        const dueAll = window.StudyLearning ? window.StudyLearning.getDueReviews() : [];
+        document.getElementById('statusSummary').textContent = `已啟用 ${readyCount} / ${SECTIONS.length} 個版塊` + (dueAll.length > 0 ? ` · 到期複習 ${dueAll.length} 題` : '');
         document.getElementById('totalMistakes').textContent = sumMistakes > 0
           ? `錯題總計：${sumMistakes}`
           : '';
 
+        const msBar = document.getElementById('milestoneBar');
+        if (msBar && window.StudyLearning) {
+          const ms = window.StudyLearning.computeFairMilestones();
+          msBar.innerHTML = ms.badges.map(b =>
+            `<span class="kid-milestone-chip${b.unlocked ? ' unlocked' : ''}" title="${b.desc}">${b.title} ${b.progress}</span>`
+          ).join('');
+        }
+        const vStrip = document.getElementById('versionStrip');
+        if (vStrip && window.StudyMigrator && window.StudyMigrator.CONTENT_CHANGELOG.length) {
+          const latest = window.StudyMigrator.CONTENT_CHANGELOG[0];
+          vStrip.textContent = `版本 ${latest.version}`;
+        }
+
         grid.innerHTML = list.map(s => {
           const m = readMistakeCount(s);
+          const dueSubj = (window.StudyLearning && !s.id.includes('dictation'))
+            ? window.StudyLearning.getDueReviews(s.subject).length
+            : 0;
           const styleAttr = `--subj-color:${s.color};--subj-light:${s.light};`;
           const badge = s.ready ? '' : `<span class="state-badge pending">即將推出</span>`;
           const wrongPill = (s.ready && m > 0) ? `<span class="mini-pill has-wrong">錯題 ${m}</span>` : '';
+          const duePill = (s.ready && dueSubj > 0) ? `<span class="mini-pill" style="background:var(--subj-light);color:var(--subj-color);">到期 ${dueSubj}</span>` : '';
           const countPill = s.ready ? `<span class="mini-pill">${s.countLabel}</span>` : '';
           const btnHtml = s.ready
             ? `<a class="open-btn" href="${s.file}" data-file="${s.file}" data-title="${s.title}">進入 →</a>`
@@ -435,6 +466,7 @@
                 <div class="meta-tags">
                   ${countPill}
                   ${wrongPill}
+                  ${duePill}
                 </div>
                 ${btnHtml}
               </div>

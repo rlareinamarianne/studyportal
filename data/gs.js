@@ -6,7 +6,7 @@
   'use strict';
 
   const GS_META = {
-    version: '2026.12.25-core',
+    version: '2026.12.27-p0',
     gradeLabel: '常識科',
     gradeLabels: { P5: '五年級', P6: '六年級' },
     termLabels: { 1: '上學期', 2: '下學期' },
@@ -56,7 +56,11 @@
       MC: '單選題',
       OR: '順序排列',
       TF: '判斷／改錯',
-      SA: '情境／簡答'
+      SA: '情境／簡答',
+      DG: '看圖填圖',
+      TF_FIX: '是非改錯',
+      IJ: '看圖判斷',
+      IO: '看圖排序'
     },
     errataNotes: [
       '受孕排序（T1）：依課本 p.9 修正為「相遇 → 包圍 → 結合 → 著床」。',

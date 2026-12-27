@@ -1,0 +1,715 @@
+/* css/kid-touch.css — 統一視覺設計語言、矩形圓角按鈕、科目主題色繼承、防誤觸與無障礙基準
+ * 原則：簡潔、清晰、友好；所有色彩繼承各頁 :root 科目主題色（--primary / --primary-light / --bg / --card / --border / --text / --muted）。
+ */
+
+/* ==================== 1. 觸控防誤觸與閱讀基準 ==================== */
+input[type="text"],
+input[type="search"],
+input[type="password"],
+select,
+textarea {
+  font-size: 16px !important;
+  border-radius: 8px;
+}
+
+.tab-btn,
+.opt-btn,
+.option-btn,
+.mc-opt,
+.mc-btn,
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.open-btn,
+.tf-btn,
+.tf-fix-btn,
+.cls-btn,
+.pill-btn,
+.home-back-btn,
+.sound-toggle-btn,
+.kid-path-go,
+.kid-kp-btn,
+.kid-modal-btn {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.btn-sm,
+.tool-btn,
+.sp-mini-btn,
+.cat-pill,
+.seg-btn,
+.mode-pill,
+.ex-pill,
+.ex-toggle-btn,
+.voice-btn,
+.chk-pill,
+.kid-f-tab {
+  min-height: 38px;
+  touch-action: manipulation;
+}
+
+/* 放大中文改錯字格與數學草稿紙色票 */
+.typo-char {
+  min-width: 40px !important;
+  height: 44px !important;
+  font-size: 1.15rem !important;
+  border-radius: 8px !important;
+}
+.sp-swatch {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+}
+
+/* 題幹護眼閱讀比例 */
+.q-prompt {
+  font-size: clamp(1.06rem, 2.2vw, 1.2rem);
+  line-height: 1.8;
+  letter-spacing: 0.015em;
+}
+
+/* ==================== 2. 統一按鈕形狀：矩形圓角（取代膠囊 999px） ==================== */
+button,
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.open-btn,
+.opt-btn,
+.option-btn,
+.mc-opt,
+.mc-btn,
+.tf-btn,
+.tf-fix-btn,
+.cls-btn,
+.kid-path-go,
+.kid-kp-btn,
+.kid-modal-btn {
+  border-radius: 10px !important;
+}
+
+.tab-btn,
+.pill-btn,
+.ex-toggle-btn,
+.ex-pill,
+.voice-toggle,
+.voice-seg,
+.voice-btn,
+.cat-pill,
+.mode-pill,
+.chk-pill,
+.seg-btn,
+.tool-btn,
+.btn-sm,
+.home-back-btn,
+.sound-toggle-btn,
+.kid-hint-btn,
+.kid-f-tab,
+.gs-dot-btn,
+.wb-chip,
+.word-chip,
+.tf-fix-corr-chip {
+  border-radius: 8px !important;
+}
+
+/* 小型資訊標籤亦採柔和微圓角矩形，維持整體幾何一致 */
+.pill,
+.tag,
+.mini-pill,
+.streak-pill,
+.streak-badge,
+.acc-pill,
+.unit-acc,
+.unit-acc-badge,
+.reason-pill,
+.kid-qmeta-pill,
+.kid-kp-pill,
+.kid-path-due,
+.kid-milestone-chip {
+  border-radius: 6px !important;
+}
+
+/* ==================== 3. 統一六大核心子頁元件設計語言 ==================== */
+
+/* 3.1 頂欄、返回按鈕、音效按鈕 */
+.topbar {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #d8dfe6);
+  border-radius: 14px;
+}
+.home-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  background: var(--bg-soft, #eef2f6);
+  color: var(--text, #1e293b);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid var(--border, #cbd5e1);
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.home-back-btn:hover {
+  background: var(--primary-light, #e2e8f0);
+  border-color: var(--primary, #34404a);
+  color: var(--primary-dark, #1e293b);
+}
+.sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--card, #ffffff);
+  color: var(--text, #334155);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sound-toggle-btn:hover {
+  background: var(--bg-soft, #f1f5f9);
+  border-color: var(--primary, #34404a);
+}
+
+/* 3.2 進度顯示（中性軌道 + 科目主題色進度條） */
+.progress-track,
+.progress-bar {
+  height: 8px;
+  border-radius: 6px !important;
+  background: var(--bg-soft, #e6ebf0);
+  overflow: hidden;
+}
+.progress-fill {
+  background: var(--primary, #335c81);
+  border-radius: 6px;
+}
+
+/* 3.3 選項按鈕與選中態（沿用科目主題色） */
+.opt-btn,
+.option-btn,
+.mc-opt {
+  border-width: 1.5px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.opt-btn.selected,
+.option-btn.selected,
+.mc-opt.selected {
+  border-color: var(--primary, #335c81) !important;
+  background: var(--primary-light, #e0ecf5) !important;
+  color: var(--primary-dark, #1e293b) !important;
+  box-shadow: inset 0 0 0 1px var(--primary, #335c81);
+}
+
+/* 3.4 解析／回饋區塊（簡潔、柔和狀態色條） */
+.feedback,
+.feedback-box {
+  border-radius: 10px !important;
+  padding: 12px 14px;
+  line-height: 1.65;
+  border-left-width: 4px;
+}
+
+/* 3.5 主按鈕與下一題按鈕（一致矩形圓角 + 科目主題色） */
+.btn-primary,
+#btnNext,
+#nextBtn,
+#btnSubmitMc {
+  background-color: var(--primary, #335c81);
+  border-color: var(--primary, #335c81);
+  color: #ffffff;
+  font-weight: 700;
+}
+.btn-primary:hover:not(:disabled),
+#btnNext:hover:not(:disabled),
+#nextBtn:hover:not(:disabled),
+#btnSubmitMc:hover:not(:disabled) {
+  background-color: var(--primary-dark, #23415c);
+  border-color: var(--primary-dark, #23415c);
+}
+
+/* ==================== 4. 提示區、篩選與彈窗（全部沿用主題色與中性灰） ==================== */
+.kid-hint-box {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-soft, #f5f7f9);
+  border: 1px solid var(--border, #d4dce4);
+  border-left: 4px solid var(--primary, #335c81);
+  color: var(--text, #1e293b);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.kid-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--card, #ffffff);
+  color: var(--primary-dark, #1e293b);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kid-hint-btn:hover:not(:disabled) {
+  background: var(--primary-light, #e8eef4);
+  border-color: var(--primary, #335c81);
+}
+.kid-hint-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.mistake-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.reason-select {
+  min-height: 38px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--card, #ffffff);
+  color: var(--text, #334155);
+  font-size: 14px !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reason-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--primary-light, #eef2f6);
+  color: var(--primary-dark, #334155);
+}
+
+/* 二次確認與公式錦囊彈窗 */
+.kid-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.kid-modal-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #d8dfe6);
+  border-radius: 14px;
+  max-width: 400px;
+  width: 100%;
+  padding: 20px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  font-family: inherit;
+}
+.kid-modal-title {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: var(--text, #1e293b);
+}
+.kid-modal-msg {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  color: var(--muted, #475569);
+  line-height: 1.6;
+}
+.kid-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.kid-modal-btn {
+  padding: 0 18px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kid-modal-btn.cancel {
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--card, #ffffff);
+  color: var(--text, #334155);
+}
+.kid-modal-btn.ok {
+  border: none;
+  background: var(--primary, #335c81);
+  color: #ffffff;
+}
+.kid-modal-btn.ok.danger {
+  background: #b43c32;
+}
+
+/* 公式錦囊彈窗 */
+.kid-formula-card {
+  max-width: 560px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+.kid-formula-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.kid-formula-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--text, #1e293b);
+}
+.kid-formula-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.kid-f-tab {
+  padding: 0 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--bg-soft, #f8fafc);
+  color: var(--text, #334155);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kid-f-tab.active {
+  background: var(--primary, #335c81);
+  border-color: var(--primary, #335c81);
+  color: #ffffff;
+}
+.kid-formula-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kid-f-card {
+  background: var(--bg-soft, #f8fafc);
+  border: 1px solid var(--border, #d4dee8);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.kid-f-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  color: var(--primary-dark, #23415c);
+}
+.kid-f-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--text, #334155);
+  line-height: 1.6;
+}
+
+/* 常識科逐題模式導航列 */
+.gs-single-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #d2dfd3);
+  border-radius: 12px;
+}
+.gs-dot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.gs-dot-btn {
+  min-width: 36px;
+  height: 36px;
+  border: 1px solid var(--border, #cbd5dc);
+  background: var(--card, #ffffff);
+  color: var(--text, #223027);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gs-dot-btn.done {
+  background: var(--primary-light, #dce8db);
+  border-color: var(--primary, #456850);
+  color: var(--primary-dark, #2f4b38);
+}
+.gs-dot-btn.current {
+  background: var(--primary, #456850);
+  border-color: var(--primary, #456850);
+  color: #ffffff;
+}
+
+/* ==================== 5. 精簡學習路徑推薦條與錯題歸類（沿用科目色、無漸層無雜訊） ==================== */
+.kid-path-box {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #d8dfe6);
+  border-left: 4px solid var(--primary, #335c81);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 14px;
+}
+.kid-path-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.kid-path-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary-dark, #1e293b);
+}
+.kid-path-due {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--primary-light, #e8eef4);
+  color: var(--primary-dark, #1e293b);
+}
+.kid-path-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+.kid-path-item {
+  background: var(--bg-soft, #f6f8fa);
+  border: 1px solid var(--border, #dde4ec);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kid-path-info {
+  min-width: 0;
+  flex: 1;
+}
+.kid-path-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-dark, #334155);
+  margin-bottom: 2px;
+}
+.kid-path-reason {
+  font-size: 0.85rem;
+  color: var(--muted, #475569);
+  line-height: 1.45;
+}
+.kid-path-go {
+  flex-shrink: 0;
+  padding: 0 14px;
+  border: none;
+  background: var(--primary, #335c81);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.kid-path-go:hover {
+  background: var(--primary-dark, #23415c);
+}
+
+/* 錯題知識點自動歸類（精簡版） */
+.kid-kp-clusters {
+  background: var(--bg-soft, #f6f8fa);
+  border: 1px solid var(--border, #d8dfe6);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.kid-kp-clusters-head {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text, #1e293b);
+  margin-bottom: 8px;
+}
+.kid-kp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+}
+.kid-kp-card {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #dde4ec);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kid-kp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text, #1e293b);
+}
+.kid-kp-advice {
+  font-size: 0.82rem;
+  color: var(--muted, #475569);
+  line-height: 1.45;
+}
+.kid-kp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.74rem;
+}
+.kid-kp-pill {
+  padding: 2px 7px;
+  background: var(--bg-soft, #eef2f6);
+  color: var(--primary-dark, #334155);
+  font-weight: 700;
+}
+.kid-kp-pill.due {
+  background: var(--primary-light, #e0ecf5);
+  color: var(--primary-dark, #1e293b);
+}
+.kid-kp-btn {
+  align-self: flex-start;
+  padding: 0 12px;
+  border: 1px solid var(--primary, #335c81);
+  background: var(--card, #ffffff);
+  color: var(--primary-dark, #23415c);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kid-kp-btn:hover {
+  background: var(--primary-light, #e0ecf5);
+}
+
+/* 首頁成長里程碑（簡潔中性圓角矩形） */
+.kid-milestone-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.kid-milestone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border, #dde2e7);
+  background: var(--card, #ffffff);
+  color: var(--muted, #5e6a75);
+}
+.kid-milestone-chip.unlocked {
+  background: var(--bg-soft, #eaecef);
+  border-color: var(--primary, #34404a);
+  color: var(--text, #1f262c);
+}
+
+/* 題目頁極簡知識點／難度標籤（中性柔和，不搶題幹焦點） */
+.kid-qmeta-strip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kid-qmeta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-soft, #eef2f6);
+  color: var(--text, #334155);
+  border: 1px solid var(--border, #d8dfe6);
+}
+.kid-qmeta-pill.diff-L1,
+.kid-qmeta-pill.diff-L2,
+.kid-qmeta-pill.diff-L3 {
+  background: var(--primary-light, #e6eef5);
+  color: var(--primary-dark, #1e293b);
+  border-color: transparent;
+}
+.kid-qmeta-pill.scope-ext {
+  background: var(--card, #ffffff);
+  color: var(--muted, #556270);
+  border-color: var(--border, #cbd5e1);
+}
+
+/* ==================== 6. 無障礙：跳過導航、焦點可見、減動效 ==================== */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--primary-dark, #1e293b);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 3px solid var(--primary, #335c81) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .skip-link,
+  .home-back-btn,
+  .sound-toggle-btn,
+  .kid-hint-btn,
+  .kid-hint-box,
+  .gs-single-nav,
+  .kid-modal-backdrop,
+  .kid-path-box,
+  .kid-kp-clusters,
+  .kid-milestone-bar {
+    display: none !important;
+  }
+}

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>中文科默書</title>
+  <link rel="stylesheet" href="css/kid-touch.css" />
   <style>
     :root {
       --bg: #f3f3f7;
@@ -35,13 +36,13 @@
 
     /* Topbar */
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      max-width: 960px; margin: 14px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
     }
     .topbar-inner {
-      max-width: 960px; margin: 0 auto;
       padding: 10px 16px;
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; flex-wrap: wrap;
@@ -619,7 +620,10 @@
     <div class="modal-card">
       <h3 id="pinModalTitle">家長解鎖核對</h3>
       <p class="modal-desc" id="pinModalDesc">請輸入家長 PIN（預設 1234）以解鎖標準答案。</p>
-      <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" placeholder="••••" />
+      <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" placeholder="••••" autocomplete="off" />
+      <div id="pinChangeWrap" class="hidden" style="margin-top:8px;">
+        <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinNewInput" placeholder="輸入新 PIN（4–8 位數字）" autocomplete="off" style="font-size:1rem;letter-spacing:0.15em;" />
+      </div>
       <div class="pin-err" id="pinErr"></div>
       <div class="modal-actions">
         <button class="btn" id="pinCancelBtn" type="button">取消</button>
@@ -632,6 +636,10 @@
   <div id="printSheet"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/local-logger.js"></script>
+  <script src="js/state-migrator.js"></script>
+  <script src="js/content-governance.js"></script>
+  <script src="js/kid-ux.js"></script>
   <script src="data/chi_dictation.js"></script>
   <script>
     (function () {
@@ -646,7 +654,7 @@
       const $ = (id) => document.getElementById(id);
       const escapeHtml = (s) => String(s || '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const stripMarkup = (s) => String(s || '').replace(/__/g, '');
       const renderAnnotatedHtml = (s) => escapeHtml(s).replace(/__(.+?)__/g, '<span class="proper-name">$1</span>');
       const renderPassageHtml = (raw) => String(raw || '').split(/\n+/).map(p => p.trim()).filter(Boolean)
@@ -855,6 +863,9 @@
       }
 
       /* ===== Tabs ===== */
+      function isDictating() {
+        return !$('stageCard').classList.contains('hidden');
+      }
       function switchTab(tab) {
         stopAudio();
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -862,7 +873,15 @@
         if (tab === 'mistakes') renderMistakes();
         if (tab === 'bank') renderBank();
       }
-      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+        const target = b.dataset.tab;
+        if (target !== 'dictate' && isDictating()) {
+          openPinModal('unlock', () => switchTab(target));
+          showToast('默書進行中，查看詞庫或錯題本需先輸入家長 PIN');
+          return;
+        }
+        switchTab(target);
+      }));
 
       /* ===== Voice Buttons Sync ===== */
       function syncLangButtons() {
@@ -993,7 +1012,11 @@
         state.autoSec = parseInt(e.target.value, 10) || 0; saveState();
         if (state.autoSec === 0) { clearTimers(); setAutoStatus(''); }
       });
-      $('resetStatsBtn').addEventListener('click', () => {
+      $('resetStatsBtn').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({ title: '重設單元統計？', message: '確定要重設單元默書正確率嗎？錯題本內容會保留。', confirmText: '確定重設' });
+          if (!ok) return;
+        }
         state.unitStats = {};
         saveState(); renderSetup();
         showToast('已重設單元統計（錯題本已保留）');
@@ -1077,27 +1100,36 @@
         if (session.idx >= session.items.length - 1) return;
         stopAudio(); session.idx++; renderStage();
       });
-      $('quitBtn').addEventListener('click', () => {
+      $('quitBtn').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({ title: '返回默書設定？', message: '確定要結束目前的默書進度並返回設定頁嗎？', confirmText: '返回設定', cancelText: '繼續默書' });
+          if (!ok) return;
+        }
         stopAudio();
         $('stageCard').classList.add('hidden');
         $('setupCard').classList.remove('hidden');
         renderSetup();
       });
 
-      /* ===== Parent PIN Modal ===== */
+      /* ===== Parent PIN Modal (Verified Current PIN Required, Never Leaks PIN) ===== */
       let pinCallback = null;
       let pinMode = 'unlock';
       function openPinModal(mode, onSuccess) {
         pinMode = mode;
         pinCallback = onSuccess;
         $('pinInput').value = '';
+        if ($('pinNewInput')) $('pinNewInput').value = '';
         $('pinErr').textContent = '';
         if (mode === 'change') {
-          $('pinModalTitle').textContent = '設定家長解鎖 PIN';
-          $('pinModalDesc').textContent = '請輸入新的 4–8 位數字 PIN（目前預設：' + (state.parentPin || '1234') + '）。';
+          $('pinModalTitle').textContent = '變更家長解鎖 PIN';
+          $('pinModalDesc').textContent = '請先輸入目前的家長 PIN（初次預設 1234），再設定新的 4–8 位數字 PIN。';
+          if ($('pinChangeWrap')) $('pinChangeWrap').classList.remove('hidden');
+          $('pinSubmitBtn').textContent = '儲存新 PIN';
         } else {
           $('pinModalTitle').textContent = '家長解鎖核對';
-          $('pinModalDesc').textContent = '請輸入家長 PIN（預設 1234）以解鎖標準答案。';
+          $('pinModalDesc').textContent = '請輸入家長 PIN（初次預設 1234）以解鎖標準答案。';
+          if ($('pinChangeWrap')) $('pinChangeWrap').classList.add('hidden');
+          $('pinSubmitBtn').textContent = '解鎖';
         }
         $('pinModal').classList.remove('hidden');
         setTimeout(() => $('pinInput').focus(), 60);
@@ -1109,19 +1141,21 @@
       $('pinSettingBtn').addEventListener('click', () => openPinModal('change'));
       $('pinCancelBtn').addEventListener('click', closePinModal);
       $('pinSubmitBtn').addEventListener('click', () => {
+        const curPin = String(state.parentPin || '1234');
         const val = ($('pinInput').value || '').trim();
-        if (pinMode === 'change') {
-          if (!/^\d{4,8}$/.test(val)) {
-            $('pinErr').textContent = '請輸入 4–8 位純數字。';
-            return;
-          }
-          state.parentPin = val; saveState();
-          closePinModal();
-          showToast('已更新家長解鎖 PIN');
+        if (val !== curPin) {
+          $('pinErr').textContent = '目前的家長 PIN 不正確，請再試一次。';
           return;
         }
-        if (val !== (state.parentPin || '1234')) {
-          $('pinErr').textContent = 'PIN 不正確，請再試一次。';
+        if (pinMode === 'change') {
+          const nw = ($('pinNewInput') ? $('pinNewInput').value : '').trim();
+          if (!/^\d{4,8}$/.test(nw)) {
+            $('pinErr').textContent = '新 PIN 請輸入 4–8 位純數字。';
+            return;
+          }
+          state.parentPin = nw; saveState();
+          closePinModal();
+          showToast('已安全更新家長解鎖 PIN');
           return;
         }
         const cb = pinCallback;
@@ -1129,6 +1163,7 @@
         if (cb) cb();
       });
       $('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('pinSubmitBtn').click(); });
+      if ($('pinNewInput')) $('pinNewInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('pinSubmitBtn').click(); });
 
       $('finishBtn').addEventListener('click', () => {
         stopAudio();
@@ -1233,6 +1268,12 @@
         saveState();
         $('mistakeBadge').textContent = Object.keys(state.mistakes).length;
         renderReview();
+        const okN = vocabItems.length - session.wrongSet.size;
+        const pct = vocabItems.length ? Math.round((okN / vocabItems.length) * 100) : 100;
+        if (window.KidUX && pct >= 80) {
+          window.KidUX.Sound.celebrate();
+          window.KidUX.burstStars($('reviewSummary'));
+        }
         showToast(cleared > 0 ? `已儲存，並攻克移出 ${cleared} 個錯詞！` : '已儲存本次核對並更新錯題本');
       });
 
@@ -1287,7 +1328,12 @@
         switchTab('dictate');
         startSession(list, 'mistakes');
       });
-      $('mistakeClearBtn').addEventListener('click', () => {
+      $('mistakeClearBtn').addEventListener('click', async () => {
+        if (!Object.keys(state.mistakes).length) return;
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({ title: '清空中文默書錯題本？', message: '確定要清空所有錯詞紀錄嗎？清空後無法復原。', confirmText: '確定清空', danger: true });
+          if (!ok) return;
+        }
         state.mistakes = {}; saveState(); renderMistakes(); renderSetup();
         showToast('已清空錯題本');
       });
@@ -1387,6 +1433,12 @@
       $('reviewPrintBtn').addEventListener('click', () => buildPrint(session.items));
 
       /* ===== Init ===== */
+      if (window.KidUX) {
+        window.KidUX.injectTopbarControls({
+          lang: 'zh',
+          hasUnsavedQuiz: isDictating
+        });
+      }
       initBankFilters();
       renderSetup();
       updateVoiceStatus();

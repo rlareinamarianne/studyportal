@@ -6,7 +6,7 @@
   'use strict';
 
   const MATH_META = {
-    version: '2026.12.26-core',
+    version: '2026.12.27-p0',
     subjectLabel: '數學科',
     termLabels: { 1: '上學期', 2: '下學期' },
     periodLabels: { 1: '第一段', 2: '第二段' },
@@ -77,7 +77,8 @@
       GEO: '幾何圖形',
       WP: '應用題',
       MC: '選擇題',
-      TF: '判斷題'
+      TF: '判斷題',
+      DEC: '小數計算'
     }
   };
 
@@ -399,7 +400,7 @@
     {"id": "M5A-U2-X1", "scope": "core", "unit": "U2", "topic": "L4", "type": "CAL", "diff": "L1", "prompt": "計算：2.4 × 0.5", "answer": "1.2", "errorHint": "24 × 5 = 120，共有 2 位小數，得 1.2。", "source": "核心擴充題庫（U2）"},
     {"id": "M5A-U2-X2", "scope": "core", "unit": "U2", "topic": "L8", "type": "CAL", "diff": "L2", "prompt": "計算：7.2 ÷ 0.8", "answer": "9", "errorHint": "同乘 10 變成 72 ÷ 8 = 9。", "source": "核心擴充題庫（U2）"},
     {"id": "M5A-U2-X3", "scope": "core", "unit": "U2", "topic": "L6", "type": "CAL", "diff": "L3", "prompt": "利用分配律簡算：4.35 × 0.25 − 0.35 × 0.25", "answer": "1", "errorHint": "(4.35 − 0.35) × 0.25 = 4 × 0.25 = 1。", "source": "核心擴充題庫（U2）"},
-    {"id": "M5A-U2-X4", "scope": "core", "unit": "U2", "topic": "L9", "type": "DEC", "diff": "L3", "prompt": "將 3.497 四捨五入取至小數點後 2 位（須保留末尾 0）。", "answer": "3.50", "errorHint": "千分位是 7 進位，結果寫足 2 位小數為 3.50。", "source": "核心擴充題庫（U2）", "strictZeros": true},
+    {"id": "M5A-U2-X4", "scope": "core", "unit": "U2", "topic": "L9", "type": "RND", "diff": "L3", "prompt": "將 3.497 四捨五入取至小數點後 2 位（須保留末尾 0）。", "answer": "3.50", "errorHint": "千分位是 7 進位，結果寫足 2 位小數為 3.50。", "source": "核心擴充題庫（U2）", "strictZeros": true},
     {"id": "M5A-U3-X01", "scope": "core", "unit": "U3", "topic": "L10", "type": "ALG", "diff": "L1", "prompt": "每支鉛筆售 a 元，買 6 支共需多少元？（用代數式表示）", "answer": "6a", "errorHint": "單價 × 數量 = 6a 元。", "source": "核心擴充題庫（U3）", "aliases": ["6*a"]},
     {"id": "M5A-U3-X02", "scope": "core", "unit": "U3", "topic": "L10", "type": "ALG", "diff": "L1", "prompt": "小朗今年 y 歲，5 年後他多少歲？（用代數式表示）", "answer": "y+5", "errorHint": "今年 y 歲，5 年後加 5，即 y + 5。", "source": "核心擴充題庫（U3）", "aliases": ["5+y"]},
     {"id": "M5A-U3-X03", "scope": "core", "unit": "U3", "topic": "L10", "type": "ALG", "diff": "L1", "prompt": "一盒曲奇有 n 塊，吃去 9 塊後還剩多少塊？（用代數式表示）", "answer": "n-9", "errorHint": "原有 n 塊減去 9 塊，即 n − 9。", "source": "核心擴充題庫（U3）"},

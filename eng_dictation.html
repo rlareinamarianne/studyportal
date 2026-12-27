@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>English Dictation</title>
+  <link rel="stylesheet" href="css/kid-touch.css" />
   <style>
     :root {
       --bg: #f3f6f7;
@@ -657,6 +658,10 @@
   <div id="printSheet"></div>
   <div class="toast" id="toast"></div>
 
+  <script src="js/local-logger.js"></script>
+  <script src="js/state-migrator.js"></script>
+  <script src="js/content-governance.js"></script>
+  <script src="js/kid-ux.js"></script>
   <script src="data/eng_dictation.js"></script>
   <script>
     (function () {
@@ -881,24 +886,30 @@
           setAutoStatus('All items read! Tap "Finish & Self-Check" to check answers.', true);
           return;
         }
+        const seq = session.seq;
         session.cdLeft = sec;
         setAutoStatus(`Next item (#${session.idx + 2}) in ${session.cdLeft}s...`, false);
+        // 僅由 cdTimer 單一驅動倒數與跳題，確保按 Pause 時徹底暫停不會誤跳下一題
         session.cdTimer = setInterval(() => {
-          if (session.paused) return;
+          if (seq !== session.seq || session.paused) return;
           session.cdLeft = Math.max(0, session.cdLeft - 1);
-          if (session.cdLeft > 0) setAutoStatus(`Next item (#${session.idx + 2}) in ${session.cdLeft}s...`, false);
-        }, 1000);
-        session.autoTimer = setTimeout(() => {
-          clearTimers();
-          if (session.idx < session.items.length - 1) {
-            session.idx++;
-            renderStage();
-            readCurrent();
+          if (session.cdLeft <= 0) {
+            clearTimers();
+            if (session.idx < session.items.length - 1) {
+              session.idx++;
+              renderStage();
+              readCurrent();
+            }
+          } else {
+            setAutoStatus(`Next item (#${session.idx + 2}) in ${session.cdLeft}s...`, false);
           }
-        }, sec * 1000);
+        }, 1000);
       }
 
       /* ===== Tabs ===== */
+      function isDictating() {
+        return !$('stageCard').classList.contains('hidden');
+      }
       function switchTab(tab) {
         stopAudio();
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -908,7 +919,15 @@
         if (tab === 'mistakes') renderMistakes();
         if (tab === 'bank') renderBank();
       }
-      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+        const target = b.dataset.tab;
+        if (target !== 'dictate' && isDictating()) {
+          openPinModal('unlock', () => switchTab(target));
+          showToast('Parent PIN required to view Bank or Mistakes during dictation');
+          return;
+        }
+        switchTab(target);
+      }));
 
       /* ===== Setup Render ===== */
       function renderSetup() {
@@ -1007,7 +1026,16 @@
         saveState(); renderSetup();
       });
       $('shuffleCheck').addEventListener('change', (e) => { state.shuffle = e.target.checked; saveState(); });
-      $('resetStatsBtn').addEventListener('click', () => {
+      $('resetStatsBtn').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            lang: 'en',
+            title: 'Reset Stats?',
+            message: 'Reset chapter dictation stats? Your Mistakes Bank will be kept.',
+            confirmText: 'Reset'
+          });
+          if (!ok) return;
+        }
         state.unitStats = {};
         saveState();
         renderSetup();
@@ -1083,7 +1111,12 @@
         $('nextBtn').disabled = session.idx >= session.items.length - 1;
       }
 
-      $('startBtn').addEventListener('click', () => startSession(getItems(state.selectedUnits, state.activeCat), 'normal'));
+      $('startBtn').addEventListener('click', () => {
+        const pv = $('periodSelect').value || 'all';
+        const visUnits = UNIT_ORDER.filter(u => pv === '1' ? (LESSONS[u] || {}).stage === 's1' : (pv === '2' ? (LESSONS[u] || {}).stage === 's2' : true));
+        const activeUnits = state.selectedUnits.filter(u => visUnits.includes(u));
+        startSession(getItems(activeUnits, state.activeCat), 'normal');
+      });
       $('redoMistakesBtn').addEventListener('click', () => {
         const list = Object.values(state.mistakes).map(m => m.item);
         if (!list.length) { showToast('No mistakes yet!'); return; }
@@ -1091,7 +1124,17 @@
       });
       $('mistakeStartBtn').addEventListener('click', () => $('redoMistakesBtn').click());
       $('reviewWrongBtn').addEventListener('click', () => $('redoMistakesBtn').click());
-      $('quitBtn').addEventListener('click', () => {
+      $('quitBtn').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            lang: 'en',
+            title: 'Exit Dictation?',
+            message: 'Return to setup and stop the current dictation session?',
+            confirmText: 'Exit',
+            cancelText: 'Continue'
+          });
+          if (!ok) return;
+        }
         stopAudio();
         $('stageCard').classList.add('hidden');
         $('setupCard').classList.remove('hidden');
@@ -1116,8 +1159,10 @@
 
       /* ===== Parent PIN Unlock Modal ===== */
       let pinMode = 'unlock'; // 'unlock' | 'change'
-      function openPinModal(mode) {
+      let pinCallback = null;
+      function openPinModal(mode, onSuccess) {
         pinMode = mode;
+        pinCallback = onSuccess || null;
         $('pinErr').textContent = '';
         $('pinInput').value = '';
         $('pinNewInput').value = '';
@@ -1135,7 +1180,7 @@
         $('pinModal').classList.remove('hidden');
         setTimeout(() => { try { $('pinInput').focus(); } catch (e) {} }, 50);
       }
-      function closePinModal() { $('pinModal').classList.add('hidden'); }
+      function closePinModal() { $('pinModal').classList.add('hidden'); pinCallback = null; }
       function submitPin() {
         const entered = $('pinInput').value.trim();
         if (entered !== String(state.parentPin || '1234')) {
@@ -1154,8 +1199,13 @@
           showToast('Parent PIN updated');
           return;
         }
+        const cb = pinCallback;
         closePinModal();
         stopAudio();
+        if (cb) {
+          cb();
+          return;
+        }
         $('stageCard').classList.add('hidden');
         $('reviewCard').classList.remove('hidden');
         renderReview();
@@ -1247,6 +1297,10 @@
         $('reviewWrongBtn').classList.toggle('hidden', Object.keys(state.mistakes).length === 0);
         renderReview();
         renderSetup();
+        if (window.KidUX && pct >= 80) {
+          window.KidUX.Sound.celebrate();
+          window.KidUX.burstStars($('summaryBox'));
+        }
         showToast(`Saved (${pct}%)`);
       });
 
@@ -1299,8 +1353,18 @@
           showToast('Removed from Mistakes');
         }));
       }
-      $('mistakeClearBtn').addEventListener('click', () => {
+      $('mistakeClearBtn').addEventListener('click', async () => {
         if (!Object.keys(state.mistakes).length) return;
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            lang: 'en',
+            title: 'Clear Mistakes?',
+            message: 'Remove all saved dictation mistakes? This cannot be undone.',
+            confirmText: 'Clear All',
+            danger: true
+          });
+          if (!ok) return;
+        }
         state.mistakes = {};
         saveState();
         renderMistakes();
@@ -1362,12 +1426,21 @@
         window.print();
       }
       $('printBtn').addEventListener('click', () => {
-        const items = getItems(state.selectedUnits, state.activeCat);
+        const pv = $('periodSelect').value || 'all';
+        const visUnits = UNIT_ORDER.filter(u => pv === '1' ? (LESSONS[u] || {}).stage === 's1' : (pv === '2' ? (LESSONS[u] || {}).stage === 's2' : true));
+        const activeUnits = state.selectedUnits.filter(u => visUnits.includes(u));
+        const items = getItems(activeUnits, state.activeCat);
         if (!items.length) { showToast('No items to print'); return; }
         buildPrint(items);
       });
       $('reviewPrintBtn').addEventListener('click', () => buildPrint(session.items));
 
+      if (window.KidUX) {
+        window.KidUX.injectTopbarControls({
+          lang: 'en',
+          hasUnsavedQuiz: isDictating
+        });
+      }
       updateVoiceStatus();
       renderSetup();
       renderMistakes();

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>English Review</title>
+  <link rel="stylesheet" href="css/kid-touch.css" />
   <style>
     :root {
       --bg: #f3f6f7;
@@ -448,6 +449,7 @@
     <main id="view-practice">
       <!-- Setup Card -->
       <section class="card" id="setupCard">
+        <div id="engPathSlot"></div>
         <div class="setup-bar">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <select id="termSelect" aria-label="Select Term">
@@ -567,12 +569,14 @@
             </div>
             <div class="voice-status hidden" id="voiceStatusQuiz" role="status" aria-live="polite" style="margin:-6px 0 10px;"></div>
 
+            <div id="hintBox" class="kid-hint-box hidden"></div>
             <div id="answerArea"></div>
             <div id="qwertyWrap" class="hidden"></div>
             <div class="feedback-box hidden" id="feedbackBox"></div>
 
             <div class="quiz-actions">
               <button class="btn" id="checkBtn" type="button">Submit</button>
+              <button class="kid-hint-btn" id="hintBtn" type="button">💡 Hint</button>
               <button class="btn btn-sm hidden" id="togglePadBtn" type="button">⌨ Pad</button>
               <button class="btn btn-primary hidden" id="nextBtn" type="button">Next</button>
             </div>
@@ -604,6 +608,26 @@
           <button class="btn btn-accent btn-sm" id="mistakeStartBtn" type="button">Practice All Mistakes</button>
           <button class="btn btn-sm" id="mistakeClearBtn" type="button">Clear All</button>
         </div>
+      </div>
+      <div id="engClusterSlot"></div>
+      <div class="mistake-filter-bar">
+        <select id="mistakeUnitFilter" aria-label="Filter by Unit">
+          <option value="all">All Units</option>
+          <option value="Ch1">Ch 1</option>
+          <option value="Ch2">Ch 2</option>
+          <option value="Ch3">Ch 3</option>
+          <option value="Ch4">Ch 4</option>
+          <option value="Ch5">Ch 5</option>
+          <option value="Ch6">Ch 6</option>
+        </select>
+        <select id="mistakeReasonFilter" class="reason-select" aria-label="Filter by Reason">
+          <option value="all">All Reasons</option>
+          <option value="careless">Careless slip</option>
+          <option value="concept">Grammar / Concept</option>
+          <option value="calc">Spelling / Form</option>
+          <option value="format">Punctuation / Capital</option>
+          <option value="">Untagged</option>
+        </select>
       </div>
       <div id="mistakeList"></div>
     </section>
@@ -650,6 +674,12 @@
   <div id="printSheet"></div>
   <div class="toast" id="toast"></div>
 
+  <script src="js/local-logger.js"></script>
+  <script src="js/state-migrator.js"></script>
+  <script src="js/grading-utils.js"></script>
+  <script src="js/content-governance.js"></script>
+  <script src="js/learning-engine.js"></script>
+  <script src="js/kid-ux.js"></script>
   <script src="data/eng.js"></script>
   <script src="data/eng_legacy.js"></script>
   <script src="data/eng_ex.js"></script>
@@ -687,7 +717,18 @@
       }
 
       const state = loadState();
-      const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\s+([?.!,;:])/g, '$1').replace(/[’‘]/g, "'");
+      const norm = (s) => (window.StudyGrading && typeof window.StudyGrading.normalizeEnglish === 'function')
+        ? window.StudyGrading.normalizeEnglish(s)
+        : String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\s+([?.!,;:])/g, '$1').replace(/[’‘]/g, "'");
+
+      function getDisplayPrompt(q) {
+        if (!q) return '';
+        if (q.type === 'pr' && Array.isArray(q.tokens) && q.tokens.length) {
+          const sent = q.rawSentence || (q.tokens.join(' ') + (q.punct || ''));
+          return `${q.prompt} "${sent}"`;
+        }
+        return q.prompt || '';
+      }
 
       const ALL_PASSAGES = Object.assign(
         {},
@@ -697,6 +738,16 @@
       );
       const CORE_BANK = (window.ENG_CORE || []).concat(window.ENG_LEGACY_QS || []);
       const EX_BANK = window.ENG_EX || [];
+      const ALL_ENG_STATIC = CORE_BANK.concat(EX_BANK);
+      if (window.StudyGovernance && ALL_ENG_STATIC.length) {
+        window.StudyGovernance.normalizeBank(ALL_ENG_STATIC, 'eng', { mutate: true });
+        const govReport = window.StudyGovernance.validateQuestionBank(ALL_ENG_STATIC, 'eng');
+        window.__STUDY_BANK_REPORT__ = govReport;
+        if (!govReport.ok) console.warn('[StudyGovernance][eng] Question bank validation errors:', govReport.errors);
+      }
+      if (window.StudyLearning && ALL_ENG_STATIC.length) {
+        window.StudyLearning.calibrateBank(ALL_ENG_STATIC, 'eng', { mutate: true });
+      }
       const UNITS = (window.ENG_UNITS || []).slice();
 
       UNITS.forEach(u => {
@@ -728,6 +779,7 @@
               q.tokens = tokens;
               q.wrongIdxs = wrongIdxs;
               q.punct = punct;
+              q.rawSentence = tokens.join(' ') + punct;
               q.prompt = 'Tap the incorrect word(s), then type the correction:';
             }
           }
@@ -737,34 +789,29 @@
       const ENG_REF = window.ENG_REF || { IRREGULAR_VERBS: [], PRONOUN_TABLE: [], GRAMMAR_CHEATS: [] };
 
       let quiz = {
-        items: [], idx: 0, mode: 'normal', answered: false,
+        items: [], idx: 0, mode: 'normal', answered: false, hintStep: 0,
         selectedOpt: null, rwChosen: [], rwPool: [], prPicked: [], results: [],
         timerId: null, elapsedSec: 0, lastPrintItems: [], showPad: false
       };
       let showAllBank = false;
+      let bankDebounceTimer = null;
 
-      const APOSTROPHE_MAP = {
-        hasnt: "hasn't", havent: "haven't", didnt: "didn't", doesnt: "doesn't",
-        dont: "don't", isnt: "isn't", arent: "aren't", wasnt: "wasn't",
-        werent: "weren't", wont: "won't", cant: "can't", couldnt: "couldn't",
-        shouldnt: "shouldn't", wouldnt: "wouldn't", whos: "who's", wheres: "where's",
-        thats: "that's", whats: "what's", theyre: "they're", youre: "you're",
-        weve: "we've", ive: "I've", hes: "he's", shes: "she's"
-      };
-      const CONTRACTIONS = [
-        ["hasn't", 'has not'], ["haven't", 'have not'], ["didn't", 'did not'],
-        ["doesn't", 'does not'], ["don't", 'do not'], ["isn't", 'is not'],
-        ["aren't", 'are not'], ["wasn't", 'was not'], ["weren't", 'were not'],
-        ["won't", 'will not'], ["can't", 'cannot'], ["couldn't", 'could not'],
-        ["shouldn't", 'should not'], ["it's", 'it is'], ["they're", 'they are'],
-        ["who's", 'who is'], ["he's", 'he is'], ["she's", 'she is'], ["we're", 'we are']
-      ];
+      function isQuizRunning() {
+        return !$('quizCard').classList.contains('hidden');
+      }
+
       function expandContractions(s) {
-        let out = norm(s);
-        CONTRACTIONS.forEach(([c, f]) => {
-          out = out.replace(new RegExp('\\b' + c + '\\b', 'g'), f);
-        });
-        return out.replace(/\s+/g, ' ').trim();
+        if (window.StudyGrading && typeof window.StudyGrading.expandEngContractions === 'function') {
+          return window.StudyGrading.expandEngContractions(s);
+        }
+        return norm(s);
+      }
+
+      function findMissingApostropheFix(userRaw, accepted) {
+        if (window.StudyGrading && typeof window.StudyGrading.suggestMissingApostrophe === 'function') {
+          return window.StudyGrading.suggestMissingApostrophe(userRaw, accepted);
+        }
+        return null;
       }
 
       const $ = (id) => document.getElementById(id);
@@ -904,6 +951,7 @@
       /* ===== Tabs ===== */
       function switchTab(tab) {
         stopSpeech();
+        if (tab !== 'practice') stopTimer();
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         $('view-practice').classList.toggle('hidden', tab !== 'practice');
         $('view-mistakes').classList.toggle('hidden', tab !== 'mistakes');
@@ -912,20 +960,72 @@
         if (tab === 'bank') renderBank();
       }
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        btn.addEventListener('click', async () => {
+          const target = btn.dataset.tab;
+          if (target !== 'practice' && isQuizRunning() && window.KidUX) {
+            const ok = await window.KidUX.confirmAction({
+              lang: 'en',
+              title: 'Leave current quiz?',
+              message: 'Your current session is still in progress. Switch tabs anyway?',
+              confirmText: 'Switch Tab',
+              cancelText: 'Keep Practising'
+            });
+            if (!ok) return;
+          }
+          switchTab(target);
+        });
       });
 
       /* ===== Setup UI ===== */
       function getFilteredPool() {
-        let pool = CORE_BANK.slice();
-        if (state.includeEx) pool = pool.concat(EX_BANK);
+        let pool = CORE_BANK.filter(q => !q.duplicateOf);
+        if (state.includeEx) pool = pool.concat(EX_BANK.filter(q => !q.duplicateOf));
         pool = pool.filter(q => state.selectedUnits.includes(q.unit));
         if (state.level !== 'all') pool = pool.filter(q => q.level === state.level);
         if (state.typeFilter !== 'all') pool = pool.filter(q => q.type === state.typeFilter);
         return pool;
       }
 
+      function getEngMistakeEntries() {
+        return Object.values(state.mistakes || {}).map(m => m && m.q ? {
+          q: m.q,
+          wrongCount: m.wrongCount || 1,
+          streak: m.streak || 0,
+          reason: m.reason || ''
+        } : null).filter(Boolean);
+      }
+      function launchEngAdaptive(opts) {
+        if (!window.StudyLearning) return;
+        const pool = state.includeEx ? CORE_BANK.concat(EX_BANK) : CORE_BANK;
+        const mEntries = getEngMistakeEntries();
+        const res = window.StudyLearning.selectAdaptiveQuestions(pool, {
+          subject: 'eng',
+          count: (opts && opts.count) || 10,
+          targetUnit: (opts && opts.unitCode) || '',
+          targetKnowledgePoint: (opts && opts.knowledgePoint) || '',
+          mistakeIds: mEntries.map(e => e.q.id),
+          seenIds: state.seenIds || [],
+          includeOutOfScope: false
+        });
+        if (res.questions.length) {
+          showToast('🎯 ' + res.summary);
+          startQuiz(res.questions, 'Smart Adaptive Practice');
+        } else {
+          showToast('No questions available for this topic.');
+        }
+      }
+
       function renderSetup() {
+        if (window.KidUX && window.StudyLearning) {
+          window.KidUX.renderLearningPathBox($('engPathSlot'), {
+            subject: 'eng',
+            lang: 'en',
+            bank: state.includeEx ? CORE_BANK.concat(EX_BANK) : CORE_BANK,
+            unitStats: state.unitStats || {},
+            mistakeEntries: getEngMistakeEntries(),
+            onStartRecommendation: (rec) => launchEngAdaptive({ unitCode: rec.unitCode, knowledgePoint: rec.knowledgePoint, count: rec.recommendedCount })
+          });
+        }
         $('periodSelect').value = state.period;
         $('typeSelect').value = state.typeFilter;
         $('levelSelect').value = state.level;
@@ -999,7 +1099,16 @@
         saveState(); renderSetup();
       });
       $('clearAllBtn').addEventListener('click', () => { state.selectedUnits = []; saveState(); renderSetup(); });
-      $('resetStatsBtn').addEventListener('click', () => {
+      $('resetStatsBtn').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            lang: 'en',
+            title: 'Reset Stats & History?',
+            message: 'Reset unit accuracy and seen history? Your Mistakes Bank will be kept.',
+            confirmText: 'Reset'
+          });
+          if (!ok) return;
+        }
         state.unitStats = {};
         state.seenIds = [];
         saveState();
@@ -1066,9 +1175,23 @@
         if (!list.length) { showToast('No mistakes yet!'); return; }
         startQuiz(antiConsecutive(list), 'mistakes');
       });
-      $('mistakeStartBtn').addEventListener('click', () => $('redoMistakesBtn').click());
+      $('mistakeStartBtn').addEventListener('click', () => {
+        const list = getFilteredMistakes().map(m => m.q);
+        if (!list.length) { showToast('No matching mistakes!'); return; }
+        startQuiz(antiConsecutive(list), 'mistakes');
+      });
       $('resultRedoMistakesBtn').addEventListener('click', () => $('redoMistakesBtn').click());
-      $('quitQuizBtn').addEventListener('click', () => {
+      $('quitQuizBtn').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            lang: 'en',
+            title: 'Exit Quiz?',
+            message: 'Your current session progress will not be saved.',
+            confirmText: 'Exit',
+            cancelText: 'Stay'
+          });
+          if (!ok) return;
+        }
         stopTimer(); stopSpeech();
         const appShell = document.querySelector('.app-shell');
         if (appShell) appShell.classList.remove('wide-quiz');
@@ -1089,14 +1212,24 @@
         $('ttsPauseBtn').textContent = 'Pause';
         const q = quiz.items[quiz.idx];
         quiz.answered = false;
+        quiz.hintStep = 0;
         quiz.selectedOpt = null;
         quiz.rwChosen = [];
         quiz.prPicked = [];
         quiz.rwPool = q.type === 'rw' ? shuffle((q.words || []).map((w, i) => ({ id: i, text: w }))) : [];
 
+        const hBox = $('hintBox');
+        if (hBox) { hBox.classList.add('hidden'); hBox.textContent = ''; }
+        const hBtn = $('hintBtn');
+        if (hBtn) { hBtn.disabled = false; hBtn.textContent = '💡 Hint'; }
+
         $('qCounter').textContent = `${quiz.idx + 1} / ${quiz.items.length}`;
         $('qUnitTag').textContent = q.unit;
-        $('qTypeTag').textContent = q.tag || TYPE_LABELS[q.type] || q.type;
+        const calDiff = q.calibratedDifficulty || q.level || 'L2';
+        const diffLabel = calDiff === 'L1' ? 'Basic' : (calDiff === 'L3' ? 'Challenge' : 'Standard');
+        const kpLabel = q.knowledgePoint || q.tag || TYPE_LABELS[q.type] || q.type;
+        $('qTypeTag').textContent = `${kpLabel} · ${diffLabel}`;
+        $('qExTag').textContent = q.curriculumScope === 'p5b_ext' ? 'P5B Ext' : 'EX';
         $('qExTag').classList.toggle('hidden', !q.ext);
         $('progressFill').style.width = `${((quiz.idx) / quiz.items.length) * 100}%`;
         $('qPrompt').textContent = q.prompt;
@@ -1352,11 +1485,13 @@
           const ansNorm = norm(userAns);
           const wordMatch = accepted.some(a => norm(a) === ansNorm || expandContractions(a) === expandContractions(userAns));
 
-          if (samePick && !wordMatch && APOSTROPHE_MAP[ansNorm] && accepted.some(a => norm(a) === norm(APOSTROPHE_MAP[ansNorm]))) {
+          const apoFix = !wordMatch ? findMissingApostropheFix(userAns, accepted) : null;
+          if (samePick && apoFix) {
             const fb = $('feedbackBox');
             fb.className = 'feedback-box warn';
             fb.classList.remove('hidden');
-            fb.innerHTML = `<strong>Almost!</strong> Remember the apostrophe <code>'</code>: try <code>${escapeHtml(APOSTROPHE_MAP[ansNorm])}</code>!`;
+            fb.innerHTML = `<strong>Almost!</strong> Remember the apostrophe <code>'</code>: try <code>${escapeHtml(apoFix)}</code>!`;
+            if (window.KidUX) window.KidUX.Sound.gentleHint();
             return;
           }
           ok = samePick && wordMatch;
@@ -1373,11 +1508,13 @@
           const accepted = (q.aliases && q.aliases.length ? q.aliases : [q.answer]);
           const ansNorm = norm(userAns);
           const exactOk = accepted.some(a => norm(a) === ansNorm || expandContractions(a) === expandContractions(userAns));
-          if (!exactOk && APOSTROPHE_MAP[ansNorm] && accepted.some(a => norm(a) === norm(APOSTROPHE_MAP[ansNorm]))) {
+          const apoFix = !exactOk ? findMissingApostropheFix(userAns, accepted) : null;
+          if (apoFix) {
             const fb = $('feedbackBox');
             fb.className = 'feedback-box warn';
             fb.classList.remove('hidden');
-            fb.innerHTML = `<strong>Almost!</strong> Remember the apostrophe <code>'</code>: try <code>${escapeHtml(APOSTROPHE_MAP[ansNorm])}</code>!`;
+            fb.innerHTML = `<strong>Almost!</strong> Remember the apostrophe <code>'</code>: try <code>${escapeHtml(apoFix)}</code>!`;
+            if (window.KidUX) window.KidUX.Sound.gentleHint();
             return;
           }
           if (exactOk && q.requireCap && /^[a-z]/.test(userAns)) {
@@ -1385,12 +1522,15 @@
             fb.className = 'feedback-box warn';
             fb.classList.remove('hidden');
             fb.innerHTML = `<strong>Correct word!</strong> Remember to capitalise the first letter and submit again.`;
+            if (window.KidUX) window.KidUX.Sound.gentleHint();
             return;
           }
           ok = exactOk;
         }
 
         quiz.answered = true;
+        const hBtn = $('hintBtn');
+        if (hBtn) hBtn.disabled = true;
         if (q.options && q.options.length) {
           document.querySelectorAll('#answerArea .opt-btn').forEach(b => {
             b.disabled = true;
@@ -1401,11 +1541,23 @@
         const fbInput = $('fbInput');
         if (fbInput) fbInput.disabled = true;
 
-        // Track stats, seenIds, 2/2 mastery mistake bank
-        if (!state.seenIds.includes(q.id)) state.seenIds.push(q.id);
+        // Track stats, seenIds (skip dynamic IDs to prevent localStorage bloat), 2/2 mastery mistake bank
+        if (!q.isDynamic && !state.seenIds.includes(q.id)) state.seenIds.push(q.id);
         if (!state.unitStats[q.unit]) state.unitStats[q.unit] = { ok: 0, total: 0 };
         state.unitStats[q.unit].total++;
         if (ok) state.unitStats[q.unit].ok++;
+        if (window.StudyLearning) {
+          window.StudyLearning.recordAttempt({
+            subject: 'eng',
+            id: q.id,
+            unitCode: q.unitCode || q.unit || '',
+            knowledgePoint: q.knowledgePoint || '',
+            difficulty: q.calibratedDifficulty || q.level || 'L2',
+            type: q.type || '',
+            correct: ok,
+            usedHint: (quiz.hintStep || 0) > 0
+          });
+        }
 
         let streakNote = '';
         if (ok) {
@@ -1419,10 +1571,12 @@
             }
           }
         } else {
+          const prevM = state.mistakes[q.id];
           state.mistakes[q.id] = {
             q,
             streak: 0,
-            wrongCount: (state.mistakes[q.id]?.wrongCount || 0) + 1,
+            wrongCount: (prevM?.wrongCount || 0) + 1,
+            reason: (prevM && prevM.reason) || '',
             lastWrong: Date.now()
           };
           streakNote = '(Added to Mistakes, Streak 2 to clear)';
@@ -1433,12 +1587,34 @@
         quiz.results.push({ q, userAns, ok });
         const box = $('feedbackBox');
         box.className = 'feedback-box ' + (ok ? 'ok' : 'err');
-        box.innerHTML = `<strong>${ok ? 'Correct!' : 'Not quite!'}</strong> ${escapeHtml(streakNote)}<br/>Answer: <strong>${escapeHtml(q.answer)}</strong><br/>${escapeHtml(q.explain || '')}`;
+        const heading = window.KidUX ? (ok ? window.KidUX.okTitle('en') : window.KidUX.errTitle('en')) : (ok ? 'Correct!' : 'Not quite!');
+        box.innerHTML = `<strong>${escapeHtml(heading)}</strong> ${escapeHtml(streakNote)}<br/>Answer: <strong>${escapeHtml(q.answer)}</strong><br/>${escapeHtml(q.explain || '')}`;
         box.classList.remove('hidden');
+
+        if (window.KidUX) {
+          if (ok) { window.KidUX.Sound.correct(); window.KidUX.burstStars(box); }
+          else { window.KidUX.Sound.gentleHint(); }
+        }
 
         $('checkBtn').classList.add('hidden');
         $('nextBtn').classList.remove('hidden');
         $('nextBtn').textContent = quiz.idx === quiz.items.length - 1 ? 'View Results' : 'Next';
+      }
+
+      const hintBtnEl = $('hintBtn');
+      if (hintBtnEl) {
+        hintBtnEl.addEventListener('click', () => {
+          if (quiz.answered || !quiz.items[quiz.idx]) return;
+          quiz.hintStep = Math.min(2, (quiz.hintStep || 0) + 1);
+          const hBox = $('hintBox');
+          if (hBox && window.KidUX) {
+            hBox.textContent = window.KidUX.getProgressiveHint(quiz.items[quiz.idx], quiz.hintStep, 'en');
+            hBox.classList.remove('hidden');
+            window.KidUX.Sound.gentleHint();
+          }
+          hintBtnEl.textContent = quiz.hintStep === 1 ? '🧩 More Clue' : '✓ Hint Shown';
+          if (quiz.hintStep >= 2) hintBtnEl.disabled = true;
+        });
       }
 
       $('checkBtn').addEventListener('click', checkAnswer);
@@ -1463,18 +1639,22 @@
         $('resultStats').innerHTML = `
           <div class="stat-box"><div class="stat-num">${okCount} / ${total}</div><div class="stat-lbl">Correct</div></div>
           <div class="stat-box"><div class="stat-num">${acc}%</div><div class="stat-lbl">Accuracy</div></div>
-          <div class="stat-box"><div class="stat-num">${state.useTimer ? formatTime(quiz.elapsedSec) : 'No timer'}</div><div class="stat-lbl">AnswerTime</div></div>
+          <div class="stat-box"><div class="stat-num">${state.useTimer ? formatTime(quiz.elapsedSec) : 'No timer'}</div><div class="stat-lbl">Time</div></div>
           <div class="stat-box"><div class="stat-num">${mCount}</div><div class="stat-lbl">Mistakes</div></div>
         `;
+        if (window.KidUX && acc >= 80) {
+          window.KidUX.Sound.celebrate();
+          window.KidUX.burstStars($('resultStats'));
+        }
         $('resultRedoMistakesBtn').classList.toggle('hidden', mCount === 0);
         const rev = $('resultReview');
         rev.innerHTML = quiz.results.map((r, i) => `
           <div class="list-item" style="border-left:4px solid ${r.ok ? 'var(--ok)' : 'var(--err)'};">
             <div class="list-item-top">
               <strong>#${i + 1} ${escapeHtml(r.q.unit)} · ${escapeHtml(r.q.tag || '')}</strong>
-              <span style="color:${r.ok ? 'var(--ok)' : 'var(--err)'};font-weight:700;">${r.ok ? '✓ Correct' : '✗ Wrong'}</span>
+              <span style="color:${r.ok ? 'var(--ok)' : 'var(--err)'};font-weight:700;">${r.ok ? '✓ Correct' : '✗ Review'}</span>
             </div>
-            <div class="list-prompt">${escapeHtml(r.q.prompt)}</div>
+            <div class="list-prompt">${escapeHtml(getDisplayPrompt(r.q))}</div>
             <div class="list-ans">Answer: ${escapeHtml(r.q.answer)} ${r.ok ? '' : ` | Your Answer: ${escapeHtml(r.userAns)}`}</div>
             <div class="list-exp">${escapeHtml(r.q.explain || '')}</div>
           </div>
@@ -1482,16 +1662,41 @@
       }
 
       /* ===== Mistakes Tab ===== */
+      function getFilteredMistakes() {
+        const uf = $('mistakeUnitFilter') ? $('mistakeUnitFilter').value : 'all';
+        const rf = $('mistakeReasonFilter') ? $('mistakeReasonFilter').value : 'all';
+        return Object.values(state.mistakes)
+          .filter(m => {
+            if (uf !== 'all' && m.q.unit !== uf) return false;
+            if (rf !== 'all' && (m.reason || '') !== rf) return false;
+            return true;
+          })
+          .sort((a, b) => (b.lastWrong || 0) - (a.lastWrong || 0));
+      }
       function renderMistakes() {
-        const list = Object.values(state.mistakes).sort((a, b) => (b.lastWrong || 0) - (a.lastWrong || 0));
-        $('mistakeCountBadge').textContent = list.length;
+        if (window.KidUX && window.StudyLearning) {
+          window.KidUX.renderMistakeClustersBox($('engClusterSlot'), {
+            subject: 'eng',
+            lang: 'en',
+            mistakeEntries: getEngMistakeEntries(),
+            onPracticeCluster: (cl) => launchEngAdaptive({ knowledgePoint: cl.knowledgePoint, count: Math.min(10, Math.max(5, cl.count + 2)) })
+          });
+        }
+        const totalAll = Object.keys(state.mistakes).length;
+        const list = getFilteredMistakes();
+        const reasons = window.KidUX ? window.KidUX.getErrorReasons('en') : [{ id: '', label: 'Untagged' }];
+        $('mistakeCountBadge').textContent = totalAll;
         $('mistakeStartBtn').disabled = list.length === 0;
         const container = $('mistakeList');
         if (!list.length) {
-          container.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">No mistakes to review — keep it up!</div>';
+          container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);">${totalAll ? 'No mistakes match this filter.' : 'No mistakes to review — keep it up!'}</div>`;
           return;
         }
-        container.innerHTML = list.map(m => `
+        container.innerHTML = list.map(m => {
+          const reasonSel = `<select class="reason-select" data-mreason="${escapeHtml(m.q.id)}" aria-label="Tag error reason">${
+            reasons.map(r => `<option value="${escapeHtml(r.id)}" ${(m.reason || '') === r.id ? 'selected' : ''}>${escapeHtml(r.label)}</option>`).join('')
+          }</select>`;
+          return `
           <div class="list-item">
             <div class="list-item-top">
               <div>
@@ -1499,13 +1704,25 @@
                 <span class="pill" style="margin-left:4px;">${escapeHtml(m.q.tag || TYPE_LABELS[m.q.type] || '')}</span>
                 <span class="pill pill-ex" style="margin-left:4px;">Streak ${m.streak || 0}/2</span>
               </div>
-              <button class="btn btn-sm" data-rm-id="${escapeHtml(m.q.id)}" type="button">Remove</button>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                ${reasonSel}
+                <button class="btn btn-sm" data-rm-id="${escapeHtml(m.q.id)}" type="button">Remove</button>
+              </div>
             </div>
-            <div class="list-prompt">${escapeHtml(m.q.prompt)}</div>
+            <div class="list-prompt">${escapeHtml(getDisplayPrompt(m.q))}</div>
             <div class="list-ans">Answer: ${escapeHtml(m.q.answer)}</div>
             <div class="list-exp">${escapeHtml(m.q.explain || '')}</div>
-          </div>
-        `).join('');
+          </div>`;
+        }).join('');
+        container.querySelectorAll('select[data-mreason]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            if (state.mistakes[sel.dataset.mreason]) {
+              state.mistakes[sel.dataset.mreason].reason = sel.value;
+              saveState();
+              showToast('Error tag updated');
+            }
+          });
+        });
         container.querySelectorAll('[data-rm-id]').forEach(btn => {
           btn.addEventListener('click', () => {
             delete state.mistakes[btn.dataset.rmId];
@@ -1516,8 +1733,20 @@
           });
         });
       }
-      $('mistakeClearBtn').addEventListener('click', () => {
+      if ($('mistakeUnitFilter')) $('mistakeUnitFilter').addEventListener('change', renderMistakes);
+      if ($('mistakeReasonFilter')) $('mistakeReasonFilter').addEventListener('change', renderMistakes);
+      $('mistakeClearBtn').addEventListener('click', async () => {
         if (!Object.keys(state.mistakes).length) return;
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            lang: 'en',
+            title: 'Clear all mistakes?',
+            message: 'This will remove all saved English mistakes and cannot be undone.',
+            confirmText: 'Clear All',
+            danger: true
+          });
+          if (!ok) return;
+        }
         state.mistakes = {};
         saveState();
         renderMistakes();
@@ -1534,7 +1763,7 @@
         if (uf !== 'all') list = list.filter(q => q.unit === uf);
         if (sf === 'core') list = list.filter(q => !q.ext);
         if (sf === 'ex') list = list.filter(q => !!q.ext);
-        if (kw) list = list.filter(q => norm(q.prompt + ' ' + q.answer + ' ' + (q.tag || '') + ' ' + (q.explain || '')).includes(kw));
+        if (kw) list = list.filter(q => norm(getDisplayPrompt(q) + ' ' + q.answer + ' ' + (q.tag || '') + ' ' + (q.explain || '')).includes(kw));
         const cap = showAllBank ? list.length : 60;
         const shown = list.slice(0, cap);
         $('bankCountLabel').textContent = `${list.length} questions (showing ${shown.length}, + dynamic generator)`;
@@ -1546,7 +1775,9 @@
           moreBtn.classList.add('hidden');
         }
         const el = $('bankList');
-        el.innerHTML = shown.map(q => `
+        el.innerHTML = shown.map(q => {
+          const displayPrompt = getDisplayPrompt(q);
+          return `
           <div class="list-item">
             <div class="list-item-top">
               <div>
@@ -1555,18 +1786,21 @@
                 <span class="pill" style="margin-left:4px;">${escapeHtml(q.level || 'L2')}</span>
                 ${q.ext ? '<span class="pill pill-ex" style="margin-left:4px;">EX</span>' : ''}
               </div>
-              <button class="btn btn-sm" data-say="${escapeHtml(q.prompt)}" type="button">Speak</button>
+              <button class="btn btn-sm" data-say="${escapeHtml(displayPrompt)}" type="button">Speak</button>
             </div>
-            <div class="list-prompt">${escapeHtml(q.prompt)}</div>
+            <div class="list-prompt">${escapeHtml(displayPrompt)}</div>
             <div class="list-ans">Answer: ${escapeHtml(q.answer)}</div>
             <div class="list-exp">${escapeHtml(q.explain || '')}</div>
-          </div>
-        `).join('');
+          </div>`;
+        }).join('');
         el.querySelectorAll('[data-say]').forEach(btn => {
           btn.addEventListener('click', () => speakText(btn.dataset.say));
         });
       }
-      $('bankSearch').addEventListener('input', () => { showAllBank = false; renderBank(); });
+      $('bankSearch').addEventListener('input', () => {
+        clearTimeout(bankDebounceTimer);
+        bankDebounceTimer = setTimeout(() => { showAllBank = false; renderBank(); }, 180);
+      });
       $('bankUnitFilter').addEventListener('change', () => { showAllBank = false; renderBank(); });
       $('bankSourceFilter').addEventListener('change', () => { showAllBank = false; renderBank(); });
       $('bankMoreBtn').addEventListener('click', () => { showAllBank = true; renderBank(); });
@@ -1594,7 +1828,7 @@
         b.addEventListener('click', () => renderRef(b.dataset.ref));
       });
 
-      /* ===== A4 Print Worksheet ===== */
+      /* ===== A4 Print Worksheet (Preserves Proofreading Sentences) ===== */
       function buildPrintSheet(items) {
         const usedPassages = new Set();
         const today = new Date().toLocaleDateString('zh-Hant');
@@ -1605,7 +1839,7 @@
             const p = ALL_PASSAGES[q.passage];
             html += `<div class="print-passage"><strong>${escapeHtml(p.title)}</strong>\n${escapeHtml(p.text)}</div>`;
           }
-          html += `<div class="print-q"><div><strong>${i + 1}.</strong> [${escapeHtml(q.unit)} · ${escapeHtml(q.tag || '')}] ${escapeHtml(q.prompt)}</div>`;
+          html += `<div class="print-q"><div><strong>${i + 1}.</strong> [${escapeHtml(q.unit)} · ${escapeHtml(q.tag || '')}] ${escapeHtml(getDisplayPrompt(q))}</div>`;
           if (q.options && q.options.length) {
             html += `<div class="print-opts">${q.options.map((o, k) => `<div>${String.fromCharCode(65 + k)}. ${escapeHtml(o)}</div>`).join('')}</div>`;
           } else if (q.type === 'rw') {
@@ -1630,6 +1864,12 @@
       $('resultPrintBtn').addEventListener('click', () => triggerPrint(quiz.lastPrintItems));
 
       /* Init */
+      if (window.KidUX) {
+        window.KidUX.injectTopbarControls({
+          lang: 'en',
+          hasUnsavedQuiz: isQuizRunning
+        });
+      }
       applyAccentButtons();
       renderSetup();
       renderMistakes();

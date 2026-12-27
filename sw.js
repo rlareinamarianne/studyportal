@@ -1,7 +1,8 @@
-const CACHE_NAME = 'study-platform-v7';
+const CACHE_NAME = 'study-platform-v12';
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./404.html",
   "./chinese.html",
   "./chi_dictation.html",
   "./eng_dictation.html",
@@ -11,6 +12,13 @@ const CORE_ASSETS = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./css/kid-touch.css",
+  "./js/local-logger.js",
+  "./js/state-migrator.js",
+  "./js/grading-utils.js",
+  "./js/content-governance.js",
+  "./js/learning-engine.js",
+  "./js/kid-ux.js",
   "./data/chi.js",
   "./data/chi_ex.js",
   "./data/chi_legacy.js",
@@ -61,15 +69,44 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // 靜態資源與題庫資料採 Stale-While-Revalidate（秒開＋背景靜默更新）
+  if (
+    url.pathname.includes('/data/') ||
+    url.pathname.includes('/js/') ||
+    url.pathname.includes('/css/') ||
+    /\.(png|ico|json)$/.test(url.pathname)
+  ) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          const networkPromise = fetch(event.request)
+            .then((response) => {
+              if (response && response.status === 200) {
+                cache.put(event.request, response.clone());
+              }
+              return response;
+            })
+            .catch(() => cached);
+          return cached || networkPromise;
+        })
+      )
+    );
+    return;
+  }
+
+  // HTML 頁面採 2.5 秒逾時 Network-First，並提供安全離線兜底
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
+    Promise.race([
+      fetch(event.request).then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
-      })
-      .catch(() => caches.match(event.request))
+      }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('network-timeout')), 2500))
+    ]).catch(() =>
+      caches.match(event.request).then((hit) => hit || caches.match('./index.html'))
+    )
   );
 });

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>中文科溫習</title>
+  <link rel="stylesheet" href="css/kid-touch.css" />
   <style>
     :root {
       --bg: #f3f3f7;
@@ -532,6 +533,7 @@
     <!-- Tab 1: Practice -->
     <section id="tab-practice">
       <div class="card" id="setupView">
+        <div id="chiPathSlot"></div>
         <!-- Scope Row -->
         <div class="scope-row">
           <div class="scope-left">
@@ -627,6 +629,7 @@
           </div>
           <div class="pill-row">
             <span class="timer-pill hidden" id="timerBadge">00:00</span>
+            <button type="button" class="kid-hint-btn" id="btnHint">💡 提示一步</button>
             <button type="button" class="link-btn" id="btnReadPrompt">朗讀題目</button>
             <button type="button" class="btn" style="padding:5px 12px;font-size:0.84rem;" id="btnExitQuiz">返回</button>
           </div>
@@ -640,6 +643,7 @@
         </div>
 
         <div class="q-prompt" id="qPrompt"></div>
+        <div id="qHintBox" class="kid-hint-box hidden"></div>
         <div id="qInputArea"></div>
         <div class="feedback hidden" id="qFeedback"></div>
         <div style="display:flex;justify-content:flex-end;margin-top:10px;">
@@ -673,6 +677,20 @@
             <button type="button" class="btn" style="padding:6px 12px;font-size:0.86rem;" id="btnClearMistakes">清空錯題本</button>
           </div>
         </div>
+        <div id="chiClusterSlot"></div>
+        <div class="mistake-filter-bar">
+          <select id="mistakeUnitFilter" class="ctrl-select" aria-label="按單元篩選">
+            <option value="all">全部單元</option>
+          </select>
+          <select id="mistakeReasonFilter" class="reason-select" aria-label="按錯因篩選">
+            <option value="all">全部錯因</option>
+            <option value="careless">粗心看錯</option>
+            <option value="concept">概念未熟</option>
+            <option value="calc">計算／書寫失誤</option>
+            <option value="format">單位／格式遺漏</option>
+            <option value="">未分類錯因</option>
+          </select>
+        </div>
         <div id="mistakeList"></div>
       </div>
     </section>
@@ -696,6 +714,9 @@
           <span id="bankCount" style="font-size:0.84rem;color:var(--muted);font-weight:700;">顯示 0 題</span>
         </div>
         <div id="bankList"></div>
+        <div style="text-align:center;margin-top:12px;">
+          <button type="button" class="btn hidden" id="btnBankMore">載入更多題目</button>
+        </div>
       </div>
     </section>
   </div>
@@ -703,6 +724,12 @@
   <div id="printArea"></div>
   <div id="toast" class="toast hidden"></div>
 
+  <script src="js/local-logger.js"></script>
+  <script src="js/state-migrator.js"></script>
+  <script src="js/grading-utils.js"></script>
+  <script src="js/content-governance.js"></script>
+  <script src="js/learning-engine.js"></script>
+  <script src="js/kid-ux.js"></script>
   <!-- Decoupled Data Files -->
   <script src="data/chi.js"></script>
   <script src="data/chi_ex.js"></script>
@@ -726,6 +753,15 @@
       const CORE_QS = [].concat(window.CHI_CORE_QUESTIONS || [], window.CHI_P2_CORE_QUESTIONS || [], window.CHI_QA_CORE_QUESTIONS || []);
       const EX_QS = [].concat(window.CHI_EX_QUESTIONS || [], window.CHI_LEGACY_QUESTIONS || [], window.CHI_P2_EX_QUESTIONS || [], window.CHI_TESTS_FULL_QUESTIONS || [], window.CHI_Z1E1_FULL_QUESTIONS || [], window.CHI_VOCAB_P1_QUESTIONS || [], window.CHI_VOCAB_P2_QUESTIONS || []);
       const ALL_STATIC = [].concat(CORE_QS, EX_QS);
+      if (window.StudyGovernance && ALL_STATIC.length) {
+        window.StudyGovernance.normalizeBank(ALL_STATIC, 'chi', { mutate: true });
+        const govReport = window.StudyGovernance.validateQuestionBank(ALL_STATIC, 'chi');
+        window.__STUDY_BANK_REPORT__ = govReport;
+        if (!govReport.ok) console.warn('[StudyGovernance][chi] 題庫結構檢查發現錯誤:', govReport.errors);
+      }
+      if (window.StudyLearning && ALL_STATIC.length) {
+        window.StudyLearning.calibrateBank(ALL_STATIC, 'chi', { mutate: true });
+      }
       const TYPE_LABEL = {
         mc: '選擇', mcq: '選擇', fb: '填空', fill: '填空',
         wordbank: '選詞', classify: '分類', match: '配對',
@@ -742,9 +778,23 @@
       let sessionIndex = 0;
       let sessionResults = [];
       let sessionAnswered = false;
+      let sessionHintStep = 0;
       let timerId = null;
       let elapsedSec = 0;
       let toastTimer = null;
+      let bankPageLimit = 50;
+      let bankDebounceTimer = null;
+
+      function isQuizRunning() {
+        return !document.getElementById('quizView').classList.contains('hidden');
+      }
+
+      function normalizeChi(str) {
+        if (window.StudyGrading && typeof window.StudyGrading.normalizeChineseAnswer === 'function') {
+          return window.StudyGrading.normalizeChineseAnswer(str, { ignorePunct: true });
+        }
+        return stripMarksForTts(str).replace(/\s+/g, '');
+      }
 
       function loadState() {
         try {
@@ -842,6 +892,7 @@
       /* Tabs */
       function switchTab(tab) {
         stopSpeech();
+        if (tab !== 'practice') stopTimer();
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
         ['practice', 'mistakes', 'bank'].forEach(t => {
           document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
@@ -850,7 +901,19 @@
         if (tab === 'bank') renderBank();
       }
       document.querySelectorAll('.tab-btn').forEach(b => {
-        b.addEventListener('click', () => switchTab(b.dataset.tab));
+        b.addEventListener('click', async () => {
+          const target = b.dataset.tab;
+          if (target !== 'practice' && isQuizRunning() && window.KidUX) {
+            const ok = await window.KidUX.confirmAction({
+              title: '離開目前練習？',
+              message: '目前還在作答中，切換分頁後本輪計時會暫停。確定要切換嗎？',
+              confirmText: '切換分頁',
+              cancelText: '繼續做題'
+            });
+            if (!ok) return;
+          }
+          switchTab(target);
+        });
       });
 
       /* Unit Grid & Pool */
@@ -864,7 +927,45 @@
         const src = includeEx ? ALL_STATIC : CORE_QS;
         return src.filter(q => uSet.has(q.unit) && (lv === 'all' || (q.level || 'L2') === lv));
       }
+      function getChiMistakeEntries() {
+        return Object.values(state.mistakes || {}).map(m => ({
+          q: m,
+          wrongCount: m.wrongCount || 1,
+          streak: m.streak || 0,
+          reason: m.reason || ''
+        }));
+      }
+      function launchChiAdaptive(opts) {
+        if (!window.StudyLearning) return;
+        const pool = includeEx ? ALL_STATIC : CORE_QS;
+        const mEntries = getChiMistakeEntries();
+        const res = window.StudyLearning.selectAdaptiveQuestions(pool, {
+          subject: 'chi',
+          count: (opts && opts.count) || 10,
+          targetUnit: (opts && opts.unitCode) || '',
+          targetKnowledgePoint: (opts && opts.knowledgePoint) || '',
+          mistakeIds: mEntries.map(e => e.q.id),
+          seenIds: Object.keys(state.seen || {}),
+          includeOutOfScope: false
+        });
+        if (res.questions.length) {
+          showToast('🎯 ' + res.summary);
+          startSession(res.questions);
+        } else {
+          showToast('此範圍暫無可用題目');
+        }
+      }
       function renderUnitGrid() {
+        if (window.KidUX && window.StudyLearning) {
+          window.KidUX.renderLearningPathBox(document.getElementById('chiPathSlot'), {
+            subject: 'chi',
+            lang: 'zh',
+            bank: includeEx ? ALL_STATIC : CORE_QS,
+            unitStats: state.unitStats || {},
+            mistakeEntries: getChiMistakeEntries(),
+            onStartRecommendation: (rec) => launchChiAdaptive({ unitCode: rec.unitCode, knowledgePoint: rec.knowledgePoint, count: rec.recommendedCount })
+          });
+        }
         const grid = document.getElementById('unitGrid');
         const vis = getVisibleUnits();
         grid.innerHTML = vis.map(u => {
@@ -929,10 +1030,18 @@
         getVisibleUnits().forEach(u => selectedUnits.delete(u.id));
         renderUnitGrid();
       });
-      document.getElementById('btnResetSeen').addEventListener('click', () => {
+      document.getElementById('btnResetSeen').addEventListener('click', async () => {
+        const ok = window.KidUX
+          ? await window.KidUX.confirmAction({ title: '重置已練紀錄？', message: '確定要重置已練紀錄嗎？錯題本內容會完整保留。', confirmText: '確定重置' })
+          : true;
+        if (!ok) return;
         state.seen = {}; saveState(); updatePoolMeta(); showToast('已重置已練紀錄');
       });
-      document.getElementById('btnResetStats').addEventListener('click', () => {
+      document.getElementById('btnResetStats').addEventListener('click', async () => {
+        const ok = window.KidUX
+          ? await window.KidUX.confirmAction({ title: '重置統計？', message: '確定要重設單元統計與已練紀錄嗎？錯題本會完整保留。', confirmText: '確定重置' })
+          : true;
+        if (!ok) return;
         state.unitStats = {}; state.seen = {}; saveState(); updatePoolMeta(); showToast('已重置統計（已保留錯題本）');
       });
 
@@ -1024,7 +1133,16 @@
       document.getElementById('btnQuickMistakes').addEventListener('click', () => {
         startSession(shuffle(Object.values(state.mistakes)));
       });
-      document.getElementById('btnExitQuiz').addEventListener('click', () => {
+      document.getElementById('btnExitQuiz').addEventListener('click', async () => {
+        if (window.KidUX) {
+          const ok = await window.KidUX.confirmAction({
+            title: '返回練習設定？',
+            message: '這輪中文練習尚未完成，確定要返回設定頁嗎？',
+            confirmText: '返回設定',
+            cancelText: '繼續作答'
+          });
+          if (!ok) return;
+        }
         stopSpeech(); stopTimer();
         document.getElementById('quizView').classList.add('hidden');
         document.getElementById('setupView').classList.remove('hidden');
@@ -1042,19 +1160,43 @@
         startSession(shuffle(wrongs));
       });
 
+      const btnHintEl = document.getElementById('btnHint');
+      if (btnHintEl) {
+        btnHintEl.addEventListener('click', () => {
+          if (sessionAnswered || !currentSession[sessionIndex]) return;
+          sessionHintStep = Math.min(2, sessionHintStep + 1);
+          const hBox = document.getElementById('qHintBox');
+          if (hBox && window.KidUX) {
+            hBox.innerHTML = renderChiHtml(window.KidUX.getProgressiveHint(currentSession[sessionIndex], sessionHintStep, 'zh'));
+            hBox.classList.remove('hidden');
+            window.KidUX.Sound.gentleHint();
+          }
+          btnHintEl.textContent = sessionHintStep === 1 ? '🧩 進階思路' : '✓ 已看提示';
+          if (sessionHintStep >= 2) btnHintEl.disabled = true;
+        });
+      }
+
       /* Question Renderer (All 10 Types) */
       function renderQuestion() {
         stopSpeech();
         sessionAnswered = false;
+        sessionHintStep = 0;
         const q = currentSession[sessionIndex];
         const total = currentSession.length;
         document.getElementById('qCounter').textContent = `${sessionIndex + 1} / ${total}`;
         const uObj = UNITS.find(u => u.id === q.unit);
         document.getElementById('qUnitPill').textContent = uObj ? uObj.label : q.unit;
         const tagPill = document.getElementById('qTagPill');
-        tagPill.textContent = q.tag || TYPE_LABEL[q.type] || '練習';
+        const calDiff = q.calibratedDifficulty || q.level || 'L2';
+        const diffLabel = calDiff === 'L1' ? '基礎' : (calDiff === 'L3' ? '挑戰' : '適中');
+        const kpLabel = q.knowledgePoint || q.tag || TYPE_LABEL[q.type] || '練習';
+        tagPill.textContent = `${kpLabel} · ${diffLabel}`;
         tagPill.className = 'pill ' + (q.isGen ? 'pill-gen' : q.isEx ? 'pill-ex' : '');
         document.getElementById('progressFill').style.width = `${Math.round((sessionIndex / total) * 100)}%`;
+
+        const hBox = document.getElementById('qHintBox');
+        if (hBox) { hBox.classList.add('hidden'); hBox.innerHTML = ''; }
+        if (btnHintEl) { btnHintEl.disabled = false; btnHintEl.textContent = '💡 提示一步'; }
 
         const m = state.mistakes[q.id];
         document.getElementById('qStreakMeta').textContent = m ? `錯題複習中（連對 ${m.streak || 0} / 2）` : '';
@@ -1102,8 +1244,8 @@
             if (sessionAnswered) return;
             const val = inp.value.trim();
             if (!val) { showToast('請先輸入答案'); return; }
-            const accepted = (q.aliases || [q.answer]).map(a => stripMarksForTts(a).replace(/\s+/g, ''));
-            const ok = accepted.includes(val.replace(/\s+/g, ''));
+            const accepted = (q.aliases || [q.answer]).map(a => normalizeChi(a));
+            const ok = accepted.includes(normalizeChi(val));
             inp.disabled = true; sub.disabled = true;
             recordAnswer(q, ok, val);
           };
@@ -1218,8 +1360,8 @@
             if (inps.some(inp => !inp.value.trim())) { showToast('請先填妥所有空格'); return; }
             let allOk = true;
             inps.forEach((inp, i) => {
-              const val = inp.value.trim().replace(/\s+/g, '');
-              const acc = (items[i].accept || []).map(a => stripMarksForTts(a).replace(/\s+/g, ''));
+              const val = normalizeChi(inp.value);
+              const acc = (items[i].accept || []).map(a => normalizeChi(a));
               const good = acc.includes(val);
               if (!good) allOk = false;
               inp.closest('.multi-fill-row').classList.add(good ? 'correct' : 'wrong');
@@ -1232,6 +1374,7 @@
           const chars = Array.from(q.sentence || '');
           let pickedIdx = -1;
           const punctRe = /[，。、？！；：「」『』（）《》…—,.?!:;\s]/;
+          const targetIdx = typeof q.wrongIndex === 'number' ? q.wrongIndex : chars.indexOf(q.wrongChar);
           inputArea.innerHTML = `<div class="typo-sent">${chars.map((ch, i) =>
             punctRe.test(ch) ? `<span class="typo-char punct">${escapeHtml(ch)}</span>` : `<button type="button" class="typo-char" data-ti="${i}">${escapeHtml(ch)}</button>`
           ).join('')}</div>
@@ -1250,11 +1393,13 @@
             const fix = inputArea.querySelector('#typoFixInput').value.trim();
             if (!fix) { showToast('請輸入正確的字'); return; }
             const pickedCh = chars[pickedIdx];
-            const ok = pickedCh === q.wrongChar && fix === q.correctChar;
+            const idxOk = typeof q.wrongIndex === 'number' ? (pickedIdx === q.wrongIndex) : (pickedCh === q.wrongChar);
+            const ok = idxOk && normalizeChi(fix) === normalizeChi(q.correctChar);
             inputArea.querySelectorAll('button.typo-char').forEach(b => {
               b.disabled = true;
               const ci = parseInt(b.dataset.ti, 10);
-              if (chars[ci] === q.wrongChar) b.classList.add('correct');
+              const isTarget = typeof q.wrongIndex === 'number' ? (ci === q.wrongIndex) : (ci === targetIdx);
+              if (isTarget) b.classList.add('correct');
               else if (ci === pickedIdx && !ok) b.classList.add('wrong');
             });
             inputArea.querySelector('#typoFixInput').disabled = true;
@@ -1267,8 +1412,8 @@
           let chosen = [];
           const renderOrd = () => {
             const pickedHtml = chosen.length
-              ? chosen.map((idx, pos) => `<div class="order-step"><span class="order-num">${pos + 1}</span><span>${renderChiHtml(sents[idx])}</span></div>`).join('')
-              : `<div style="color:var(--muted);font-size:0.9rem;">請按先後次序點選下方句子…</div>`;
+              ? chosen.map((idx, pos) => `<button type="button" class="order-step" data-rm-pos="${pos}" style="width:100%;text-align:left;cursor:pointer;" title="點擊可移除這一句"><span class="order-num">${pos + 1}</span><span style="flex:1;">${renderChiHtml(sents[idx])}</span><span style="color:var(--muted);font-size:0.82rem;">✕</span></button>`).join('')
+              : `<div style="color:var(--muted);font-size:0.9rem;">請按先後次序點選下方句子（點已選句子可取消）…</div>`;
             inputArea.innerHTML = `<div class="order-picked-box">${pickedHtml}</div>
               <div class="order-pool">${shuffledIdx.map(idx => {
                 const used = chosen.includes(idx);
@@ -1278,6 +1423,9 @@
                 <button type="button" class="btn btn-primary" id="btnSubmitOrd">提交排序</button>
                 <button type="button" class="btn" id="btnResetOrd">重新排列</button>
               </div>`;
+            inputArea.querySelectorAll('[data-rm-pos]').forEach(b => b.addEventListener('click', () => {
+              if (!sessionAnswered) { chosen.splice(parseInt(b.dataset.rmPos, 10), 1); renderOrd(); }
+            }));
             inputArea.querySelectorAll('.order-btn').forEach(b => b.addEventListener('click', () => {
               if (!sessionAnswered) { chosen.push(parseInt(b.dataset.oi, 10)); renderOrd(); }
             }));
@@ -1355,35 +1503,60 @@
             recordAnswer(q, false, ta.value.trim() || '（標記需要加強）');
           });
         } else {
+          // 選擇題改為「先點選、再按提交答案」，避免小學生在平板滑動時手滑誤交
           const opts = q.options || [];
           const keys = ['A', 'B', 'C', 'D'];
+          let pickedOpt = null;
+          let pickedBtn = null;
           inputArea.innerHTML = `<div class="opt-list">${opts.map((opt, idx) =>
             `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}">
               <span class="opt-key">${keys[idx] || idx + 1}</span>
               <span>${renderChiHtml(opt)}</span>
             </button>`
-          ).join('')}</div>`;
+          ).join('')}</div>
+          <div class="action-btns"><button type="button" class="btn btn-primary" id="btnSubmitMc">提交答案</button></div>`;
           inputArea.querySelectorAll('.opt-btn').forEach(btn => btn.addEventListener('click', () => {
             if (sessionAnswered) return;
-            const chosen = btn.dataset.opt;
-            const ok = chosen === q.answer;
+            pickedOpt = btn.dataset.opt;
+            pickedBtn = btn;
+            inputArea.querySelectorAll('.opt-btn').forEach(b => b.classList.toggle('selected', b === btn));
+          }));
+          inputArea.querySelector('#btnSubmitMc').addEventListener('click', () => {
+            if (sessionAnswered) return;
+            if (pickedOpt === null) { showToast('請先點選一個答案哦！'); return; }
+            const ok = pickedOpt === q.answer;
             inputArea.querySelectorAll('.opt-btn').forEach(b => {
               b.disabled = true;
+              b.classList.remove('selected');
               if (b.dataset.opt === q.answer) b.classList.add('correct');
-              else if (b === btn && !ok) b.classList.add('wrong');
+              else if (b === pickedBtn && !ok) b.classList.add('wrong');
             });
-            recordAnswer(q, ok, chosen);
-          }));
+            inputArea.querySelector('#btnSubmitMc').disabled = true;
+            recordAnswer(q, ok, pickedOpt);
+          });
         }
       }
 
       function recordAnswer(q, ok, userVal) {
         sessionAnswered = true;
+        if (btnHintEl) btnHintEl.disabled = true;
         sessionResults.push({ q, ok, userVal });
         if (!q.isGen) state.seen[q.id] = true;
         if (!state.unitStats[q.unit]) state.unitStats[q.unit] = { right: 0, total: 0 };
         state.unitStats[q.unit].total += 1;
         if (ok) state.unitStats[q.unit].right += 1;
+        if (window.StudyLearning) {
+          window.StudyLearning.recordAttempt({
+            subject: 'chi',
+            id: q.id,
+            unitCode: q.unitCode || q.unit || '',
+            knowledgePoint: q.knowledgePoint || '',
+            difficulty: q.calibratedDifficulty || q.level || 'L2',
+            type: q.type || '',
+            correct: ok,
+            usedHint: sessionHintStep > 0
+          });
+        }
 
         let graduated = false;
         if (ok) {
@@ -1392,8 +1565,11 @@
             if (state.mistakes[q.id].streak >= 2) { delete state.mistakes[q.id]; graduated = true; }
           }
         } else {
+          const prev = state.mistakes[q.id];
           state.mistakes[q.id] = Object.assign({}, q, {
-            streak: 0, wrongCount: ((state.mistakes[q.id] && state.mistakes[q.id].wrongCount) || 0) + 1
+            streak: 0,
+            wrongCount: ((prev && prev.wrongCount) || 0) + 1,
+            reason: (prev && prev.reason) || ''
           });
         }
         saveState();
@@ -1402,9 +1578,20 @@
         const fb = document.getElementById('qFeedback');
         fb.className = 'feedback ' + (ok ? 'ok' : 'err');
         const extra = graduated ? '（已連續答對 2 次，自動移出錯題本！）' : '';
-        fb.innerHTML = `<div class="feedback-title">${ok ? '答對了！' + extra : '答錯了，已加入錯題本'}</div>
+        const titleStr = window.KidUX
+          ? (ok ? window.KidUX.okTitle('zh') + extra : window.KidUX.errTitle('zh'))
+          : (ok ? '答對了！' + extra : '沒關係，已收進錯題本一起攻克！');
+        fb.innerHTML = `<div class="feedback-title">${escapeHtml(titleStr)}</div>
           <div>標準答案：<strong>${renderChiHtml(q.answer)}</strong></div>
           <div style="margin-top:4px;">解析：${renderChiHtml(q.explain || '')}</div>`;
+        if (window.KidUX) {
+          if (ok) {
+            window.KidUX.Sound.correct();
+            window.KidUX.burstStars(fb);
+          } else {
+            window.KidUX.Sound.gentleHint();
+          }
+        }
         const btnNext = document.getElementById('btnNext');
         btnNext.textContent = sessionIndex + 1 >= currentSession.length ? '查看結果' : '下一題';
         btnNext.classList.remove('hidden');
@@ -1428,9 +1615,14 @@
         document.getElementById('summaryView').classList.remove('hidden');
         const right = sessionResults.filter(r => r.ok).length;
         const total = sessionResults.length;
+        const pct = total ? Math.round((right / total) * 100) : 0;
         document.getElementById('sumScore').textContent = `${right} / ${total}`;
-        document.getElementById('sumAcc').textContent = total ? `${Math.round((right / total) * 100)}%` : '0%';
+        document.getElementById('sumAcc').textContent = `${pct}%`;
         document.getElementById('sumTime').textContent = document.getElementById('chkTimer').checked ? fmtTime(elapsedSec) : '—';
+        if (window.KidUX && pct >= 80) {
+          window.KidUX.Sound.celebrate();
+          window.KidUX.burstStars(document.getElementById('sumAcc'));
+        }
         document.getElementById('sumReviewList').innerHTML = sessionResults.map((r, i) => `
           <div class="list-item" style="border-left:4px solid ${r.ok ? 'var(--ok)' : 'var(--err)'};">
             <div class="list-q">${i + 1}. ${renderChiHtml(r.q.prompt)}</div>
@@ -1446,15 +1638,48 @@
         b.classList.toggle('has-err', n > 0);
         updatePoolMeta();
       }
+      function getFilteredMistakes() {
+        const uSel = document.getElementById('mistakeUnitFilter');
+        const rSel = document.getElementById('mistakeReasonFilter');
+        const uf = uSel ? uSel.value : 'all';
+        const rf = rSel ? rSel.value : 'all';
+        return Object.values(state.mistakes).filter(m => {
+          if (uf !== 'all' && m.unit !== uf) return false;
+          if (rf !== 'all' && (m.reason || '') !== rf) return false;
+          return true;
+        });
+      }
       function renderMistakes() {
-        const list = Object.values(state.mistakes);
+        if (window.KidUX && window.StudyLearning) {
+          window.KidUX.renderMistakeClustersBox(document.getElementById('chiClusterSlot'), {
+            subject: 'chi',
+            lang: 'zh',
+            mistakeEntries: getChiMistakeEntries(),
+            onPracticeCluster: (cl) => launchChiAdaptive({ knowledgePoint: cl.knowledgePoint, count: Math.min(10, Math.max(5, cl.count + 2)) })
+          });
+        }
+        const uSel = document.getElementById('mistakeUnitFilter');
+        if (uSel && uSel.options.length <= 1) {
+          UNITS.forEach(u => {
+            const opt = document.createElement('option');
+            opt.value = u.id;
+            opt.textContent = `${u.label}・${u.title}`;
+            uSel.appendChild(opt);
+          });
+        }
+        const totalAll = Object.keys(state.mistakes).length;
+        const list = getFilteredMistakes();
+        const reasons = window.KidUX ? window.KidUX.getErrorReasons('zh') : [{ id: '', label: '未分類錯因' }];
         const wrap = document.getElementById('mistakeList');
         if (!list.length) {
-          wrap.innerHTML = `<div class="empty-state">目前沒有錯題，繼續保持！</div>`;
+          wrap.innerHTML = `<div class="empty-state">${totalAll ? '目前篩選條件下沒有錯題。' : '目前沒有錯題，繼續保持！'}</div>`;
           return;
         }
         wrap.innerHTML = list.map(m => {
           const uObj = UNITS.find(u => u.id === m.unit);
+          const reasonSel = `<select class="reason-select" data-mreason="${escapeHtml(m.id)}" aria-label="標記錯因">${
+            reasons.map(r => `<option value="${escapeHtml(r.id)}" ${(m.reason || '') === r.id ? 'selected' : ''}>${escapeHtml(r.label)}</option>`).join('')
+          }</select>`;
           return `<div class="list-item">
             <div class="list-head">
               <div class="pill-row">
@@ -1462,26 +1687,43 @@
                 <span class="pill pill-ex">${escapeHtml(TYPE_LABEL[m.type] || m.type || '選擇')}</span>
                 <span class="pill">連對 ${m.streak || 0} / 2</span>
               </div>
-              <button type="button" class="link-btn" data-del-m="${escapeHtml(m.id)}">移除</button>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                ${reasonSel}
+                <button type="button" class="link-btn" data-del-m="${escapeHtml(m.id)}">移除</button>
+              </div>
             </div>
             <div class="list-q">${renderChiHtml(m.prompt)}</div>
             <div class="list-a">答案：<strong>${renderChiHtml(m.answer)}</strong>｜${renderChiHtml(m.explain || '')}</div>
           </div>`;
         }).join('');
+        wrap.querySelectorAll('select[data-mreason]').forEach(sel => sel.addEventListener('change', () => {
+          if (state.mistakes[sel.dataset.mreason]) {
+            state.mistakes[sel.dataset.mreason].reason = sel.value;
+            saveState();
+            showToast('已更新錯因分類');
+          }
+        }));
         wrap.querySelectorAll('[data-del-m]').forEach(btn => btn.addEventListener('click', () => {
           delete state.mistakes[btn.dataset.delM]; saveState(); updateMistakeBadge(); renderMistakes();
         }));
       }
+      document.getElementById('mistakeUnitFilter').addEventListener('change', renderMistakes);
+      document.getElementById('mistakeReasonFilter').addEventListener('change', renderMistakes);
       document.getElementById('btnPracticeMistakes').addEventListener('click', () => {
-        const list = Object.values(state.mistakes);
-        if (!list.length) { showToast('目前沒有錯題'); return; }
+        const list = getFilteredMistakes();
+        if (!list.length) { showToast('目前沒有符合條件的錯題'); return; }
         startSession(shuffle(list));
       });
-      document.getElementById('btnClearMistakes').addEventListener('click', () => {
+      document.getElementById('btnClearMistakes').addEventListener('click', async () => {
+        if (!Object.keys(state.mistakes).length) { showToast('錯題本已是空的'); return; }
+        const ok = window.KidUX
+          ? await window.KidUX.confirmAction({ title: '清空中文錯題本？', message: '確定要清空所有中文錯題紀錄嗎？清空後無法復原。', confirmText: '確定清空', danger: true })
+          : true;
+        if (!ok) return;
         state.mistakes = {}; saveState(); updateMistakeBadge(); renderMistakes(); showToast('已清空錯題本');
       });
 
-      /* Question Bank Tab */
+      /* Question Bank Tab (Debounced Search + Pagination) */
       function renderBank() {
         const qStr = (document.getElementById('bankSearch').value || '').trim().toLowerCase();
         const uFilter = document.getElementById('bankUnitFilter').value;
@@ -1497,10 +1739,20 @@
             (q.explain || '').toLowerCase().includes(qStr)
           );
         }
-        document.getElementById('bankCount').textContent = `顯示 ${list.length} 題`;
+        const shown = list.slice(0, bankPageLimit);
+        document.getElementById('bankCount').textContent = `顯示 ${shown.length} / ${list.length} 題`;
+        const moreBtn = document.getElementById('btnBankMore');
+        if (moreBtn) {
+          if (list.length > shown.length) {
+            moreBtn.classList.remove('hidden');
+            moreBtn.textContent = `載入更多（剩餘 ${list.length - shown.length} 題）`;
+          } else {
+            moreBtn.classList.add('hidden');
+          }
+        }
         const wrap = document.getElementById('bankList');
         if (!list.length) { wrap.innerHTML = `<div class="empty-state">找不到符合條件的題目</div>`; return; }
-        wrap.innerHTML = list.map(q => {
+        wrap.innerHTML = shown.map(q => {
           const uObj = UNITS.find(u => u.id === q.unit);
           return `<div class="list-item">
             <div class="list-head">
@@ -1518,11 +1770,16 @@
         }).join('');
         wrap.querySelectorAll('[data-read-q]').forEach(btn => btn.addEventListener('click', () => speakText(btn.dataset.readQ)));
       }
-      document.getElementById('bankSearch').addEventListener('input', renderBank);
-      document.getElementById('bankUnitFilter').addEventListener('change', renderBank);
-      document.getElementById('bankShowEx').addEventListener('change', renderBank);
+      document.getElementById('bankSearch').addEventListener('input', () => {
+        clearTimeout(bankDebounceTimer);
+        bankDebounceTimer = setTimeout(() => { bankPageLimit = 50; renderBank(); }, 180);
+      });
+      document.getElementById('bankUnitFilter').addEventListener('change', () => { bankPageLimit = 50; renderBank(); });
+      document.getElementById('bankShowEx').addEventListener('change', () => { bankPageLimit = 50; renderBank(); });
+      const btnBankMore = document.getElementById('btnBankMore');
+      if (btnBankMore) btnBankMore.addEventListener('click', () => { bankPageLimit += 80; renderBank(); });
 
-      /* A4 Print Sheet (All 10 Types) */
+      /* A4 Print Sheet (All 10 Types, Shuffled Order Questions) */
       document.getElementById('btnPrintSheet').addEventListener('click', () => {
         const qs = buildSessionQuestions();
         if (!qs.length) { showToast('請先選擇單元'); return; }
@@ -1547,7 +1804,12 @@
           } else if (q.type === 'typo') {
             opts = `<div style="margin-top:4px;">${renderChiHtml(q.sentence || '')}　改正：（　）→（　）</div>`;
           } else if (q.type === 'order') {
-            opts = `<div style="margin-top:4px;">${(q.sentences || []).map(s => `（　）${renderChiHtml(s)}`).join('<br/>')}</div>`;
+            // 洗牌後再列印，避免直接洩漏正確排句順序
+            let shuffledSents = shuffle((q.sentences || []).slice());
+            if (shuffledSents.length > 1 && shuffledSents.every((s, idx) => s === q.sentences[idx])) {
+              [shuffledSents[0], shuffledSents[1]] = [shuffledSents[1], shuffledSents[0]];
+            }
+            opts = `<div style="margin-top:4px;">${shuffledSents.map(s => `（　）${renderChiHtml(s)}`).join('<br/>')}</div>`;
           } else if (q.type === 'noncont') {
             opts = `<div style="margin-top:4px;">${(q.statements || []).map(st => `${renderChiHtml(st.text)}（　）`).join('<br/>')}</div>`;
           } else {
@@ -1564,6 +1826,12 @@
       });
 
       /* Init */
+      if (window.KidUX) {
+        window.KidUX.injectTopbarControls({
+          lang: 'zh',
+          hasUnsavedQuiz: isQuizRunning
+        });
+      }
       updateMistakeBadge();
       updateVoiceUi();
       renderUnitGrid();

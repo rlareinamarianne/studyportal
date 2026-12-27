@@ -8,7 +8,8 @@ window.CHI_UNITS = [
   { id: 'U3', period: 'p1', label: '單元三', title: '古詩的啟示', desc: '《長歌行》《金縷衣》《觀書有感》・古詩理解三法' },
   { id: 'U4', period: 'p2', label: '單元四', title: '飛越名人村', desc: '《高錕與光纖》《籃球明星姚明》・成語褒貶・條件複句' },
   { id: 'U5', period: 'p2', label: '單元五', title: '名家的散文', desc: '《老藤椅》《桂花雨》・綜合修辭・借物抒情' },
-  { id: 'U6', period: 'p2', label: '單元六', title: '民以食為天', desc: '《豆腐頌》《中國菜》《春卷的故事》・說明方法與順序' }
+  { id: 'U6', period: 'p2', label: '單元六', title: '民以食為天', desc: '《豆腐頌》《中國菜》《春卷的故事》・說明方法與順序' },
+  { id: 'E1', period: 'p2', label: '延伸一', title: '大自然的話', desc: '《大自然的文字》《看雲識天氣》・分類與比喻・排句成段', isExt: true }
 ];
 
 window.CHI_PASSAGES = {

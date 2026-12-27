@@ -259,7 +259,7 @@
     const impAlt = (diff > den && (diff / g) % (den / g) !== 0) ? [`${diff / g}/${den / g}`] : [];
     return {
       id: makeId('U1S'), sig: `frsub:${w1}_${n1}/${d1}-${w2}_${n2}/${d2}`,
-      scope: 'core', isDynamic: true, unit: 'U1', topic: 'L4–L6',
+      scope: 'core', isDynamic: true, unit: 'U1', topic: 'L2',
       subtype: needBorrow ? 'frac_sub_borrow' : 'frac_sub',
       type: 'FR', diff: needBorrow ? 'L3' : 'L2', needsSimplify: true,
       prompt: `計算：${f1} － ${f2}（以最簡分數作答）`,
@@ -301,9 +301,9 @@
     const ans = formatScaledDecimal(prodInt, prodScale);
     return {
       id: makeId('U2M'), sig: `dmul:${aStr}x${bStr}`,
-      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L7–L8',
+      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L5–L6',
       subtype: prodScale >= 3 ? 'dec_mul_3dp' : 'dec_mul_2dp',
-      type: 'DEC', diff: prodScale >= 3 ? 'L3' : 'L2',
+      type: 'CAL', diff: prodScale >= 3 ? 'L3' : 'L2',
       prompt: `計算：${aStr} × ${bStr}`,
       answer: ans, aliases: [],
       step1Hint: `先當作整數 ${aInt} × ${bInt} 計算，兩個因數共有 ${prodScale} 位小數。`,
@@ -323,8 +323,8 @@
     const ans = formatScaledDecimal(prod, s1 + s2);
     return {
       id: makeId('U2S'), sig: `dshift:${aStr}x${bStr}`,
-      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L7', subtype: 'dec_shift',
-      type: 'DEC', diff: 'L1',
+      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L4–L5', subtype: 'dec_shift',
+      type: 'CAL', diff: 'L1',
       prompt: `已知 ${a} × ${b} = ${prod}，那麼 ${aStr} × ${bStr} = ？`,
       answer: ans, aliases: [],
       step1Hint: `數一數兩個因數的小數位數加起來共有幾位，把 ${prod} 的小數點向左移相同位數。`,
@@ -345,8 +345,8 @@
     const ans = formatScaledDecimal(baseDiff * 100 * cInt, 2 + cScale);
     return {
       id: makeId('U2D2'), sig: `ddist:${aStr}-${bStr}x${cStr}`,
-      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L9', subtype: 'dec_distributive',
-      type: 'DEC', diff: 'L3',
+      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L6', subtype: 'dec_distributive',
+      type: 'CAL', diff: 'L3',
       prompt: `利用分配律簡算：${aStr} × ${cStr} − ${bStr} × ${cStr}`,
       answer: ans, aliases: [],
       step1Hint: `兩項都有相同因數 ${cStr}，試先計算 (${aStr} − ${bStr})。`,
@@ -363,8 +363,8 @@
     const ans = formatScaledDecimal(qInt, qScale);
     return {
       id: makeId('U2V'), sig: `ddiv:${dividendStr}/${divInt}`,
-      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L10–L11', subtype: 'dec_div',
-      type: 'DEC', diff: 'L2',
+      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L7–L8', subtype: 'dec_div',
+      type: 'CAL', diff: 'L2',
       prompt: `計算：${dividendStr} ÷ ${divInt}`,
       answer: ans, aliases: [],
       step1Hint: `直式除法中，商的小數點要與被除數的小數點對齊。`,
@@ -392,9 +392,9 @@
     const ansExact = formatScaledDecimal(roundedInt, toScale, true);
     return {
       id: makeId('U2R'), sig: `drnd:${rawStr}:${toScale}`,
-      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L12',
+      scope: 'core', isDynamic: true, unit: 'U2', topic: 'L9',
       subtype: forceZero ? 'dec_rnd_zero' : 'dec_rnd',
-      type: 'DEC', diff: forceZero ? 'L3' : 'L2',
+      type: 'RND', diff: forceZero ? 'L3' : 'L2',
       strictZeros: true, roundPlaces: toScale,
       prompt: `將 ${rawStr} 四捨五入取近似值至小數點後 ${toScale} 位。`,
       answer: ansExact, aliases: [],
@@ -418,7 +418,7 @@
     const ans = `${coeff === 1 ? '' : coeff}${v}+${c}`;
     return {
       id: makeId('U3S'), sig: `algs:${a}${v}${op}${b}${v}+${c}`,
-      scope: 'core', isDynamic: true, unit: 'U3', topic: 'L13–L14', subtype: 'alg_simp',
+      scope: 'core', isDynamic: true, unit: 'U3', topic: 'L11', subtype: 'alg_simp',
       type: 'ALG', diff: 'L2',
       prompt: `化簡代數式：${a}${v} ＋ ${c} ${opZh} ${bPart}`,
       answer: ans, aliases: [`${c}+${coeff === 1 ? '' : coeff}${v}`],
@@ -442,7 +442,7 @@
       : [`A. ${eqOpt}`, `B. ${n1}${v} = ${n2}`, `C. ${expr1}`, `D. ${arith}`];
     return {
       id: makeId('U3C'), sig: `algc:${askEq ? 'eq' : 'ex'}:${v}:${n1}:${n2}`,
-      scope: 'core', isDynamic: true, unit: 'U3', topic: 'L13', subtype: 'alg_concept',
+      scope: 'core', isDynamic: true, unit: 'U3', topic: 'L10', subtype: 'alg_concept',
       type: 'ALG', diff: 'L1',
       prompt: askEq ? '下列哪一項是「方程」？' : '下列哪一項是「代數式」（不是方程也不是算式）？',
       options: opts,
@@ -465,7 +465,7 @@
       const rhs = ans + add;
       return {
         id: makeId('U4O'), sig: `eq1:${v}+${add}=${rhs}`,
-        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L15–L16', subtype: 'eq_one_step',
+        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L13', subtype: 'eq_one_step',
         type: 'EQ', diff: 'L1',
         prompt: `解方程：${v} + ${add} = ${rhs}，求 ${v}。`,
         answer: String(ans), aliases: [`${v}=${ans}`],
@@ -481,7 +481,7 @@
       const rhs = a * ans + b;
       return {
         id: makeId('U4T'), sig: `eq2:${a}${v}+${b}=${rhs}`,
-        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L17–L18', subtype: 'eq_two_step',
+        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L14', subtype: 'eq_two_step',
         type: 'EQ', diff: 'L2',
         prompt: `解方程：${a}${v} + ${b} = ${rhs}，求 ${v}。`,
         answer: String(ans), aliases: [`${v}=${ans}`],
@@ -498,7 +498,7 @@
       const ans = formatFracAnswer(ansN, d);
       return {
         id: makeId('U4F'), sig: `eqf:${v}+${n2}/${d}=${rhsN}/${d}`,
-        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L17', subtype: 'eq_frac',
+        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L14', subtype: 'eq_frac',
         type: 'EQ', diff: 'L3', needsSimplify: true,
         prompt: `解方程：${v} ＋ [[${n2}/${d}]] ＝ [[${rhsN}/${d}]]，求 ${v}（以最簡分數作答）。`,
         answer: ans, aliases: [`${v}=${ans}`],
@@ -513,7 +513,7 @@
     const rhs = (a + b) * ans;
     return {
       id: makeId('U4C'), sig: `eqc:${a}${v}+${b}${v}=${rhs}`,
-      scope: 'core', isDynamic: true, unit: 'U4', topic: 'L18', subtype: 'eq_combine',
+      scope: 'core', isDynamic: true, unit: 'U4', topic: 'L14', subtype: 'eq_combine',
       type: 'EQ', diff: 'L3',
       prompt: `解方程：${a}${v} + ${b}${v} = ${rhs}，求 ${v}。`,
       answer: String(ans), aliases: [`${v}=${ans}`],
@@ -547,7 +547,7 @@
     const vals = [a, 0, b, c];
     return {
       id: makeId('U5Z'), sig: `avgz:${vals.join(',')}`,
-      scope: 'core', isDynamic: true, unit: 'U5', topic: 'L19–L20', subtype: 'avg_zero_trap',
+      scope: 'core', isDynamic: true, unit: 'U5', topic: 'L17', subtype: 'avg_zero_trap',
       type: 'AVG', diff: 'L2', unitLabel: '本',
       extraHtml: renderAvgDataHTML(vals, '本', true),
       prompt: `${student.zh}連續 ${count} 週的借書數量如下，請問平均每週借書多少本？`,
@@ -573,7 +573,7 @@
     }
     return {
       id: makeId('U5T'), sig: `avgt:${prev.join(',')}:${targetAvg}`,
-      scope: 'core', isDynamic: true, unit: 'U5', topic: 'L21', subtype: 'avg_target_reverse',
+      scope: 'core', isDynamic: true, unit: 'U5', topic: 'L18', subtype: 'avg_target_reverse',
       type: 'AVG', diff: 'L3', unitLabel: '分',
       prompt: `${student.zh}前 3 次測驗分數分別是 ${prev.join('、')} 分。若希望 4 次平均達到 ${targetAvg} 分，第 4 次要考多少分？`,
       answer: String(finalNeed), aliases: [],
@@ -596,7 +596,7 @@
     if (memberVal <= 20 || memberVal >= 80) return genAvgNewMember();
     return {
       id: makeId('U5M'), sig: `avgm:${prevN}:${prevAvg}:${newAvg}`,
-      scope: 'core', isDynamic: true, unit: 'U5', topic: 'L21', subtype: 'avg_new_member',
+      scope: 'core', isDynamic: true, unit: 'U5', topic: 'L18', subtype: 'avg_new_member',
       type: 'AVG', diff: 'L3', unitLabel: '千克',
       prompt: `原本 ${prevN} 位同學平均體重 ${prevAvg} 千克，加入${student.zh}（${student.en}）後，${totalN} 人平均變成 ${newAvg} 千克。${student.zh}重多少千克？`,
       answer: String(memberVal), aliases: [],
@@ -623,7 +623,7 @@
     </svg>`;
     return {
       id: makeId('U6P'), sig: `gpara:${b}x${h}`,
-      scope: 'core', isDynamic: true, unit: 'U6', topic: 'L22', subtype: 'geo_para',
+      scope: 'core', isDynamic: true, unit: 'U6', topic: 'L21', subtype: 'geo_para',
       type: 'GEO', diff: 'L1', unitLabel: 'cm²', svgHtml,
       prompt: `平行四邊形的底是 ${b} cm，對應高是 ${h} cm，斜邊長 ${slant} cm，求面積（cm²）。`,
       answer: String(area), aliases: [`${area}cm²`, `${area}cm2`],
@@ -647,7 +647,7 @@
     </svg>`;
     return {
       id: makeId('U6T'), sig: `gtri:${b}x${h}`,
-      scope: 'core', isDynamic: true, unit: 'U6', topic: 'L23', subtype: 'geo_tri',
+      scope: 'core', isDynamic: true, unit: 'U6', topic: 'L22', subtype: 'geo_tri',
       type: 'GEO', diff: 'L1', unitLabel: 'm²', svgHtml,
       prompt: `三角形的底是 ${b} m，高是 ${h} m，求面積（m²）。`,
       answer: String(area), aliases: [`${area}m²`, `${area}m2`],
@@ -673,7 +673,7 @@
     </svg>`;
     return {
       id: makeId('U6Z'), sig: `gtrap:${top},${bot}x${h}`,
-      scope: 'core', isDynamic: true, unit: 'U6', topic: 'L24', subtype: 'geo_trap',
+      scope: 'core', isDynamic: true, unit: 'U6', topic: 'L23', subtype: 'geo_trap',
       type: 'GEO', diff: 'L2', unitLabel: 'cm²', svgHtml,
       prompt: `梯形上底 ${top} cm，下底 ${bot} cm，高 ${h} cm，求面積（cm²）。`,
       answer: String(area), aliases: [`${area}cm²`, `${area}cm2`],

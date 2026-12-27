@@ -1,4 +1,5 @@
-/* Legacy English Question Bank (merged into Ch 1–6 with passages linked) */
+/* Legacy English Question Bank (merged into Ch 1–6 with passages linked; P0 explanations & localization updated 2026.12.27-p0) */
+window.ENG_LEGACY_VERSION = '2026.12.27-p0';
 window.ENG_LEGACY_PASSAGES = {
   "newsletter": {
     "title": "Sunshine Primary Newsletter — Manners Week",
@@ -78,7 +79,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "jump the queue",
     "speechText": "There is a long line at the bus stop. We shouldn't blank.",
-    "explain": []
+    "explain": "Answer: \"jump the queue\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-phone",
@@ -95,7 +96,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "softly",
     "speechText": "We are in the library. Please put your mobile phone on mute and speak blank.",
-    "explain": []
+    "explain": "Answer: \"softly\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-adjadv",
@@ -112,7 +113,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "polite / politely",
     "speechText": "Miss Lee is a blank teacher. She always speaks blank to her students.",
-    "explain": []
+    "explain": "Answer: \"polite / politely\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-phonics",
@@ -129,7 +130,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "line",
     "speechText": "Phonics (Magic e): Which word has the SAME vowel sound as \"polite\"?",
-    "explain": []
+    "explain": "Answer: \"line\". Listen for the matching vowel/consonant sound pattern in Ch 1 phonics."
   },
   {
     "id": "lg-ch1-mc-mrt",
@@ -137,7 +138,7 @@ window.ENG_LEGACY_QS = [
     "type": "mc",
     "tag": "Ch 1: Good manners",
     "level": "L2",
-    "prompt": "On the MTR train, we should ____ to elderly people.",
+    "prompt": "On the LRT train, we should ____ to elderly people.",
     "options": [
       "offer our seats",
       "rush to the seats",
@@ -145,8 +146,8 @@ window.ENG_LEGACY_QS = [
       "lean on the doors"
     ],
     "answer": "offer our seats",
-    "speechText": "On the MTR train, we should blank to elderly people.",
-    "explain": []
+    "speechText": "On the LRT train, we should blank to elderly people.",
+    "explain": "Answer: \"offer our seats\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-fill-tidily",
@@ -161,7 +162,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Students should dress blank when they go to school.",
-    "explain": []
+    "explain": "Change \"tidy\" into the adverb of manner \"tidily\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-well",
@@ -176,7 +177,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Marcus plays the piano very blank .",
-    "explain": []
+    "explain": "Change \"good\" into the adverb of manner \"well\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-early",
@@ -191,7 +192,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We should arrive at school blank every morning.",
-    "explain": []
+    "explain": "Change \"early\" into the adverb of manner \"early\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-gently",
@@ -206,7 +207,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Please close the classroom door blank . Do not slam it!",
-    "explain": []
+    "explain": "Change \"gentle\" into the adverb of manner \"gently\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-noisily",
@@ -221,7 +222,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We shouldn't eat blank in the restaurant.",
-    "explain": []
+    "explain": "Change \"noisy\" into the adverb of manner \"noisily\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-reo-wait",
@@ -243,7 +244,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We should wait patiently at the bus stop.",
     "speechText": "We should wait patiently at the bus stop.",
-    "explain": []
+    "explain": "Correct sentence order: \"We should wait patiently at the bus stop.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-reo-push",
@@ -265,7 +266,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "You shouldn't push other passengers on the train.",
     "speechText": "You shouldn't push other passengers on the train.",
-    "explain": []
+    "explain": "Correct sentence order: \"You shouldn't push other passengers on the train.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-prf-jumps",
@@ -294,7 +295,7 @@ window.ENG_LEGACY_QS = [
       "jump"
     ],
     "speechText": "We shouldn't jumps the queue in the canteen.",
-    "explain": []
+    "explain": "After modal verbs like \"should / shouldn't\", use the base form of the verb: change \"jumps\" to \"jump\"."
   },
   {
     "id": "lg-ch1-prf-patient",
@@ -323,7 +324,7 @@ window.ENG_LEGACY_QS = [
       "patiently"
     ],
     "speechText": "Chloe always waits patient for the school bus.",
-    "explain": []
+    "explain": "Use the adverb of manner \"patiently\" to describe how an action is done (replace \"patient\")."
   },
   {
     "id": "lg-ch1-mc-napkin",
@@ -340,7 +341,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "clean our lips with a napkin",
     "speechText": "After eating noodles, we should blank.",
-    "explain": []
+    "explain": "Answer: \"clean our lips with a napkin\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-getoff",
@@ -357,7 +358,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "let people get off",
     "speechText": "When the train doors open, we should blank first.",
-    "explain": []
+    "explain": "Answer: \"let people get off\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-fast",
@@ -374,7 +375,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "fast",
     "speechText": "Oliver runs very blank. He won first place in the 100-metre race.",
-    "explain": []
+    "explain": "Answer: \"fast\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-hard",
@@ -391,7 +392,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "hard",
     "speechText": "Grace studies very blank before every English test.",
-    "explain": []
+    "explain": "Answer: \"hard\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-phonics2",
@@ -408,7 +409,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "mute",
     "speechText": "Phonics (Magic e): Which word has the SAME vowel sound as \"rude\"?",
-    "explain": []
+    "explain": "Answer: \"mute\". Listen for the matching vowel/consonant sound pattern in Ch 1 phonics."
   },
   {
     "id": "lg-ch1-mc-phonics3",
@@ -425,7 +426,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "soft",
     "speechText": "Phonics (Magic e): Which word does NOT have the same vowel sound as \"phone\"?",
-    "explain": []
+    "explain": "Answer: \"soft\". Listen for the matching vowel/consonant sound pattern in Ch 1 phonics."
   },
   {
     "id": "lg-ch1-fill-rudely",
@@ -440,7 +441,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We shouldn't speak blank to our parents or teachers.",
-    "explain": []
+    "explain": "Change \"rude\" into the adverb of manner \"rudely\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-angrily",
@@ -455,7 +456,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The driver shouted blank when someone jumped the queue.",
-    "explain": []
+    "explain": "Change \"angry\" into the adverb of manner \"angrily\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-comfortably",
@@ -470,7 +471,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Everyone sat blank in the quiet reading corner.",
-    "explain": []
+    "explain": "Change \"comfortable\" into the adverb of manner \"comfortably\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-late",
@@ -485,7 +486,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Hurry up! We shouldn't arrive at school blank .",
-    "explain": []
+    "explain": "Change \"late\" into the adverb of manner \"late\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-reo-mute",
@@ -506,7 +507,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Please put your mobile phone on mute.",
     "speechText": "Please put your mobile phone on mute.",
-    "explain": []
+    "explain": "Correct sentence order: \"Please put your mobile phone on mute.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-reo-kick",
@@ -529,7 +530,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "You shouldn't kick the seat in front of you.",
     "speechText": "You shouldn't kick the seat in front of you.",
-    "explain": []
+    "explain": "Correct sentence order: \"You shouldn't kick the seat in front of you.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-prf-slamming",
@@ -556,7 +557,7 @@ window.ENG_LEGACY_QS = [
       "slam"
     ],
     "speechText": "You shouldn't slamming the classroom door.",
-    "explain": []
+    "explain": "After modal verbs like \"should / shouldn't\", use the base form of the verb: change \"slamming\" to \"slam\"."
   },
   {
     "id": "lg-ch1-prf-goodly",
@@ -585,7 +586,7 @@ window.ENG_LEGACY_QS = [
       "well"
     ],
     "speechText": "Hannah sings very goodly in the school choir.",
-    "explain": []
+    "explain": "Use the adverb of manner \"well\" to describe how an action is done (replace \"goodly\")."
   },
   {
     "id": "lg-ch1-prf-lately",
@@ -613,7 +614,7 @@ window.ENG_LEGACY_QS = [
       "late"
     ],
     "speechText": "Owen arrived at school lately this morning.",
-    "explain": []
+    "explain": "Check adjective vs irregular adverb usage: change \"lately\" to \"late\"."
   },
   {
     "id": "lg-ch1-mc-bothand",
@@ -630,7 +631,8 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "both / and",
     "speechText": "It is cold today. I am wearing blank my coat blank my scarf.",
-    "explain": []
+    "explain": "Answer: \"both / and\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner.",
+    "duplicateOf": "ex-b3"
   },
   {
     "id": "lg-ch1-mc-orneg",
@@ -647,7 +649,8 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "or",
     "speechText": "I don't want to go to the beach on foot blank by bicycle.",
-    "explain": []
+    "explain": "Answer: \"or\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner.",
+    "duplicateOf": "ex-b4"
   },
   {
     "id": "lg-ch1-mc-iceskating",
@@ -664,7 +667,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "ice-skating",
     "speechText": "Which winter activity is spelt CORRECTLY?",
-    "explain": []
+    "explain": "Answer: \"ice-skating\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-fill-impatiently",
@@ -679,7 +682,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Look at that passenger! He is tapping his watch and waiting blank .",
-    "explain": []
+    "explain": "Change \"impatient\" into the adverb of manner \"impatiently\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-fill-hungrily",
@@ -694,7 +697,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Susan swam for a long time and felt hungry. She ate her lunch blank .",
-    "explain": []
+    "explain": "Change \"hungry\" into the adverb of manner \"hungrily\" to describe how the action is performed (watch -ily and irregular forms like good→well, fast→fast, hard→hard)."
   },
   {
     "id": "lg-ch1-prf-healthy",
@@ -724,7 +727,7 @@ window.ENG_LEGACY_QS = [
       "healthily"
     ],
     "speechText": "Grandma wants to be healthy, so she eats healthy.",
-    "explain": []
+    "explain": "Use the adverb of manner \"healthily\" to describe how an action is done (replace \"healthy\")."
   },
   {
     "id": "lg-ch1-prf-bad",
@@ -753,7 +756,7 @@ window.ENG_LEGACY_QS = [
       "badly"
     ],
     "speechText": "I did bad in my Maths test yesterday.",
-    "explain": []
+    "explain": "Use the adverb of manner \"badly\" to describe how an action is done (replace \"bad\")."
   },
   {
     "id": "lg-ch1-prf-messily",
@@ -783,7 +786,7 @@ window.ENG_LEGACY_QS = [
       "messy"
     ],
     "speechText": "Look at your messily room and tidy it now.",
-    "explain": []
+    "explain": "Check adjective vs irregular adverb usage: change \"messily\" to \"messy\"."
   },
   {
     "id": "lg-ch1-prf-quietly",
@@ -812,7 +815,7 @@ window.ENG_LEGACY_QS = [
       "quiet"
     ],
     "speechText": "Kelvin loves reading. He is a quietly boy.",
-    "explain": []
+    "explain": "Check adjective vs irregular adverb usage: change \"quietly\" to \"quiet\"."
   },
   {
     "id": "lg-ch1-prf-fastly",
@@ -842,7 +845,7 @@ window.ENG_LEGACY_QS = [
       "fast"
     ],
     "speechText": "Sita is a fast runner. She can run fastly.",
-    "explain": []
+    "explain": "Check adjective vs irregular adverb usage: change \"fastly\" to \"fast\"."
   },
   {
     "id": "lg-ch1-prf-hardly",
@@ -872,7 +875,7 @@ window.ENG_LEGACY_QS = [
       "hard"
     ],
     "speechText": "The exam is coming, so you must study hardly.",
-    "explain": []
+    "explain": "Check adjective vs irregular adverb usage: change \"hardly\" to \"hard\"."
   },
   {
     "id": "lg-ch1-mc-contrast1",
@@ -889,7 +892,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "early / late",
     "speechText": "We should arrive at school blank. We shouldn't arrive blank.",
-    "explain": []
+    "explain": "Answer: \"early / late\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-contrast2",
@@ -906,7 +909,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "quietly / softly",
     "speechText": "We should eat blank and talk blank on the train.",
-    "explain": []
+    "explain": "Answer: \"quietly / softly\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-mc-untidily",
@@ -923,7 +926,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "untidily",
     "speechText": "Look at your shirt! You shouldn't dress blank when you go to school.",
-    "explain": []
+    "explain": "Answer: \"untidily\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-fill-contloud",
@@ -938,7 +941,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Look at that man on the train! He is blank on his phone.",
-    "explain": []
+    "explain": "Answer: \"talking loudly\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-fill-contpat",
@@ -953,7 +956,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The students are blank behind the yellow line.",
-    "explain": []
+    "explain": "Answer: \"waiting patiently\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-fill-contquiet",
@@ -968,7 +971,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Shh! Amy is blank in the quiet reading corner.",
-    "explain": []
+    "explain": "Answer: \"reading quietly\". In Ch 1 (Good manners), use \"should / shouldn't + base verb\" and appropriate polite behaviour phrases or adverbs of manner."
   },
   {
     "id": "lg-ch1-reo-wakeup",
@@ -990,7 +993,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We should wake up early in the morning.",
     "speechText": "We should wake up early in the morning.",
-    "explain": []
+    "explain": "Correct sentence order: \"We should wake up early in the morning.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-reo-talksoft",
@@ -1011,7 +1014,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We should talk softly on the train.",
     "speechText": "We should talk softly on the train.",
-    "explain": []
+    "explain": "Correct sentence order: \"We should talk softly on the train.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-reo-arrivelate",
@@ -1031,7 +1034,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We shouldn't arrive late for school.",
     "speechText": "We shouldn't arrive late for school.",
-    "explain": []
+    "explain": "Correct sentence order: \"We shouldn't arrive late for school.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch1-prf-nosily",
@@ -1059,7 +1062,7 @@ window.ENG_LEGACY_QS = [
       "noisily"
     ],
     "speechText": "We shouldn't eat nosily in the restaurant.",
-    "explain": []
+    "explain": "Use the adverb of manner \"noisily\" to describe how an action is done (replace \"nosily\")."
   },
   {
     "id": "lg-ch2-mc-sorry",
@@ -1076,7 +1079,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "to",
     "speechText": "I broke Lucas's ruler by mistake. I should say sorry blank him.",
-    "explain": []
+    "explain": "Use the preposition \"to\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-mc-each",
@@ -1093,7 +1096,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "each other",
     "speechText": "Ryan and Noah are best friends. They always help blank.",
-    "explain": []
+    "explain": "Answer: \"each other\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-oneanother",
@@ -1110,7 +1113,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "one another",
     "speechText": "Mia, Grace and Zoe are in the same group. They share their secrets with blank.",
-    "explain": []
+    "explain": "Answer: \"one another\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-degree",
@@ -1127,7 +1130,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "a bit",
     "speechText": "Ethan is blank nervous before the English speech contest.",
-    "explain": []
+    "explain": "Answer: \"a bit\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-phonics",
@@ -1144,7 +1147,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "laugh",
     "speechText": "Phonics (/f/): In which word does \"gh\" make the /f/ sound (like \"phone\")?",
-    "explain": []
+    "explain": "Answer: \"laugh\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-fill-jealous",
@@ -1159,7 +1162,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Good friends should not be jealous blank each other.",
-    "explain": []
+    "explain": "Use the preposition \"of\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-fill-quarrel",
@@ -1174,7 +1177,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Don't quarrel blank your classmates over small things.",
-    "explain": []
+    "explain": "Use the preposition \"with\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-fill-tricks",
@@ -1189,7 +1192,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "It is mean to play tricks blank your younger brother.",
-    "explain": []
+    "explain": "Answer: \"on\". Check the verb tense and Ch 2 friendship vocabulary/preposition rules."
   },
   {
     "id": "lg-ch2-fill-lied",
@@ -1204,7 +1207,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Yesterday, Sam blank his mum, so she was very disappointed.",
-    "explain": []
+    "explain": "Answer: \"lied to\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-reo-geton",
@@ -1227,7 +1230,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Hannah and Sophia get on well with each other.",
     "speechText": "Hannah and Sophia get on well with each other.",
-    "explain": []
+    "explain": "Correct sentence order: \"Hannah and Sophia get on well with each other.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch2-reo-discuss",
@@ -1249,7 +1252,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We should discuss the problem with one another.",
     "speechText": "We should discuss the problem with one another.",
-    "explain": []
+    "explain": "Correct sentence order: \"We should discuss the problem with one another.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch2-prf-help",
@@ -1278,7 +1281,7 @@ window.ENG_LEGACY_QS = [
       "with"
     ],
     "speechText": "Claire always helps me at my English homework.",
-    "explain": []
+    "explain": "Check the fixed preposition collocation: replace \"at\" with \"with\"."
   },
   {
     "id": "lg-ch2-prf-deg",
@@ -1308,7 +1311,7 @@ window.ENG_LEGACY_QS = [
       "nervous"
     ],
     "speechText": "Leo felt a bit nervously before the piano exam.",
-    "explain": []
+    "explain": "Proofreading fix: change \"nervously\" to \"nervous\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch2-mc-proud",
@@ -1325,7 +1328,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "of",
     "speechText": "My parents are very proud blank me because I helped an old lady cross the road.",
-    "explain": []
+    "explain": "Use the preposition \"of\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-mc-shout",
@@ -1342,7 +1345,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "at",
     "speechText": "Good friends should listen to each other and never shout blank each other.",
-    "explain": []
+    "explain": "Answer: \"at\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-lookafter",
@@ -1359,7 +1362,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "look after",
     "speechText": "When Mum is busy, I help blank my baby brother.",
-    "explain": []
+    "explain": "Answer: \"look after\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-feelings",
@@ -1376,7 +1379,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "embarrassed",
     "speechText": "Zoe tripped and fell in front of the whole class. She felt very blank.",
-    "explain": []
+    "explain": "Answer: \"embarrassed\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-phonics2",
@@ -1393,7 +1396,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "cough / photo",
     "speechText": "Phonics (/f/): Which pair of words BOTH have the /f/ sound?",
-    "explain": []
+    "explain": "Answer: \"cough / photo\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-fill-mean",
@@ -1408,7 +1411,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We should be nice to our classmates, not mean blank them.",
-    "explain": []
+    "explain": "Use the preposition \"to\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-fill-agree",
@@ -1423,7 +1426,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I completely agree blank your idea for the class party.",
-    "explain": []
+    "explain": "Use the preposition \"with\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-fill-fun",
@@ -1438,7 +1441,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "It is rude to make fun blank other people's mistakes.",
-    "explain": []
+    "explain": "Use the preposition \"of\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-fill-oneanother",
@@ -1453,7 +1456,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "All five members of our team encourage blank during the race.",
-    "explain": []
+    "explain": "Answer: \"one another\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-fill-makeup",
@@ -1468,7 +1471,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "After the argument yesterday, Liam said sorry and made up blank Owen.",
-    "explain": []
+    "explain": "Use the preposition \"with\" here. Review Ch 2 collocations: of (afraid/scared/jealous/take care/make fun), to (nice/mean/friendly/listen/say sorry/talk/lie), with (get on/share/help/play/fight/quarrel/discuss/agree/angry)."
   },
   {
     "id": "lg-ch2-reo-takecare",
@@ -1490,7 +1493,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Good friends always take care of each other.",
     "speechText": "Good friends always take care of each other.",
-    "explain": []
+    "explain": "Correct sentence order: \"Good friends always take care of each other.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch2-reo-upset",
@@ -1512,7 +1515,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Sophia was a little upset about her test.",
     "speechText": "Sophia was a little upset about her test.",
-    "explain": []
+    "explain": "Correct sentence order: \"Sophia was a little upset about her test.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch2-prf-sorry",
@@ -1541,7 +1544,7 @@ window.ENG_LEGACY_QS = [
       "to"
     ],
     "speechText": "Marcus said sorry with his sister after dinner.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"with\" to \"to\"."
   },
   {
     "id": "lg-ch2-prf-each3",
@@ -1572,7 +1575,7 @@ window.ENG_LEGACY_QS = [
       "one another"
     ],
     "speechText": "Ben, Leo and Sam share toys with each other.",
-    "explain": []
+    "explain": "Proofreading fix: change \"each other\" to \"one another\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch2-mc-puzzled",
@@ -1589,7 +1592,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "a little puzzled",
     "speechText": "I can't understand the sum in the Maths test. I am blank.",
-    "explain": []
+    "explain": "Answer: \"a little puzzled\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-shocked",
@@ -1606,7 +1609,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "very shocked",
     "speechText": "Fiona was blank when she heard about the car accident.",
-    "explain": []
+    "explain": "Answer: \"very shocked\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-disappointed",
@@ -1623,7 +1626,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "a bit disappointed",
     "speechText": "Jane only got a B+ in her project. She felt blank.",
-    "explain": []
+    "explain": "Answer: \"a bit disappointed\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-writeto",
@@ -1640,7 +1643,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "write / to",
     "speechText": "Every December, I blank a Christmas card blank Santa Claus.",
-    "explain": []
+    "explain": "Answer: \"write / to\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-fill-listento",
@@ -1655,7 +1658,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Marcus is very naughty. He never blank his mother.",
-    "explain": []
+    "explain": "Answer: \"listens to\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-sharedwith",
@@ -1672,7 +1675,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "shared / with",
     "speechText": "Last Friday I forgot my umbrella, so my friend blank hers blank me.",
-    "explain": []
+    "explain": "Answer: \"shared / with\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-prf-listens",
@@ -1701,7 +1704,7 @@ window.ENG_LEGACY_QS = [
       "listens"
     ],
     "speechText": "Marcus never listen to his mother at home.",
-    "explain": []
+    "explain": "Proofreading fix: change \"listen\" to \"listens\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch2-mc-annoyed",
@@ -1718,7 +1721,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "annoyed",
     "speechText": "Ben kept kicking my chair during the film. I felt really blank.",
-    "explain": []
+    "explain": "Answer: \"annoyed\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-disagree",
@@ -1735,7 +1738,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "disagree with",
     "speechText": "It is okay to blank your friends politely if you have a different idea.",
-    "explain": []
+    "explain": "Answer: \"disagree with\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-degstrong",
@@ -1752,7 +1755,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "so",
     "speechText": "Miss Wong hit the table and shouted when I forgot my homework again. She was blank angry.",
-    "explain": []
+    "explain": "Answer: \"so\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-degweak",
@@ -1769,7 +1772,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "a bit",
     "speechText": "I dropped my pencil case in class. Luckily not many classmates noticed, so I was only blank embarrassed.",
-    "explain": []
+    "explain": "Answer: \"a bit\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-mc-degworried",
@@ -1786,7 +1789,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "so",
     "speechText": "I failed my Maths test and could not eat my lunch at all. I was blank worried.",
-    "explain": []
+    "explain": "Answer: \"so\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-fill-sharing",
@@ -1801,7 +1804,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Helen is generous. She likes blank her snacks with her classmates.",
-    "explain": []
+    "explain": "Answer: \"sharing\". Check the verb tense and Ch 2 friendship vocabulary/preposition rules."
   },
   {
     "id": "lg-ch2-fill-takescare",
@@ -1816,7 +1819,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "My elder sister always blank of our little puppy at home.",
-    "explain": []
+    "explain": "Answer: \"takes care\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-fill-disagree",
@@ -1831,7 +1834,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Sometimes I blank my brother, but we never shout at each other.",
-    "explain": []
+    "explain": "Answer: \"disagree with\". Review Ch 2 collocations (of / to / with), feelings adjectives, and degree adverbs (a little / a bit vs very / really)."
   },
   {
     "id": "lg-ch2-reo-annoyed",
@@ -1854,7 +1857,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "She was a bit annoyed with her naughty brother.",
     "speechText": "She was a bit annoyed with her naughty brother.",
-    "explain": []
+    "explain": "Correct sentence order: \"She was a bit annoyed with her naughty brother.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch2-prf-disagree",
@@ -1883,7 +1886,7 @@ window.ENG_LEGACY_QS = [
       "with"
     ],
     "speechText": "I disagree to your plan for the outing.",
-    "explain": []
+    "explain": "Check the fixed preposition collocation: replace \"to\" with \"with\"."
   },
   {
     "id": "lg-ch3-mc-in",
@@ -1900,7 +1903,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "in",
     "speechText": "Who is the boy blank the checked shirt and the bow tie?",
-    "explain": []
+    "explain": "Use \"in\" for clothing, shoes, hats, and gloves (e.g. in a vest, in trainers, in sandals)."
   },
   {
     "id": "lg-ch3-mc-with",
@@ -1917,7 +1920,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "with",
     "speechText": "Look! My aunt is the woman blank the curly blonde hair and sunglasses.",
-    "explain": []
+    "explain": "Use \"with\" for body features, hairstyles, and accessories (e.g. with curly hair, with freckles, with glasses)."
   },
   {
     "id": "lg-ch3-mc-who",
@@ -1934,7 +1937,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "who is",
     "speechText": "Grace is the girl blank looking at the colourful butterflies.",
-    "explain": []
+    "explain": "Answer: \"who is\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-mc-simile",
@@ -1951,7 +1954,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "like peas in a pod",
     "speechText": "The twin sisters look exactly the same. They are blank.",
-    "explain": []
+    "explain": "Answer: \"like peas in a pod\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-mc-phonics",
@@ -1968,7 +1971,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "car",
     "speechText": "Phonics (air / are): Which word has a DIFFERENT vowel sound from \"hair\"?",
-    "explain": []
+    "explain": "Answer: \"car\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-inmittens",
@@ -1984,7 +1987,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The little girl blank the pink mittens is my cousin.",
-    "explain": []
+    "explain": "Use \"in\" for clothing, shoes, hats, and gloves (e.g. in a vest, in trainers, in sandals)."
   },
   {
     "id": "lg-ch3-fill-withback",
@@ -1999,7 +2002,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The boy blank the blue backpack is waiting outside.",
-    "explain": []
+    "explain": "Use \"with\" for body features, hairstyles, and accessories (e.g. with curly hair, with freckles, with glasses)."
   },
   {
     "id": "lg-ch3-fill-whotaking",
@@ -2014,7 +2017,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Uncle Ben is the man blank photos near the fountain.",
-    "explain": []
+    "explain": "Answer: \"who is taking\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-whochat",
@@ -2029,7 +2032,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Owen and Liam are the boys blank happily under the tree.",
-    "explain": []
+    "explain": "Answer: \"who are chatting\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-reo-who",
@@ -2050,7 +2053,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Who's the girl with the round face?",
     "speechText": "Who's the girl with the round face?",
-    "explain": []
+    "explain": "Correct question order: \"Who's the girl with the round face?\" (start with \"Who's\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch3-reo-vest",
@@ -2072,7 +2075,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "The boy in the vest is playing chess.",
     "speechText": "The boy in the vest is playing chess.",
-    "explain": []
+    "explain": "Correct sentence order: \"The boy in the vest is playing chess.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch3-prf-shorts",
@@ -2101,7 +2104,7 @@ window.ENG_LEGACY_QS = [
       "in"
     ],
     "speechText": "Look at the boy with the green shorts.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"with\" to \"in\"."
   },
   {
     "id": "lg-ch3-prf-drinks",
@@ -2130,7 +2133,7 @@ window.ENG_LEGACY_QS = [
       "drinking"
     ],
     "speechText": "Jack is the boy who is drinks water.",
-    "explain": []
+    "explain": "Proofreading fix: change \"drinks\" to \"drinking\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch3-mc-sandals",
@@ -2147,7 +2150,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "in",
     "speechText": "My cousin is the boy blank the brown sandals and striped T-shirt.",
-    "explain": []
+    "explain": "Use \"in\" for clothing, shoes, hats, and gloves (e.g. in a vest, in trainers, in sandals)."
   },
   {
     "id": "lg-ch3-mc-beard",
@@ -2164,7 +2167,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "with",
     "speechText": "That friendly baker is the man blank the beard and the big smile.",
-    "explain": []
+    "explain": "Use \"with\" for body features, hairstyles, and accessories (e.g. with curly hair, with freckles, with glasses)."
   },
   {
     "id": "lg-ch3-mc-whoare",
@@ -2181,7 +2184,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "who are",
     "speechText": "Emma and Claire are the girls blank sitting on the bench.",
-    "explain": []
+    "explain": "Answer: \"who are\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-mc-simile2",
@@ -2198,7 +2201,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "as slow as a snail",
     "speechText": "Hurry up, Noah! You are walking blank and we will miss the bus.",
-    "explain": []
+    "explain": "Answer: \"as slow as a snail\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-mc-pattern",
@@ -2215,7 +2218,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "floral",
     "speechText": "Auntie May is wearing a blank dress with lots of pretty flowers on it.",
-    "explain": []
+    "explain": "Answer: \"floral\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-insuit",
@@ -2230,7 +2233,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The gentleman blank the grey suit is our school principal.",
-    "explain": []
+    "explain": "Use \"in\" for clothing, shoes, hats, and gloves (e.g. in a vest, in trainers, in sandals)."
   },
   {
     "id": "lg-ch3-fill-withponytail",
@@ -2245,7 +2248,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Who is the girl blank the long ponytail?",
-    "explain": []
+    "explain": "Use \"with\" for body features, hairstyles, and accessories (e.g. with curly hair, with freckles, with glasses)."
   },
   {
     "id": "lg-ch3-fill-whowearing",
@@ -2260,7 +2263,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Mia is the girl blank a floral dress on the stage.",
-    "explain": []
+    "explain": "Answer: \"who is wearing\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-whorunning",
@@ -2275,7 +2278,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Those are the boys blank around the playground.",
-    "explain": []
+    "explain": "Answer: \"who are running\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-reo-umbrella",
@@ -2297,7 +2300,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "The woman with the umbrella is my aunt.",
     "speechText": "The woman with the umbrella is my aunt.",
-    "explain": []
+    "explain": "Correct sentence order: \"The woman with the umbrella is my aunt.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch3-reo-whosboy",
@@ -2319,7 +2322,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Who's the boy who is feeding the ducks?",
     "speechText": "Who's the boy who is feeding the ducks?",
-    "explain": []
+    "explain": "Correct question order: \"Who's the boy who is feeding the ducks?\" (start with \"Who's\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch3-prf-hair",
@@ -2349,7 +2352,7 @@ window.ENG_LEGACY_QS = [
       "with"
     ],
     "speechText": "Chloe is the girl in the long straight hair.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"in\" to \"with\"."
   },
   {
     "id": "lg-ch3-prf-double",
@@ -2380,7 +2383,7 @@ window.ENG_LEGACY_QS = [
       "who"
     ],
     "speechText": "Ryan is the boy who he is singing loudly.",
-    "explain": []
+    "explain": "Check pronoun / possessive form (\"who he\" → \"who\"). Remember: possessive pronouns stand alone without a noun, and \"its\" has no apostrophe."
   },
   {
     "id": "lg-ch3-mc-trainers",
@@ -2397,7 +2400,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "in",
     "speechText": "Who's the P.E. teacher blank the white trainers?",
-    "explain": []
+    "explain": "Use \"in\" for clothing, shoes, hats, and gloves (e.g. in a vest, in trainers, in sandals)."
   },
   {
     "id": "lg-ch3-mc-freckles",
@@ -2414,7 +2417,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "with",
     "speechText": "Lucy is the girl blank the freckles and the ponytail.",
-    "explain": []
+    "explain": "Use \"with\" for body features, hairstyles, and accessories (e.g. with curly hair, with freckles, with glasses)."
   },
   {
     "id": "lg-ch3-mc-whowears",
@@ -2431,7 +2434,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "who wears glasses",
     "speechText": "That boy wears glasses. His name is Jason. → Jason is the boy blank.",
-    "explain": []
+    "explain": "Answer: \"who wears glasses\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-whohas",
@@ -2446,7 +2449,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Eric is the boy blank headphones.",
-    "explain": []
+    "explain": "Answer: \"who has\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-wholoves",
@@ -2461,7 +2464,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Lily is the girl blank reading storybooks.",
-    "explain": []
+    "explain": "Answer: \"who loves\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-reo-whowears",
@@ -2482,7 +2485,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Jason is the boy who wears glasses.",
     "speechText": "Jason is the boy who wears glasses.",
-    "explain": []
+    "explain": "Correct sentence with relative clause \"who\": \"Jason is the boy who wears glasses.\" (keep the noun right before \"who\" and retain the original tense)."
   },
   {
     "id": "lg-ch3-prf-trainers",
@@ -2510,7 +2513,7 @@ window.ENG_LEGACY_QS = [
       "in"
     ],
     "speechText": "Who's the man with the white trainers?",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"with\" to \"in\"."
   },
   {
     "id": "lg-ch3-prf-vestspell",
@@ -2540,7 +2543,7 @@ window.ENG_LEGACY_QS = [
       "in"
     ],
     "speechText": "Little John is the boy with the red vest.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"with\" to \"in\"."
   },
   {
     "id": "lg-ch3-mc-spaghetti",
@@ -2557,7 +2560,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "straight",
     "speechText": "Amy's hair is like dry spaghetti. She is the girl with the blank hair.",
-    "explain": []
+    "explain": "Answer: \"straight\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-mc-waves",
@@ -2574,7 +2577,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "curly",
     "speechText": "Bella's hair looks like the waves of the sea. She has blank hair.",
-    "explain": []
+    "explain": "Answer: \"curly\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-mc-longface",
@@ -2591,7 +2594,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "with",
     "speechText": "Look at the cartoon! The tall clown is the man blank the long face and curly blonde hair.",
-    "explain": []
+    "explain": "Use \"with\" for body features, hairstyles, and accessories (e.g. with curly hair, with freckles, with glasses)."
   },
   {
     "id": "lg-ch3-mc-skipping",
@@ -2608,7 +2611,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "who is skipping",
     "speechText": "Irene is the girl blank in the playground right now.",
-    "explain": []
+    "explain": "Answer: \"who is skipping\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-vests",
@@ -2623,7 +2626,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Both waiters are wearing smart black blank at the restaurant.",
-    "explain": []
+    "explain": "Answer: \"vests\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-whoflying",
@@ -2638,7 +2641,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "George is the boy blank a kite on the hill.",
-    "explain": []
+    "explain": "Answer: \"who is flying\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-whobuilding",
@@ -2653,7 +2656,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Ada is the girl blank a sandcastle on the beach.",
-    "explain": []
+    "explain": "Answer: \"who is building\". In Ch 3 (Describing people), use \"in\" for clothes/footwear, \"with\" for physical features/accessories, and \"who\" to describe people."
   },
   {
     "id": "lg-ch3-fill-bowtie",
@@ -2669,7 +2672,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Donald is the boy blank the red bow tie.",
-    "explain": []
+    "explain": "Use \"in\" for clothing, shoes, hats, and gloves (e.g. in a vest, in trainers, in sandals)."
   },
   {
     "id": "lg-ch3-reo-sandcastle",
@@ -2692,7 +2695,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Ada is the girl who is building a sandcastle.",
     "speechText": "Ada is the girl who is building a sandcastle.",
-    "explain": []
+    "explain": "Correct sentence with relative clause \"who\": \"Ada is the girl who is building a sandcastle.\" (keep the noun right before \"who\" and retain the original tense)."
   },
   {
     "id": "lg-ch3-reo-flowers",
@@ -2716,7 +2719,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Sandy is the girl who is looking at the flowers.",
     "speechText": "Sandy is the girl who is looking at the flowers.",
-    "explain": []
+    "explain": "Correct sentence with relative clause \"who\": \"Sandy is the girl who is looking at the flowers.\" (keep the noun right before \"who\" and retain the original tense)."
   },
   {
     "id": "lg-ch3-prf-skiping",
@@ -2745,7 +2748,7 @@ window.ENG_LEGACY_QS = [
       "skipping"
     ],
     "speechText": "Irene is the girl who is skiping happily.",
-    "explain": []
+    "explain": "Proofreading fix: change \"skiping\" to \"skipping\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch4-mc-whosepl",
@@ -2762,7 +2765,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Whose",
     "speechText": "blank goggles are these? — They are mine.",
-    "explain": []
+    "explain": "Use \"Whose\" to ask who an object belongs to (\"Whose ... is this / are these?\")."
   },
   {
     "id": "lg-ch4-mc-earrings",
@@ -2779,7 +2782,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "are these / They're",
     "speechText": "Whose silver earrings blank? — blank hers.",
-    "explain": []
+    "explain": "Answer: \"are these / They're\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-belong",
@@ -2796,7 +2799,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "me / mine",
     "speechText": "This leather coin purse belongs to blank. It is blank.",
-    "explain": []
+    "explain": "Answer: \"me / mine\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-theirs",
@@ -2813,7 +2816,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "theirs",
     "speechText": "Marcus and Leo left their rackets here. These rackets are blank.",
-    "explain": []
+    "explain": "Use the possessive pronoun \"theirs\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-mc-verbpl",
@@ -2830,7 +2833,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "are",
     "speechText": "Your headphones are black, and mine blank white.",
-    "explain": []
+    "explain": "Answer: \"are\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-hers",
@@ -2845,7 +2848,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "This is Sophia's hairbrush. It is blank .",
-    "explain": []
+    "explain": "Use the possessive pronoun \"hers\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-fill-ours",
@@ -2860,7 +2863,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We bought this tote bag together. It is blank .",
-    "explain": []
+    "explain": "Use the possessive pronoun \"ours\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-fill-yours",
@@ -2875,7 +2878,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I forgot my mirror. May I borrow blank ?",
-    "explain": []
+    "explain": "Use the possessive pronoun \"yours\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-fill-whoseis",
@@ -2890,7 +2893,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank this diamond ring? — It's Mum's.",
-    "explain": []
+    "explain": "Answer: \"Whose is\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-reo-whose",
@@ -2909,7 +2912,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Whose woollen cardigan is this?",
     "speechText": "Whose woollen cardigan is this?",
-    "explain": []
+    "explain": "Correct question order: \"Whose woollen cardigan is this?\" (start with \"Whose\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch4-reo-belong",
@@ -2929,7 +2932,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Those crystal bracelets belong to her.",
     "speechText": "Those crystal bracelets belong to her.",
-    "explain": []
+    "explain": "Correct sentence order: \"Those crystal bracelets belong to her.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch4-prf-mine",
@@ -2958,7 +2961,7 @@ window.ENG_LEGACY_QS = [
       "mine"
     ],
     "speechText": "I cannot find me so I borrowed his.",
-    "explain": []
+    "explain": "Check pronoun / possessive form (\"me\" → \"mine\"). Remember: possessive pronouns stand alone without a noun, and \"its\" has no apostrophe."
   },
   {
     "id": "lg-ch4-prf-goggles",
@@ -2984,7 +2987,7 @@ window.ENG_LEGACY_QS = [
       "are"
     ],
     "speechText": "Whose swimming goggles is these?",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"is\" with \"are\"."
   },
   {
     "id": "lg-ch4-mc-his",
@@ -3001,7 +3004,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "his",
     "speechText": "Lucas forgot his wristband. Is this blue wristband blank?",
-    "explain": []
+    "explain": "Use the possessive pronoun \"his\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-mc-material",
@@ -3018,7 +3021,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "woollen",
     "speechText": "Mum wears a warm blank cardigan in winter.",
-    "explain": []
+    "explain": "Answer: \"woollen\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-whosevs",
@@ -3035,7 +3038,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Who's",
     "speechText": "blank the girl holding the silver mirror? — That's Grace.",
-    "explain": []
+    "explain": "Use \"Who's\" (= Who is) to ask about a person's identity."
   },
   {
     "id": "lg-ch4-mc-belongpl",
@@ -3052,7 +3055,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "belong / us",
     "speechText": "These purple headphones blank to blank.",
-    "explain": []
+    "explain": "Answer: \"belong / us\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-mineis",
@@ -3069,7 +3072,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "mine",
     "speechText": "Your student card is in your bag, and blank is on the teacher's desk.",
-    "explain": []
+    "explain": "Use the possessive pronoun \"mine\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-fill-theirs",
@@ -3084,7 +3087,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Those rackets belong to Noah and Ryan. They are blank .",
-    "explain": []
+    "explain": "Use the possessive pronoun \"theirs\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-fill-his",
@@ -3099,7 +3102,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "This is Ethan's sunhat. It is blank .",
-    "explain": []
+    "explain": "Use the possessive pronoun \"his\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-fill-belongsto",
@@ -3114,7 +3117,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "That gold necklace blank my grandmother.",
-    "explain": []
+    "explain": "Answer: \"belongs to\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-whoseare",
@@ -3129,7 +3132,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank earmuffs are these? — They are Chloe's.",
-    "explain": []
+    "explain": "Use \"Whose\" to ask who an object belongs to (\"Whose ... is this / are these?\")."
   },
   {
     "id": "lg-ch4-reo-earrings",
@@ -3148,7 +3151,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Whose silver earrings are these?",
     "speechText": "Whose silver earrings are these?",
-    "explain": []
+    "explain": "Correct question order: \"Whose silver earrings are these?\" (start with \"Whose\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch4-reo-theirs",
@@ -3167,7 +3170,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Those black headphones are theirs.",
     "speechText": "Those black headphones are theirs.",
-    "explain": []
+    "explain": "Correct sentence order: \"Those black headphones are theirs.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch4-prf-yours",
@@ -3196,7 +3199,7 @@ window.ENG_LEGACY_QS = [
       "yours"
     ],
     "speechText": "My hairbrush is pink and your's is blue.",
-    "explain": []
+    "explain": "Check pronoun / possessive form (\"your's\" → \"yours\"). Remember: possessive pronouns stand alone without a noun, and \"its\" has no apostrophe."
   },
   {
     "id": "lg-ch4-prf-belong",
@@ -3224,7 +3227,7 @@ window.ENG_LEGACY_QS = [
       "belongs"
     ],
     "speechText": "This cotton tote bag belong to him.",
-    "explain": []
+    "explain": "Proofreading fix: change \"belong\" to \"belongs\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch4-mc-subwe",
@@ -3241,7 +3244,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We",
     "speechText": "Replace the underlined words: \"My sister and I\" are not good at Maths. → blank are not good at Maths.",
-    "explain": []
+    "explain": "Answer: \"We\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-objus",
@@ -3258,7 +3261,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "us",
     "speechText": "Replace the underlined words: No one tells \"my friend and me\" to go in. → No one tells blank to go in.",
-    "explain": []
+    "explain": "Answer: \"us\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-objthem",
@@ -3275,7 +3278,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "them",
     "speechText": "The policeman caught \"the children\" crossing the road. → The policeman caught blank.",
-    "explain": []
+    "explain": "Answer: \"them\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-herssub",
@@ -3292,7 +3295,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Hers",
     "speechText": "I think this water bottle is Amber's. blank is pink and white.",
-    "explain": []
+    "explain": "Use the possessive pronoun \"Hers\" because there is no noun immediately after it."
   },
   {
     "id": "lg-ch4-mc-isthisyours",
@@ -3309,7 +3312,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "yours / mine",
     "speechText": "A: Is this watch blank?   B: Yes, it's blank.",
-    "explain": []
+    "explain": "Answer: \"yours / mine\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-arethese",
@@ -3326,7 +3329,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "yours / they're ours",
     "speechText": "A: Are these diamond rings blank?   B: Yes, blank.",
-    "explain": []
+    "explain": "Answer: \"yours / they're ours\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-objhim",
@@ -3341,7 +3344,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I am very proud of my father. I am proud of blank .",
-    "explain": []
+    "explain": "Answer: \"him\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-notours",
@@ -3357,7 +3360,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Are these gloves yours? — No, they blank .",
-    "explain": []
+    "explain": "Answer: \"aren't ours\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-reo-isthis",
@@ -3376,7 +3379,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Is this silver necklace yours?",
     "speechText": "Is this silver necklace yours?",
-    "explain": []
+    "explain": "Correct question order: \"Is this silver necklace yours?\" (start with \"Is\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch4-mc-defmirror",
@@ -3393,7 +3396,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "a mirror",
     "speechText": "Guess the item: You look into this glass object to see your face.",
-    "explain": []
+    "explain": "Answer: \"a mirror\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-defracket",
@@ -3410,7 +3413,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "a racket",
     "speechText": "Guess the item: You hold this sports equipment to hit a ball in tennis or badminton.",
-    "explain": []
+    "explain": "Answer: \"a racket\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-defgoggles",
@@ -3427,7 +3430,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "goggles",
     "speechText": "Guess the item: Swimmers wear these over their eyes to protect them underwater.",
-    "explain": []
+    "explain": "Answer: \"goggles\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-material2",
@@ -3444,7 +3447,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "silver / leather",
     "speechText": "Dad bought a shiny blank watch and a brown blank wallet for his trip.",
-    "explain": []
+    "explain": "Answer: \"silver / leather\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-material3",
@@ -3461,7 +3464,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "cotton / woollen",
     "speechText": "In summer, I prefer wearing a cool blank top instead of a thick blank cardigan.",
-    "explain": []
+    "explain": "Answer: \"cotton / woollen\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-mc-qmine",
@@ -3478,7 +3481,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "they're mine",
     "speechText": "A: Are these earrings yours?   B: Yes, blank.",
-    "explain": []
+    "explain": "Answer: \"they're mine\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-defhairbrush",
@@ -3493,7 +3496,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "You use this object to make your hair neat and tidy. It is blank .",
-    "explain": []
+    "explain": "Answer: \"a hairbrush\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-defpurse",
@@ -3508,7 +3511,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "You keep your coins and small notes inside this little bag. It is blank .",
-    "explain": []
+    "explain": "Answer: \"a coin purse\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-fill-notmine",
@@ -3524,7 +3527,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Is this backpack yours? — No, it blank .",
-    "explain": []
+    "explain": "Answer: \"isn't mine\". Review Ch 4 lost-and-found items, materials, \"Whose\" vs \"Who's\", and possessive pronouns."
   },
   {
     "id": "lg-ch4-reo-hairclips",
@@ -3543,7 +3546,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Are these hair clips yours?",
     "speechText": "Are these hair clips yours?",
-    "explain": []
+    "explain": "Correct question order: \"Are these hair clips yours?\" (start with \"Are\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch4-reo-notminetheirs",
@@ -3564,7 +3567,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "They aren't mine because they are theirs.",
     "speechText": "They aren't mine because they are theirs.",
-    "explain": []
+    "explain": "Correct sentence order: \"They aren't mine because they are theirs.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch4-prf-isearrings",
@@ -3590,7 +3593,7 @@ window.ENG_LEGACY_QS = [
       "Are"
     ],
     "speechText": "Is these crystal earrings yours?",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"Is\" with \"Are\"."
   },
   {
     "id": "lg-ch5-mc-yet",
@@ -3607,7 +3610,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "yet",
     "speechText": "Have you printed out the e-ticket blank?",
-    "explain": []
+    "explain": "Use \"yet\" at the end of negative sentences and questions in the Present Perfect."
   },
   {
     "id": "lg-ch5-mc-already",
@@ -3624,7 +3627,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "already",
     "speechText": "Dad has blank exchanged some money at the bank.",
-    "explain": []
+    "explain": "Use \"already\" before the past participle in positive Present Perfect sentences."
   },
   {
     "id": "lg-ch5-mc-vocab",
@@ -3641,7 +3644,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "search for information",
     "speechText": "Before going to Thailand, we should blank about the country online.",
-    "explain": []
+    "explain": "Answer: \"search for information\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-neg",
@@ -3658,7 +3661,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "hasn't packed",
     "speechText": "Chloe blank her suitcase yet. She will do it tonight.",
-    "explain": []
+    "explain": "Answer: \"hasn't packed\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-phonics",
@@ -3675,7 +3678,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "coin",
     "speechText": "Phonics (oi / oy): Which word has the SAME vowel sound as \"enjoy\"?",
-    "explain": []
+    "explain": "Answer: \"coin\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-just",
@@ -3690,7 +3693,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We blank our lunch. Let's go sightseeing now!",
-    "explain": []
+    "explain": "Answer: \"have just finished\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-bought",
@@ -3705,7 +3708,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Has Auntie blank any souvenirs for us yet?",
-    "explain": []
+    "explain": "Answer: \"bought\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-written",
@@ -3720,7 +3723,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Ryan has already blank three postcards to his friends.",
-    "explain": []
+    "explain": "Answer: \"written\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-havent",
@@ -3736,7 +3739,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I blank a local tour yet.",
-    "explain": []
+    "explain": "Answer: \"haven't booked\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-reo-yet",
@@ -3756,7 +3759,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Have you packed your suitcase yet?",
     "speechText": "Have you packed your suitcase yet?",
-    "explain": []
+    "explain": "Correct question order: \"Have you packed your suitcase yet?\" (start with \"Have\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch5-reo-already",
@@ -3777,7 +3780,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Mum has already printed out the e-ticket.",
     "speechText": "Mum has already printed out the e-ticket.",
-    "explain": []
+    "explain": "Correct Present Perfect word order: \"Mum has already printed out the e-ticket.\" (\"already/just/ever/never\" goes before the past participle; \"yet\" goes at the end)."
   },
   {
     "id": "lg-ch5-prf-wrote",
@@ -3805,7 +3808,7 @@ window.ENG_LEGACY_QS = [
       "written"
     ],
     "speechText": "Mia has already wrote her packing list.",
-    "explain": []
+    "explain": "Proofreading fix: change \"wrote\" to \"written\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch5-prf-already",
@@ -3832,7 +3835,7 @@ window.ENG_LEGACY_QS = [
       "yet"
     ],
     "speechText": "Ethan hasn't exchanged any money already.",
-    "explain": []
+    "explain": "Check Present Perfect signal words: use \"already/just\" in positive sentences, \"yet\" at the end of negatives/questions, \"ever\" in questions, and \"never\" without \"not\". Change \"already\" to \"yet\"."
   },
   {
     "id": "lg-ch5-mc-just",
@@ -3849,7 +3852,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "just",
     "speechText": "Hurry! The tour bus has blank arrived at the hotel entrance.",
-    "explain": []
+    "explain": "Use \"just\" before the past participle in positive Present Perfect sentences."
   },
   {
     "id": "lg-ch5-mc-vocab2",
@@ -3866,7 +3869,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "fasten their seat belts",
     "speechText": "Before boarding the plane, passengers must blank for safety.",
-    "explain": []
+    "explain": "Answer: \"fasten their seat belts\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-havehas",
@@ -3883,7 +3886,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Have",
     "speechText": "blank your parents packed their suitcases yet?",
-    "explain": []
+    "explain": "Answer: \"Have\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-ppirregular",
@@ -3900,7 +3903,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "sent",
     "speechText": "Sophia has already blank her grandmother a postcard from Osaka.",
-    "explain": []
+    "explain": "Answer: \"sent\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-phonics2",
@@ -3917,7 +3920,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "going",
     "speechText": "Phonics (oi / oy): Which word does NOT have the /ɔɪ/ sound?",
-    "explain": []
+    "explain": "Answer: \"going\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-already",
@@ -3932,7 +3935,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Dad blank a local tour for our family.",
-    "explain": []
+    "explain": "Answer: \"has already booked\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-spoken",
@@ -3947,7 +3950,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Have you blank to any local people in Japan yet?",
-    "explain": []
+    "explain": "Answer: \"spoken\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-made",
@@ -3962,7 +3965,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Marcus has already blank two travel videos of our trip.",
-    "explain": []
+    "explain": "Answer: \"made\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-done",
@@ -3978,7 +3981,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We blank any sightseeing yet because it is raining.",
-    "explain": []
+    "explain": "Answer: \"haven't done\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-reo-just",
@@ -3998,7 +4001,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "She has just exchanged some money.",
     "speechText": "She has just exchanged some money.",
-    "explain": []
+    "explain": "Correct Present Perfect word order: \"She has just exchanged some money.\" (\"already/just/ever/never\" goes before the past participle; \"yet\" goes at the end)."
   },
   {
     "id": "lg-ch5-reo-notyet",
@@ -4018,7 +4021,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We haven't met our relatives yet.",
     "speechText": "We haven't met our relatives yet.",
-    "explain": []
+    "explain": "Correct Present Perfect word order: \"We haven't met our relatives yet.\" (\"already/just/ever/never\" goes before the past participle; \"yet\" goes at the end)."
   },
   {
     "id": "lg-ch5-prf-eaten",
@@ -4046,7 +4049,7 @@ window.ENG_LEGACY_QS = [
       "eaten"
     ],
     "speechText": "Have you ate any local food yet?",
-    "explain": []
+    "explain": "Proofreading fix: change \"ate\" to \"eaten\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch5-prf-have",
@@ -4075,7 +4078,7 @@ window.ENG_LEGACY_QS = [
       "has"
     ],
     "speechText": "Ryan have just printed out his hotel voucher.",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"have\" with \"has\"."
   },
   {
     "id": "lg-ch5-mc-qa1",
@@ -4092,7 +4095,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "have",
     "speechText": "A: Have you packed your suitcase yet?   B: Yes, I blank.",
-    "explain": []
+    "explain": "Answer: \"have\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-qa2",
@@ -4109,7 +4112,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "hasn't",
     "speechText": "A: Has Dad exchanged any Japanese yen yet?   B: No, he blank.",
-    "explain": []
+    "explain": "Answer: \"hasn't\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-alreadyend",
@@ -4126,7 +4129,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "already",
     "speechText": "We don't need to print the e-tickets now. Mum has printed them out blank.",
-    "explain": []
+    "explain": "Use \"already\" before the past participle in positive Present Perfect sentences."
   },
   {
     "id": "lg-ch5-mc-ppchoose",
@@ -4143,7 +4146,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "chosen",
     "speechText": "My sister has already blank a nice hotel near the beach.",
-    "explain": []
+    "explain": "Answer: \"chosen\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-ppforget",
@@ -4160,7 +4163,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "forgotten",
     "speechText": "Oh no! Uncle Ben has blank to bring his passport to the airport!",
-    "explain": []
+    "explain": "Answer: \"forgotten\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-vocab3",
@@ -4177,7 +4180,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "do some sightseeing",
     "speechText": "When we arrive in Tokyo, we will blank to visit the famous shrines and gardens.",
-    "explain": []
+    "explain": "Answer: \"do some sightseeing\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-phonics3",
@@ -4194,7 +4197,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "toy / join",
     "speechText": "Phonics (oi / oy): Which pair of words BOTH have the /ɔɪ/ sound?",
-    "explain": []
+    "explain": "Answer: \"toy / join\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-read",
@@ -4209,7 +4212,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I blank the guidebook about Thailand already.",
-    "explain": []
+    "explain": "Answer: \"have read\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-given",
@@ -4224,7 +4227,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The tour guide has just blank each student a map of the museum.",
-    "explain": []
+    "explain": "Answer: \"given\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-found",
@@ -4239,7 +4242,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Have you blank your missing boarding pass yet?",
-    "explain": []
+    "explain": "Answer: \"found\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-notpacked",
@@ -4255,7 +4258,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "My cousins blank their luggage yet.",
-    "explain": []
+    "explain": "Answer: \"haven't packed\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-justlanded",
@@ -4270,7 +4273,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Look at the screen! Our flight blank at the airport.",
-    "explain": []
+    "explain": "Answer: \"has just landed\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-worn",
@@ -4285,7 +4288,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Chloe has already blank her new sunhat twice on this tour.",
-    "explain": []
+    "explain": "Answer: \"worn\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-reo-search",
@@ -4306,7 +4309,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Have they searched for information online yet?",
     "speechText": "Have they searched for information online yet?",
-    "explain": []
+    "explain": "Correct question order: \"Have they searched for information online yet?\" (start with \"Have\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch5-reo-justbuy",
@@ -4327,7 +4330,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Dad has just bought four train tickets.",
     "speechText": "Dad has just bought four train tickets.",
-    "explain": []
+    "explain": "Correct Present Perfect word order: \"Dad has just bought four train tickets.\" (\"already/just/ever/never\" goes before the past participle; \"yet\" goes at the end)."
   },
   {
     "id": "lg-ch5-prf-buy",
@@ -4356,7 +4359,7 @@ window.ENG_LEGACY_QS = [
       "bought"
     ],
     "speechText": "Mum has already buy some souvenirs for Grandma.",
-    "explain": []
+    "explain": "Proofreading fix: change \"buy\" to \"bought\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch5-prf-haspl",
@@ -4385,7 +4388,7 @@ window.ENG_LEGACY_QS = [
       "Have"
     ],
     "speechText": "Has your parents checked the weather report yet?",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"Has\" with \"Have\"."
   },
   {
     "id": "lg-ch5-prf-yetpos",
@@ -4415,7 +4418,7 @@ window.ENG_LEGACY_QS = [
       "just"
     ],
     "speechText": "We have yet visited the famous night market.",
-    "explain": []
+    "explain": "Check Present Perfect signal words: use \"already/just\" in positive sentences, \"yet\" at the end of negatives/questions, \"ever\" in questions, and \"never\" without \"not\". Change \"yet\" to \"already\"."
   },
   {
     "id": "lg-ch5-mc-swept",
@@ -4432,7 +4435,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has / swept",
     "speechText": "Jenny is very helpful. She blank already blank the living room floor.",
-    "explain": []
+    "explain": "Answer: \"has / swept\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-hung",
@@ -4449,7 +4452,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has / hung",
     "speechText": "Dad blank already blank up the wet washing on the balcony.",
-    "explain": []
+    "explain": "Answer: \"has / hung\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-blown",
@@ -4466,7 +4469,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "blown",
     "speechText": "Has Kenny blank up the colourful balloons for the party yet?",
-    "explain": []
+    "explain": "Answer: \"blown\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-thrown",
@@ -4483,7 +4486,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "thrown",
     "speechText": "Ben has already blank away the old newspapers.",
-    "explain": []
+    "explain": "Answer: \"thrown\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-mc-ironed",
@@ -4500,7 +4503,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "ironed",
     "speechText": "Have you blank the school uniforms yet? — Yes, I've already done it.",
-    "explain": []
+    "explain": "Answer: \"ironed\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-tidied",
@@ -4515,7 +4518,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I blank my bedroom and swept the floor already.",
-    "explain": []
+    "explain": "Answer: \"have tidied\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-folded",
@@ -4530,7 +4533,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Molly blank all the clean towels neatly.",
-    "explain": []
+    "explain": "Answer: \"has folded\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-fed",
@@ -4545,7 +4548,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Have you blank the dog yet? — No, I haven't.",
-    "explain": []
+    "explain": "Answer: \"fed\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-fill-had",
@@ -4560,7 +4563,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Grandpa blank his afternoon tea already.",
-    "explain": []
+    "explain": "Answer: \"has had\". In Ch 5 (Going on a tour), form the Present Perfect with \"have/has + past participle\" and pair with already / just / yet."
   },
   {
     "id": "lg-ch5-reo-balloon",
@@ -4581,7 +4584,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Has Kenny blown up the balloon yet?",
     "speechText": "Has Kenny blown up the balloon yet?",
-    "explain": []
+    "explain": "Correct question order: \"Has Kenny blown up the balloon yet?\" (start with \"Has\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch5-reo-ironed",
@@ -4601,7 +4604,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "I have already ironed the clothes.",
     "speechText": "I have already ironed the clothes.",
-    "explain": []
+    "explain": "Correct Present Perfect word order: \"I have already ironed the clothes.\" (\"already/just/ever/never\" goes before the past participle; \"yet\" goes at the end)."
   },
   {
     "id": "lg-ch5-prf-threw",
@@ -4629,7 +4632,7 @@ window.ENG_LEGACY_QS = [
       "thrown"
     ],
     "speechText": "Dad has already threw away the rubbish.",
-    "explain": []
+    "explain": "Proofreading fix: change \"threw\" to \"thrown\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch5-prf-blew",
@@ -4657,7 +4660,7 @@ window.ENG_LEGACY_QS = [
       "blown"
     ],
     "speechText": "Kenny hasn't blew up the balloons yet.",
-    "explain": []
+    "explain": "Proofreading fix: change \"blew\" to \"blown\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch6-mc-ever",
@@ -4674,7 +4677,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "ever",
     "speechText": "Have you blank been to Japan? — Yes, I have been there twice.",
-    "explain": []
+    "explain": "Use \"ever\" in Present Perfect questions to ask about life experiences (\"Have you ever ...?\")."
   },
   {
     "id": "lg-ch6-mc-times",
@@ -4691,7 +4694,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Twice",
     "speechText": "How many times have you visited Thailand? — blank.",
-    "explain": []
+    "explain": "Use \"Twice\" to answer \"How many times\" (use \"once\" and \"twice\", never \"one time / two times\")."
   },
   {
     "id": "lg-ch6-mc-beengone",
@@ -4708,7 +4711,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has gone",
     "speechText": "Uncle Tom is not in Hong Kong now. He blank to London on a business trip.",
-    "explain": []
+    "explain": "Answer: \"has gone\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-ppvspast",
@@ -4725,7 +4728,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "have been / ate",
     "speechText": "I blank to Tokyo twice. I blank sushi at a fish market there last summer.",
-    "explain": []
+    "explain": "Answer: \"have been / ate\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-phonics",
@@ -4742,7 +4745,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "character",
     "speechText": "Phonics (ch): In which word does \"ch\" make the /k/ sound (like \"school\")?",
-    "explain": []
+    "explain": "Answer: \"character\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-never",
@@ -4757,7 +4760,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "No, I have blank been to a chocolate factory before.",
-    "explain": []
+    "explain": "Use \"never\" in affirmative verb forms to express zero experience (\"I have never ...\")."
   },
   {
     "id": "lg-ch6-fill-taken",
@@ -4772,7 +4775,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Have you ever blank a ride in a hot-air balloon?",
-    "explain": []
+    "explain": "Answer: \"taken\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-visited",
@@ -4787,7 +4790,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We blank a fishing village when we went to Japan in 2024.",
-    "explain": []
+    "explain": "Answer: \"visited\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-howmany",
@@ -4802,7 +4805,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank have you been to Korea? — Three times.",
-    "explain": []
+    "explain": "Answer: \"How many times\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-reo-ever",
@@ -4822,7 +4825,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Have you ever explored a cave?",
     "speechText": "Have you ever explored a cave?",
-    "explain": []
+    "explain": "Correct question order: \"Have you ever explored a cave?\" (start with \"Have\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch6-reo-past",
@@ -4845,7 +4848,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "She watched a play at a theatre last year.",
     "speechText": "She watched a play at a theatre last year.",
-    "explain": []
+    "explain": "Correct sentence order: \"She watched a play at a theatre last year.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch6-prf-times",
@@ -4874,7 +4877,7 @@ window.ENG_LEGACY_QS = [
       "twice"
     ],
     "speechText": "I have visited that castle two times.",
-    "explain": []
+    "explain": "Check Present Perfect signal words: use \"already/just\" in positive sentences, \"yet\" at the end of negatives/questions, \"ever\" in questions, and \"never\" without \"not\". Change \"two times\" to \"twice\"."
   },
   {
     "id": "lg-ch6-prf-never",
@@ -4902,7 +4905,7 @@ window.ENG_LEGACY_QS = [
       "has"
     ],
     "speechText": "Lucas hasn't never eaten roast turkey before.",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"hasn't\" with \"has\"."
   },
   {
     "id": "lg-ch6-prf-goes",
@@ -4932,7 +4935,7 @@ window.ENG_LEGACY_QS = [
       "been"
     ],
     "speechText": "Noah has never went skiing in his life.",
-    "explain": []
+    "explain": "Proofreading fix: change \"went\" to \"gone\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch6-mc-food",
@@ -4949,7 +4952,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "pineapple fried rice",
     "speechText": "When we visited Thailand, we ate delicious blank.",
-    "explain": []
+    "explain": "Answer: \"pineapple fried rice\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-once",
@@ -4966,7 +4969,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "once",
     "speechText": "Have you ever ridden in a hot-air balloon? — Yes, blank.",
-    "explain": []
+    "explain": "Use \"once\" to answer \"How many times\" (use \"once\" and \"twice\", never \"one time / two times\")."
   },
   {
     "id": "lg-ch6-mc-been2",
@@ -4983,7 +4986,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has been",
     "speechText": "Chloe is showing us her photos from Korea. She blank to Korea three times.",
-    "explain": []
+    "explain": "Answer: \"has been\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-detailpast",
@@ -5000,7 +5003,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "went on",
     "speechText": "A: Have you ever visited a castle?  B: Yes! I blank a tour at a castle in 2023.",
-    "explain": []
+    "explain": "Answer: \"went on\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-phonics2",
@@ -5017,7 +5020,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Christmas / choir",
     "speechText": "Phonics (ch): Which pair of words BOTH have the /k/ sound for \"ch\"?",
-    "explain": []
+    "explain": "Answer: \"Christmas / choir\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-ridden",
@@ -5032,7 +5035,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Has Leo ever blank a camel in the desert?",
-    "explain": []
+    "explain": "Answer: \"ridden\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-flown",
@@ -5047,7 +5050,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I have never blank in a helicopter before.",
-    "explain": []
+    "explain": "Answer: \"flown\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-took",
@@ -5062,7 +5065,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Yesterday, we blank photos with cartoon characters at the theme park.",
-    "explain": []
+    "explain": "Answer: \"took\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-seen",
@@ -5077,7 +5080,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Have you ever blank dolphins at an aquarium?",
-    "explain": []
+    "explain": "Answer: \"seen\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-reo-howmany",
@@ -5099,7 +5102,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "How many times have you been to Japan?",
     "speechText": "How many times have you been to Japan?",
-    "explain": []
+    "explain": "Correct question order: \"How many times have you been to Japan?\" (start with \"How\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch6-reo-never",
@@ -5120,7 +5123,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "I have never visited a chocolate factory.",
     "speechText": "I have never visited a chocolate factory.",
-    "explain": []
+    "explain": "Correct Present Perfect word order: \"I have never visited a chocolate factory.\" (\"already/just/ever/never\" goes before the past participle; \"yet\" goes at the end)."
   },
   {
     "id": "lg-ch6-prf-onetime",
@@ -5149,7 +5152,7 @@ window.ENG_LEGACY_QS = [
       "once"
     ],
     "speechText": "Mia has been to Australia one time.",
-    "explain": []
+    "explain": "Check Present Perfect signal words: use \"already/just\" in positive sentences, \"yet\" at the end of negatives/questions, \"ever\" in questions, and \"never\" without \"not\". Change \"one time\" to \"once\"."
   },
   {
     "id": "lg-ch6-prf-wentyear",
@@ -5179,7 +5182,7 @@ window.ENG_LEGACY_QS = [
       "visited"
     ],
     "speechText": "We have visited a fishing village last month.",
-    "explain": []
+    "explain": "Proofreading fix: change \"have visited\" to \"visited\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch6-mc-beenvsgone2",
@@ -5196,7 +5199,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has gone",
     "speechText": "Where is Grace? — She blank to the souvenir shop. She will be back in ten minutes.",
-    "explain": []
+    "explain": "Answer: \"has gone\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-beenvsgone3",
@@ -5213,7 +5216,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has been",
     "speechText": "Marcus knows Tokyo very well because he blank there four times.",
-    "explain": []
+    "explain": "Answer: \"has been\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-contrast1",
@@ -5230,7 +5233,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Have / ridden / rode",
     "speechText": "A: blank you ever blank a camel?   B: Yes, I blank one in Egypt two years ago.",
-    "explain": []
+    "explain": "Answer: \"Have / ridden / rode\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-contrast2",
@@ -5247,7 +5250,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has / gone / was",
     "speechText": "Sophia blank never blank skiing before, so she blank excited when it snowed last winter.",
-    "explain": []
+    "explain": "Answer: \"has / gone / was\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-food2",
@@ -5264,7 +5267,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "fish and chips",
     "speechText": "In England, many tourists love eating blank by the seaside.",
-    "explain": []
+    "explain": "Answer: \"fish and chips\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-everneg",
@@ -5281,7 +5284,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "never",
     "speechText": "Have you ever watched a play at a theatre? — No, blank.",
-    "explain": []
+    "explain": "Use \"never\" in affirmative verb forms to express zero experience (\"I have never ...\")."
   },
   {
     "id": "lg-ch6-mc-phonics3",
@@ -5298,7 +5301,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "church",
     "speechText": "Phonics (ch): Which word has a DIFFERENT \"ch\" sound from \"Christmas\"?",
-    "explain": []
+    "explain": "Answer: \"church\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-eaten",
@@ -5313,7 +5316,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Have you ever blank roast turkey at Christmas?",
-    "explain": []
+    "explain": "Answer: \"eaten\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-drunk",
@@ -5328,7 +5331,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Noah has never blank fresh coconut water before.",
-    "explain": []
+    "explain": "Answer: \"drunk\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-swum",
@@ -5343,7 +5346,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Has Emma ever blank in the sea in Okinawa?",
-    "explain": []
+    "explain": "Answer: \"swum\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-wentpast",
@@ -5358,7 +5361,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "My family blank on a boat trip along the river last summer.",
-    "explain": []
+    "explain": "Answer: \"went\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-hasbeento",
@@ -5373,7 +5376,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Auntie May blank Singapore twice, and she loves the gardens there.",
-    "explain": []
+    "explain": "Answer: \"has been to\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-driven",
@@ -5388,7 +5391,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Has Uncle David ever blank a camper van in Australia?",
-    "explain": []
+    "explain": "Answer: \"driven\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-reo-beentwice",
@@ -5409,7 +5412,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We have been to Ocean Park twice.",
     "speechText": "We have been to Ocean Park twice.",
-    "explain": []
+    "explain": "Correct sentence order: \"We have been to Ocean Park twice.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch6-reo-pastdetail",
@@ -5431,7 +5434,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "I ate fresh sushi in Tokyo last year.",
     "speechText": "I ate fresh sushi in Tokyo last year.",
-    "explain": []
+    "explain": "Correct sentence order: \"I ate fresh sushi in Tokyo last year.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch6-prf-flew",
@@ -5460,7 +5463,7 @@ window.ENG_LEGACY_QS = [
       "flown"
     ],
     "speechText": "Have you ever flew in a hot-air balloon?",
-    "explain": []
+    "explain": "Proofreading fix: change \"flew\" to \"flown\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch6-prf-gonebeen",
@@ -5489,7 +5492,7 @@ window.ENG_LEGACY_QS = [
       "been"
     ],
     "speechText": "My sister has gone to Korea three times.",
-    "explain": []
+    "explain": "Proofreading fix: change \"gone\" to \"been\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch6-prf-pastpp2",
@@ -5520,7 +5523,7 @@ window.ENG_LEGACY_QS = [
       "watched"
     ],
     "speechText": "Owen has watched a musical in London in 2023.",
-    "explain": []
+    "explain": "Proofreading fix: change \"has watched\" to \"watched\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-ch6-mc-porkchop",
@@ -5537,7 +5540,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "rice with deep-fried pork chop",
     "speechText": "In Japan, Denise ate sushi at a fish market and blank.",
-    "explain": []
+    "explain": "Answer: \"rice with deep-fried pork chop\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-goose",
@@ -5554,7 +5557,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "roast goose",
     "speechText": "When Joyce travelled in China, she explored a cave and ate blank.",
-    "explain": []
+    "explain": "Answer: \"roast goose\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-evyet",
@@ -5571,7 +5574,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "ever / never",
     "speechText": "Have you blank been to Canada, Jason? — No, I've blank been there.",
-    "explain": []
+    "explain": "Answer: \"ever / never\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-whatdid",
@@ -5588,7 +5591,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "did / do",
     "speechText": "A: Have you ever been to Japan?  B: Yes, I have.  A: What blank you blank there?",
-    "explain": []
+    "explain": "Answer: \"did / do\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-mc-koalas",
@@ -5605,7 +5608,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "taken",
     "speechText": "How many times have you blank photos with koalas? — Once.",
-    "explain": []
+    "explain": "Answer: \"taken\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-met",
@@ -5620,7 +5623,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I have blank cartoon characters at Disneyland three times.",
-    "explain": []
+    "explain": "Answer: \"met\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-goneon",
@@ -5635,7 +5638,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "How many times have you blank rides at a theme park?",
-    "explain": []
+    "explain": "Answer: \"gone on\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-fill-explored",
@@ -5650,7 +5653,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Last summer, Joyce blank a dark cave and went on a boat trip.",
-    "explain": []
+    "explain": "Answer: \"explored\". In Ch 6 (Travel fun), use Present Perfect for experiences (ever/never/How many times) and Simple Past when a specific past time is given."
   },
   {
     "id": "lg-ch6-reo-whatdid",
@@ -5669,7 +5672,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "What did you do there?",
     "speechText": "What did you do there?",
-    "explain": []
+    "explain": "Correct question order: \"What did you do there?\" (start with \"What\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch6-reo-koalas",
@@ -5690,7 +5693,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "I have taken photos with koalas once.",
     "speechText": "I have taken photos with koalas once.",
-    "explain": []
+    "explain": "Correct sentence order: \"I have taken photos with koalas once.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-ch6-reo-rides",
@@ -5712,7 +5715,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "How many times have you gone on rides?",
     "speechText": "How many times have you gone on rides?",
-    "explain": []
+    "explain": "Correct question order: \"How many times have you gone on rides?\" (start with \"How\", followed by auxiliary/subject and main verb)."
   },
   {
     "id": "lg-ch6-prf-yetsub",
@@ -5740,7 +5743,7 @@ window.ENG_LEGACY_QS = [
       "ever"
     ],
     "speechText": "Have you yet been to Canada before?",
-    "explain": []
+    "explain": "Check Present Perfect signal words: use \"already/just\" in positive sentences, \"yet\" at the end of negatives/questions, \"ever\" in questions, and \"never\" without \"not\". Change \"yet\" to \"ever\"."
   },
   {
     "id": "lg-ch6-prf-diddone",
@@ -5769,7 +5772,7 @@ window.ENG_LEGACY_QS = [
       "do"
     ],
     "speechText": "What did you did in Japan last year?",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"did\" with \"do\"."
   },
   {
     "id": "lg-tm-mc-pres",
@@ -5786,7 +5789,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "walks",
     "speechText": "Marcus usually blank to school on foot every morning.",
-    "explain": []
+    "explain": "Use Simple Present (\"walks\") for habits or regular routines (watch third-person singular -s/-es)."
   },
   {
     "id": "lg-tm-mc-cont",
@@ -5803,7 +5806,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "are singing",
     "speechText": "Listen! The birds blank sweetly in the park right now.",
-    "explain": []
+    "explain": "Use Present Continuous (\"are singing\") for an action happening right now."
   },
   {
     "id": "lg-tm-mc-past",
@@ -5820,7 +5823,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "went on",
     "speechText": "My family blank a boat trip on the river three days ago.",
-    "explain": []
+    "explain": "Use Simple Past (\"went on\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-mc-fut",
@@ -5837,7 +5840,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "will have",
     "speechText": "I hope we blank a great time at the theme park next Sunday.",
-    "explain": []
+    "explain": "Use Simple Future (\"will have\") for a planned future action."
   },
   {
     "id": "lg-tm-mc-perf",
@@ -5854,7 +5857,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "has / read",
     "speechText": "Sophia blank already blank three English storybooks this month.",
-    "explain": []
+    "explain": "Use Present Perfect (\"has / read\") for life experiences or completed actions linked to the present (have/has + past participle)."
   },
   {
     "id": "lg-tm-fill-cont",
@@ -5869,7 +5872,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Look! The little puppy blank after a butterfly at the moment.",
-    "explain": []
+    "explain": "Use Present Continuous (\"is running\") for an action happening right now."
   },
   {
     "id": "lg-tm-fill-past",
@@ -5884,7 +5887,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Last night, Chloe blank her mum a beautiful birthday card.",
-    "explain": []
+    "explain": "Use Simple Past (\"drew\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-fill-perf",
@@ -5900,7 +5903,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Ethan blank his breakfast yet, so he is still hungry.",
-    "explain": []
+    "explain": "Use Present Perfect (\"hasn't eaten\") for life experiences or completed actions linked to the present (have/has + past participle)."
   },
   {
     "id": "lg-tm-fill-fut",
@@ -5915,7 +5918,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Tomorrow afternoon, our class blank a temple on Lantau Island.",
-    "explain": []
+    "explain": "Use Simple Future (\"will visit\") for a planned future action."
   },
   {
     "id": "lg-tm-fill-perf2",
@@ -5930,7 +5933,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "So far, Liam blank three gold medals in swimming competitions.",
-    "explain": []
+    "explain": "Use Present Perfect (\"has won\") for life experiences or completed actions linked to the present (have/has + past participle)."
   },
   {
     "id": "lg-tm-prf-will",
@@ -5959,7 +5962,7 @@ window.ENG_LEGACY_QS = [
       "visit"
     ],
     "speechText": "Tomorrow morning, we will visited the science museum.",
-    "explain": []
+    "explain": "Proofreading fix: change \"visited\" to \"visit\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-tm-prf-everyday",
@@ -5988,7 +5991,7 @@ window.ENG_LEGACY_QS = [
       "plays"
     ],
     "speechText": "Grace play the violin every evening after dinner.",
-    "explain": []
+    "explain": "Proofreading fix: change \"play\" to \"plays\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-tm-mc-pres2",
@@ -6005,7 +6008,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "boils",
     "speechText": "Water blank at 100 degrees Celsius.",
-    "explain": []
+    "explain": "Check the time signal word and subject agreement in the sentence to choose the right verb form: \"boils\"."
   },
   {
     "id": "lg-tm-mc-cont2",
@@ -6022,7 +6025,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "is sleeping",
     "speechText": "Be quiet! The baby blank in the bedroom right now.",
-    "explain": []
+    "explain": "Use Present Continuous (\"is sleeping\") for an action happening right now."
   },
   {
     "id": "lg-tm-mc-past2",
@@ -6039,7 +6042,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "forgot",
     "speechText": "This morning, Uncle Ben blank his keys on the bus.",
-    "explain": []
+    "explain": "Check the time signal word and subject agreement in the sentence to choose the right verb form: \"forgot\"."
   },
   {
     "id": "lg-tm-mc-fut2",
@@ -6056,7 +6059,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "will hold",
     "speechText": "In three days, our school blank its annual Sports Day.",
-    "explain": []
+    "explain": "Check the time signal word and subject agreement in the sentence to choose the right verb form: \"will hold\"."
   },
   {
     "id": "lg-tm-mc-perf3",
@@ -6073,7 +6076,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Have / watched",
     "speechText": "blank you ever blank a live opera at a theatre?",
-    "explain": []
+    "explain": "Use Present Perfect (\"Have / watched\") for life experiences or completed actions linked to the present (have/has + past participle)."
   },
   {
     "id": "lg-tm-fill-pres",
@@ -6088,7 +6091,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Every Saturday, Noah blank his room tidily.",
-    "explain": []
+    "explain": "Use Simple Present (\"tidies\") for habits or regular routines (watch third-person singular -s/-es)."
   },
   {
     "id": "lg-tm-fill-past2",
@@ -6103,7 +6106,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Yesterday afternoon, the wind blank very strongly.",
-    "explain": []
+    "explain": "Use Simple Past (\"blew\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-fill-past3",
@@ -6118,7 +6121,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Last weekend, Mia blank a nice birthday present for her dad.",
-    "explain": []
+    "explain": "Use Simple Past (\"chose\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-fill-perf3",
@@ -6133,7 +6136,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Oh no! Somebody blank the classroom window!",
-    "explain": []
+    "explain": "Use Present Perfect (\"has broken\") for life experiences or completed actions linked to the present (have/has + past participle)."
   },
   {
     "id": "lg-tm-fill-cont2",
@@ -6148,7 +6151,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Look! The children blank paper aeroplanes in the hall now.",
-    "explain": []
+    "explain": "Use Present Continuous (\"are making\") for an action happening right now."
   },
   {
     "id": "lg-tm-prf-pastpp2",
@@ -6177,7 +6180,7 @@ window.ENG_LEGACY_QS = [
       "ate"
     ],
     "speechText": "Yesterday, Ethan has eaten pineapple fried rice.",
-    "explain": []
+    "explain": "Proofreading fix: change \"has eaten\" to \"ate\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-tm-prf-now",
@@ -6205,7 +6208,7 @@ window.ENG_LEGACY_QS = [
       "is ringing"
     ],
     "speechText": "Listen! Someone ring the front doorbell now.",
-    "explain": []
+    "explain": "Proofreading fix: change \"ring\" to \"is ringing\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-tm-mc-fed",
@@ -6222,7 +6225,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "fed",
     "speechText": "Uncle Billy blank the chickens with corn yesterday.",
-    "explain": []
+    "explain": "Use Simple Past (\"fed\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-mc-fought",
@@ -6239,7 +6242,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "fought",
     "speechText": "I blank against a giant monster in my dream last night.",
-    "explain": []
+    "explain": "Use Simple Past (\"fought\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-mc-grew",
@@ -6256,7 +6259,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "grew",
     "speechText": "The magic bean blank into a tall plant last week.",
-    "explain": []
+    "explain": "Use Simple Past (\"grew\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-mc-rises",
@@ -6273,7 +6276,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "rises",
     "speechText": "The sun always blank in the east.",
-    "explain": []
+    "explain": "Use Simple Present (\"rises\") for habits or regular routines (watch third-person singular -s/-es)."
   },
   {
     "id": "lg-tm-fill-rang",
@@ -6288,7 +6291,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "The school bell blank two minutes ago.",
-    "explain": []
+    "explain": "Use Simple Past (\"rang\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-fill-paid",
@@ -6303,7 +6306,8 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Mum blank my lunch fee last week.",
-    "explain": []
+    "explain": "Use Simple Past (\"paid\") because the sentence has a specific past time marker.",
+    "duplicateOf": "c4-t2"
   },
   {
     "id": "lg-tm-fill-lost",
@@ -6318,7 +6322,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Yesterday Dad blank his car key in the car park.",
-    "explain": []
+    "explain": "Use Simple Past (\"lost\") because the sentence has a specific past time marker."
   },
   {
     "id": "lg-tm-fill-drowning",
@@ -6333,7 +6337,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "Help! I blank !",
-    "explain": []
+    "explain": "Check the time signal word and subject agreement in the sentence to choose the right verb form: \"am drowning\"."
   },
   {
     "id": "lg-tm-fill-atpresent",
@@ -6348,7 +6352,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "We all blank our first English test at present.",
-    "explain": []
+    "explain": "Use Present Perfect (\"are having\") for life experiences or completed actions linked to the present (have/has + past participle)."
   },
   {
     "id": "lg-tm-fill-dontstay",
@@ -6364,7 +6368,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": false,
     "speechText": "I usually blank up late at night.",
-    "explain": []
+    "explain": "Use Simple Present (\"don't stay\") for habits or regular routines (watch third-person singular -s/-es)."
   },
   {
     "id": "lg-qwp-mc-whose",
@@ -6381,7 +6385,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Whose",
     "speechText": "blank hair clip is on the floor? — I think it is Mia's.",
-    "explain": []
+    "explain": "The correct answer is \"Whose\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-mc-whos",
@@ -6398,7 +6402,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Who's",
     "speechText": "blank the girl in the floral dress? — She is my classmate, Emma.",
-    "explain": []
+    "explain": "The correct answer is \"Who's\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-mc-howmanytimes",
@@ -6415,7 +6419,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "How many times",
     "speechText": "blank have you been to Disneyland? — Twice.",
-    "explain": []
+    "explain": "The correct answer is \"How many times\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-mc-which",
@@ -6432,7 +6436,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Which",
     "speechText": "blank backpack is yours, the red one or the blue one?",
-    "explain": []
+    "explain": "The correct answer is \"Which\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-fill-whose",
@@ -6447,7 +6451,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank earbuds are these? — They belong to Owen.",
-    "explain": []
+    "explain": "The correct answer is \"Whose\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-fill-howoften",
@@ -6462,7 +6466,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank do you tidy your room? — Twice a week.",
-    "explain": []
+    "explain": "The correct answer is \"How often\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-prf-ch1",
@@ -6490,7 +6494,7 @@ window.ENG_LEGACY_QS = [
       "speak"
     ],
     "speechText": "You should speaks politely to your teachers.",
-    "explain": []
+    "explain": "After modal verbs like \"should / shouldn't\", use the base form of the verb: change \"speaks\" to \"speak\"."
   },
   {
     "id": "lg-qwp-prf-ch2",
@@ -6520,7 +6524,7 @@ window.ENG_LEGACY_QS = [
       "at"
     ],
     "speechText": "Do not laugh with people when they make mistakes.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"with\" to \"at\"."
   },
   {
     "id": "lg-qwp-prf-ch3",
@@ -6549,7 +6553,7 @@ window.ENG_LEGACY_QS = [
       "with"
     ],
     "speechText": "The man in the sunglasses is my uncle.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"in\" to \"with\"."
   },
   {
     "id": "lg-qwp-prf-ch4",
@@ -6576,7 +6580,7 @@ window.ENG_LEGACY_QS = [
       "her"
     ],
     "speechText": "This silver necklace belongs to hers.",
-    "explain": []
+    "explain": "Check pronoun / possessive form (\"hers\" → \"her\"). Remember: possessive pronouns stand alone without a noun, and \"its\" has no apostrophe."
   },
   {
     "id": "lg-qwp-prf-ch5",
@@ -6604,7 +6608,7 @@ window.ENG_LEGACY_QS = [
       "Has"
     ],
     "speechText": "Have your sister packed her suitcase yet?",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"Have\" with \"Has\"."
   },
   {
     "id": "lg-qwp-prf-ch6",
@@ -6633,7 +6637,7 @@ window.ENG_LEGACY_QS = [
       "swum"
     ],
     "speechText": "They have swam in this clear lake before.",
-    "explain": []
+    "explain": "Proofreading fix: change \"swam\" to \"swum\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-qwp-mc-why",
@@ -6650,7 +6654,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Why",
     "speechText": "blank did Sophia feel upset? — Because she lost her favourite hair clip.",
-    "explain": []
+    "explain": "The correct answer is \"Why\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-mc-howoften",
@@ -6667,7 +6671,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "How often",
     "speechText": "blank do you visit your grandparents? — Once a week.",
-    "explain": []
+    "explain": "The correct answer is \"How often\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-mc-where",
@@ -6684,7 +6688,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Where",
     "speechText": "blank have you been? — I have been to the library.",
-    "explain": []
+    "explain": "The correct answer is \"Where\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-mc-when",
@@ -6701,7 +6705,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "When",
     "speechText": "blank did Uncle David go to Tokyo? — Last December.",
-    "explain": []
+    "explain": "The correct answer is \"When\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-fill-whos",
@@ -6717,7 +6721,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank the boy in the striped jersey? — That's Marcus.",
-    "explain": []
+    "explain": "The correct answer is \"Who's\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-fill-howmanytimes",
@@ -6732,7 +6736,7 @@ window.ENG_LEGACY_QS = [
     ],
     "requireCap": true,
     "speechText": "blank has Chloe been to Ocean Park? — Four times.",
-    "explain": []
+    "explain": "The correct answer is \"How many times\". Check the matching detail and key words in the reading passage above."
   },
   {
     "id": "lg-qwp-prf-ch1b",
@@ -6761,7 +6765,7 @@ window.ENG_LEGACY_QS = [
       "early"
     ],
     "speechText": "We should arrive at school earlily every day.",
-    "explain": []
+    "explain": "Use the adverb of manner \"early\" to describe how an action is done (replace \"earlily\")."
   },
   {
     "id": "lg-qwp-prf-ch2b",
@@ -6789,7 +6793,7 @@ window.ENG_LEGACY_QS = [
       "of"
     ],
     "speechText": "Do not be jealous with your classmates.",
-    "explain": []
+    "explain": "Use \"in\" for clothes/shoes and \"with\" for body features/accessories: change \"with\" to \"of\"."
   },
   {
     "id": "lg-qwp-prf-ch3b",
@@ -6819,7 +6823,7 @@ window.ENG_LEGACY_QS = [
       "is"
     ],
     "speechText": "Mia is the girl who are drawing a castle.",
-    "explain": []
+    "explain": "Check subject-verb agreement and tense auxiliary: replace \"are\" with \"is\"."
   },
   {
     "id": "lg-qwp-prf-ch4b",
@@ -6847,7 +6851,7 @@ window.ENG_LEGACY_QS = [
       "Whose"
     ],
     "speechText": "Who racket is this on the bench?",
-    "explain": []
+    "explain": "Check pronoun / possessive form (\"Who\" → \"Whose\"). Remember: possessive pronouns stand alone without a noun, and \"its\" has no apostrophe."
   },
   {
     "id": "lg-qwp-prf-ch5b",
@@ -6875,7 +6879,7 @@ window.ENG_LEGACY_QS = [
       "booked"
     ],
     "speechText": "Have you book the local tour yet?",
-    "explain": []
+    "explain": "Proofreading fix: change \"book\" to \"booked\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-qwp-prf-ch6b",
@@ -6904,7 +6908,7 @@ window.ENG_LEGACY_QS = [
       "drunk"
     ],
     "speechText": "He has never drank fresh coconut juice before.",
-    "explain": []
+    "explain": "Proofreading fix: change \"drank\" to \"drunk\" so the grammar and tense match the sentence."
   },
   {
     "id": "lg-qwp-prf-whichwho",
@@ -6933,7 +6937,7 @@ window.ENG_LEGACY_QS = [
       "Who"
     ],
     "speechText": "Which are you? I'm Molly, the team leader.",
-    "explain": []
+    "explain": "Check pronoun / possessive form (\"Which\" → \"Who\"). Remember: possessive pronouns stand alone without a noun, and \"its\" has no apostrophe."
   },
   {
     "id": "lg-qwp-prf-whichwhere",
@@ -6963,7 +6967,7 @@ window.ENG_LEGACY_QS = [
       "Where"
     ],
     "speechText": "Which was Kenny? He was in the sports ground.",
-    "explain": []
+    "explain": "Choose the question word that matches the answer meaning: replace \"Which\" with \"Where\"."
   },
   {
     "id": "lg-qwp-prf-howwhy",
@@ -6991,7 +6995,7 @@ window.ENG_LEGACY_QS = [
       "Why"
     ],
     "speechText": "How are you late for football practice?",
-    "explain": []
+    "explain": "Choose the question word that matches the answer meaning: replace \"How\" with \"Why\"."
   },
   {
     "id": "lg-qwp-reo-upset",
@@ -7016,7 +7020,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "I felt very upset because I failed my last English test.",
     "speechText": "I felt very upset because I failed my last English test.",
-    "explain": []
+    "explain": "Correct sentence order: \"I felt very upset because I failed my last English test.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-qwp-reo-comic",
@@ -7039,7 +7043,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Anna is the girl who is reading a comic.",
     "speechText": "Anna is the girl who is reading a comic.",
-    "explain": []
+    "explain": "Correct sentence with relative clause \"who\": \"Anna is the girl who is reading a comic.\" (keep the noun right before \"who\" and retain the original tense)."
   },
   {
     "id": "lg-qwp-reo-school",
@@ -7063,7 +7067,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "We should love our school as we love our home.",
     "speechText": "We should love our school as we love our home.",
-    "explain": []
+    "explain": "Correct sentence order: \"We should love our school as we love our home.\" (follow Subject + Verb + Object / Place / Time)."
   },
   {
     "id": "lg-rd-mc-news1",
@@ -7080,7 +7084,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "To report how students behaved during Manners Week",
     "speechText": "What is the main purpose of this School Newsletter article?",
-    "explain": [],
+    "explain": "The correct answer is \"To report how students behaved during Manners Week\". Check the matching detail and key words in the reading passage above.",
     "passage": "newsletter"
   },
   {
@@ -7098,7 +7102,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "very quickly and noisily",
     "speechText": "In the newsletter, the word \"gobbled\" means ate blank.",
-    "explain": [],
+    "explain": "The correct answer is \"very quickly and noisily\". Check the matching detail and key words in the reading passage above.",
     "passage": "newsletter"
   },
   {
@@ -7116,7 +7120,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Because she quarrelled with her best friend Mia",
     "speechText": "Why did the writer feel upset in the morning?",
-    "explain": [],
+    "explain": "The correct answer is \"Because she quarrelled with her best friend Mia\". Check the matching detail and key words in the reading passage above.",
     "passage": "diary"
   },
   {
@@ -7134,7 +7138,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Became friendly again after a quarrel",
     "speechText": "What does \"made up with each other\" at the end of the diary mean?",
-    "explain": [],
+    "explain": "The correct answer is \"Became friendly again after a quarrel\". Check the matching detail and key words in the reading passage above.",
     "passage": "diary"
   },
   {
@@ -7152,7 +7156,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "To tell the actor how to feel and act",
     "speechText": "In the play script, what is the purpose of \"[shocked]\"?",
-    "explain": [],
+    "explain": "The correct answer is \"To tell the actor how to feel and act\". Check the matching detail and key words in the reading passage above.",
     "passage": "playscript"
   },
   {
@@ -7170,7 +7174,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "very fast",
     "speechText": "Leo says Uncle David \"works like lightning\". This means Uncle David makes balloon animals blank.",
-    "explain": [],
+    "explain": "The correct answer is \"very fast\". Check the matching detail and key words in the reading passage above.",
     "passage": "playscript"
   },
   {
@@ -7188,7 +7192,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "A leather coin purse",
     "speechText": "Which item was NOT inside the lost blue tote bag?",
-    "explain": [],
+    "explain": "The correct answer is \"A leather coin purse\". Check the matching detail and key words in the reading passage above.",
     "passage": "poster"
   },
   {
@@ -7206,7 +7210,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "The blue cotton tote bag",
     "speechText": "In the notice, \"If you find it, please bring it to Room 502\", what does \"it\" refer to?",
-    "explain": [],
+    "explain": "The correct answer is \"The blue cotton tote bag\". Check the matching detail and key words in the reading passage above.",
     "passage": "poster"
   },
   {
@@ -7224,7 +7228,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Bought cute keyrings as souvenirs",
     "speechText": "Which activity has Sophia ALREADY done in Tokyo?",
-    "explain": [],
+    "explain": "The correct answer is \"Bought cute keyrings as souvenirs\". Check the matching detail and key words in the reading passage above.",
     "passage": "postcard"
   },
   {
@@ -7242,7 +7246,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Because she gave a specific past time (\"Yesterday\")",
     "speechText": "Why did Sophia use \"ate\" (Simple Past) instead of \"have eaten\" for the sushi?",
-    "explain": [],
+    "explain": "The correct answer is \"Because she gave a specific past time (\"Yesterday\")\". Check the matching detail and key words in the reading passage above.",
     "passage": "postcard"
   },
   {
@@ -7260,7 +7264,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Twice",
     "speechText": "How many times has Ethan been to Thailand?",
-    "explain": [],
+    "explain": "The correct answer is \"Twice\". Check the matching detail and key words in the reading passage above.",
     "passage": "blog"
   },
   {
@@ -7278,7 +7282,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Thailand",
     "speechText": "In the blog, \"My favourite food there is pineapple fried rice\", what does \"there\" refer to?",
-    "explain": [],
+    "explain": "The correct answer is \"Thailand\". Check the matching detail and key words in the reading passage above.",
     "passage": "blog"
   },
   {
@@ -7296,7 +7300,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Page 19",
     "speechText": "Which page should Ryan turn to if he wants to read about caves in Asia?",
-    "explain": [],
+    "explain": "The correct answer is \"Page 19\". Check the matching detail and key words in the reading passage above.",
     "passage": "magazine"
   },
   {
@@ -7314,7 +7318,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Page 9",
     "speechText": "Where can readers find tips on how not to lose their personal items?",
-    "explain": [],
+    "explain": "The correct answer is \"Page 9\". Check the matching detail and key words in the reading passage above.",
     "passage": "magazine"
   },
   {
@@ -7332,7 +7336,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Printed out the e-tickets",
     "speechText": "According to the checklist, which task has Mum ALREADY finished?",
-    "explain": [],
+    "explain": "The correct answer is \"Printed out the e-tickets\". Check the matching detail and key words in the reading passage above.",
     "passage": "checklist"
   },
   {
@@ -7350,7 +7354,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "They haven't packed their suitcases yet.",
     "speechText": "Which sentence is TRUE about the family's preparation?",
-    "explain": [],
+    "explain": "The correct answer is \"They haven't packed their suitcases yet.\". Check the matching detail and key words in the reading passage above.",
     "passage": "checklist"
   },
   {
@@ -7368,7 +7372,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Grace's",
     "speechText": "Whose purple hoodie did Hannah find in the music room?",
-    "explain": [],
+    "explain": "The correct answer is \"Grace's\". Check the matching detail and key words in the reading passage above.",
     "passage": "chat"
   },
   {
@@ -7386,7 +7390,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Grace's purple cotton hoodie",
     "speechText": "In Grace's message, \"I couldn't find mine!\", what does \"mine\" refer to?",
-    "explain": [],
+    "explain": "The correct answer is \"Grace's purple cotton hoodie\". Check the matching detail and key words in the reading passage above.",
     "passage": "chat"
   },
   {
@@ -7404,7 +7408,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Primary 1 students",
     "speechText": "Who will the P5 buddies look after during recess?",
-    "explain": [],
+    "explain": "The correct answer is \"Primary 1 students\". Check the matching detail and key words in the reading passage above.",
     "passage": "notice"
   },
   {
@@ -7422,7 +7426,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Speak softly and listen carefully",
     "speechText": "According to the notice, how should a good buddy behave?",
-    "explain": [],
+    "explain": "The correct answer is \"Speak softly and listen carefully\". Check the matching detail and key words in the reading passage above.",
     "passage": "notice"
   },
   {
@@ -7440,7 +7444,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Weak",
     "speechText": "In the letter, what does the word \"frail\" mean when describing the 82-year-old grandma?",
-    "explain": [],
+    "explain": "The correct answer is \"Weak\". Check the matching detail and key words in the reading passage above.",
     "passage": "lrt"
   },
   {
@@ -7458,7 +7462,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "The students on the train",
     "speechText": "Read this line: \"It was difficult for them to hear me.\" What does \"them\" refer to?",
-    "explain": [],
+    "explain": "The correct answer is \"The students on the train\". Check the matching detail and key words in the reading passage above.",
     "passage": "lrt"
   },
   {
@@ -7476,8 +7480,9 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "To show that the backpack was very heavy",
     "speechText": "Why did the librarian say Kitty's backpack was \"as heavy as a baby elephant\"?",
-    "explain": [],
-    "passage": "backpack"
+    "explain": "The correct answer is \"To show that the backpack was very heavy\". Check the matching detail and key words in the reading passage above.",
+    "passage": "backpack",
+    "duplicateOf": "c4-r2"
   },
   {
     "id": "lg-rd-mc-bp2",
@@ -7494,7 +7499,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Took quickly",
     "speechText": "In the story, \"Kitty grabbed a backpack and rushed off.\" What does \"grabbed\" mean?",
-    "explain": [],
+    "explain": "The correct answer is \"Took quickly\". Check the matching detail and key words in the reading passage above.",
     "passage": "backpack"
   },
   {
@@ -7512,7 +7517,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Day 3",
     "speechText": "On which day of the Osaka tour will the family visit a theme park?",
-    "explain": [],
+    "explain": "The correct answer is \"Day 3\". Check the matching detail and key words in the reading passage above.",
     "passage": "itinerary"
   },
   {
@@ -7530,7 +7535,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "To be on time before their flight home",
     "speechText": "On Day 4, why should tourists arrive at the airport two hours early?",
-    "explain": [],
+    "explain": "The correct answer is \"To be on time before their flight home\". Check the matching detail and key words in the reading passage above.",
     "passage": "itinerary"
   },
   {
@@ -7548,7 +7553,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "Extremely beautiful and amazing",
     "speechText": "In the interview, Daniel says the view from the hot-air balloon was \"breathtaking\". What does \"breathtaking\" mean?",
-    "explain": [],
+    "explain": "The correct answer is \"Extremely beautiful and amazing\". Check the matching detail and key words in the reading passage above.",
     "passage": "interview"
   },
   {
@@ -7566,7 +7571,7 @@ window.ENG_LEGACY_QS = [
     ],
     "answer": "He has never been to Japan, but his dad has already booked a tour.",
     "speechText": "Which statement is TRUE about Daniel?",
-    "explain": [],
+    "explain": "The correct answer is \"He has never been to Japan, but his dad has already booked a tour.\". Check the matching detail and key words in the reading passage above.",
     "passage": "interview"
   }
 ];

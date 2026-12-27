@@ -105,29 +105,29 @@
     if (allowed.includes('Ch1')) {
       pool.push(() => {
         const sc = rand(SHOULD_SCENES);
-        return { id: uid(), unit: 'Ch1', type: 'mc', tag: 'Dynamic · should', level: 'L1', prompt: `In public places, you _____ ${sc.act}.`, options: ['should', "shouldn't"], answer: sc.ans, explain: `禮貌規則：${sc.act} 應該用 ${sc.ans}。` };
+        return { id: uid(), isDynamic: true, unit: 'Ch1', type: 'mc', tag: 'Dynamic · should', level: 'L1', prompt: `In public places, you _____ ${sc.act}.`, options: ['should', "shouldn't"], answer: sc.ans, explain: `Polite rule: use "${sc.ans}" with "${sc.act}".` };
       });
       pool.push(() => {
         const [adj, adv] = rand(ADVERBS);
-        return { id: uid(), unit: 'Ch1', type: 'fb', tag: 'Dynamic · Adverbs', level: 'L2', prompt: `Change the adjective into an adverb of manner: ${adj} → ______`, answer: adv, aliases: [adv], explain: `${adj} 的方式副詞形式為 ${adv}。` };
+        return { id: uid(), isDynamic: true, unit: 'Ch1', type: 'fb', tag: 'Dynamic · Adverbs', level: 'L2', prompt: `Change the adjective into an adverb of manner: ${adj} → ______`, answer: adv, aliases: [adv], explain: `The adverb of manner for "${adj}" is "${adv}".` };
       });
     }
     if (allowed.includes('Ch2')) {
       pool.push(() => {
         const p = rand(PREPS);
-        return { id: uid(), unit: 'Ch2', type: 'mc', tag: 'Dynamic · Prepositions', level: 'L2', prompt: `Choose the right preposition: "${p.phrase} _____ someone"`, options: shuffle(['of', 'to', 'with', 'for']), answer: p.prep, explain: `固定搭配：${p.phrase} ${p.prep}。` };
+        return { id: uid(), isDynamic: true, unit: 'Ch2', type: 'mc', tag: 'Dynamic · Prepositions', level: 'L2', prompt: `Choose the right preposition: "${p.phrase} _____ someone"`, options: shuffle(['of', 'to', 'with', 'for']), answer: p.prep, explain: `Fixed phrase: "${p.phrase} ${p.prep}".` };
       });
     }
     if (allowed.includes('Ch3')) {
       pool.push(() => {
         const x = rand(IN_WITH);
-        return { id: uid(), unit: 'Ch3', type: 'mc', tag: 'Dynamic · in/with', level: 'L2', prompt: `Who's the person _____ ${x.item}?`, options: ['in', 'with', 'on', 'at'], answer: x.prep, explain: `${x.item} 屬於「${x.kind}」，所以使用介詞 ${x.prep}。` };
+        return { id: uid(), isDynamic: true, unit: 'Ch3', type: 'mc', tag: 'Dynamic · in/with', level: 'L2', prompt: `Who's the person _____ ${x.item}?`, options: ['in', 'with', 'on', 'at'], answer: x.prep, explain: `"${x.item}" is ${x.kind}, so use the preposition "${x.prep}".` };
       });
     }
     if (allowed.includes('Ch4')) {
       pool.push(() => {
         const pr = rand(PRONOUN_CASES);
-        return { id: uid(), unit: 'Ch4', type: 'mc', tag: 'Dynamic · Pronouns', level: 'L2', prompt: pr.s, options: pr.opts, answer: pr.ans, explain: `正確代詞為 ${pr.ans}（留意 its 無撇號，所有格代詞後方不接名詞）。` };
+        return { id: uid(), isDynamic: true, unit: 'Ch4', type: 'mc', tag: 'Dynamic · Pronouns', level: 'L2', prompt: pr.s, options: pr.opts, answer: pr.ans, explain: `Use "${pr.ans}" here (note: possessive "its" has no apostrophe; possessive pronouns stand alone).` };
       });
     }
     if (allowed.includes('Ch5') || allowed.includes('Ch6')) {
@@ -136,6 +136,7 @@
         const askPP = Math.random() > 0.45 && allowed.includes('Ch5');
         return {
           id: uid(),
+          isDynamic: true,
           unit: askPP ? 'Ch5' : 'Ch6',
           type: 'fb',
           tag: 'Dynamic · Verb Forms',
@@ -148,7 +149,7 @@
       });
       pool.push(() => {
         const q = rand(PP_VS_PAST);
-        return { id: uid(), unit: 'Ch6', type: 'fb', tag: 'Dynamic · Tenses', level: 'L3', prompt: q.s, answer: q.ans, aliases: [q.ans], explain: q.explain };
+        return { id: uid(), isDynamic: true, unit: 'Ch6', type: 'fb', tag: 'Dynamic · Tenses', level: 'L3', prompt: q.s, answer: q.ans, aliases: [q.ans], explain: q.explain };
       });
     }
     if (!pool.length) return null;

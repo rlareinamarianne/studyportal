@@ -101,7 +101,7 @@
     { id: 'HK-U3-05', scope: 'ext', sourceType: 'hk', unit: 'EX-HK-U3', topic: 'EX-HK-U3', relatedUnit: 'U3', type: 'ALG', diff: 'L2',
       prompt: '當 x = 6 時，代數式 5x − 11 的值是多少？', answer: '19', aliases: [],
       errorHint: '將 x = 6 代入：5 × 6 − 11 = 30 − 11 = 19。', source: '香港教材 第二批' },
-    { id: 'HK-U3-06', scope: 'ext', sourceType: 'hk', unit: 'EX-HK-U3', topic: 'EX-HK-U3', relatedUnit: 'U3', type: 'MC', diff: 'L2',
+    { id: 'HK-U3-06', scope: 'ext', sourceType: 'hk', unit: 'EX-HK-U3', topic: 'EX-HK-U3', relatedUnit: 'U3', type: 'EQ', diff: 'L2',
       prompt: '某填數遊戲中，直橫行算式結果相同：a + 12 = 15，求 a。', answer: '3', aliases: ['a=3'],
       errorHint: 'a = 15 − 12 = 3。', source: '香港教材 第二批 khssx0ubik #32-35' },
 
@@ -157,7 +157,7 @@
     {"id": "HK-U4-L1-01", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U4", "topic": "EX-HK-U4", "relatedUnit": "U4", "type": "MC", "diff": "L1", "prompt": "【概念】下列哪一個不是方程？", "answer": "D", "options": ["A. x + 3 = 8", "B. 2y = 14", "C. m − 5 = 1", "D. 6x + 4"], "errorHint": "D 項沒有等號（=），只是代數式而非方程。", "source": "香港教材 第四批（L1 概念）"},
     {"id": "HK-U4-L1-02", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U4", "topic": "EX-HK-U4", "relatedUnit": "U4", "type": "MC", "diff": "L1", "prompt": "【概念】解方程 x − 7 = 15 時，根據天平原則兩邊應該怎麼做？", "answer": "A", "options": ["A. 同時加 7", "B. 同時減 7", "C. 同時乘 7", "D. 同時除以 7"], "errorHint": "左邊是減 7，兩邊同加 7 即可抵消求出 x。", "source": "香港教材 第四批（L1 概念）"},
     {"id": "HK-U4-L1-03", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U4", "topic": "EX-HK-U4", "relatedUnit": "U4", "type": "MC", "diff": "L1", "prompt": "【概念】x = 4 是哪一個方程的解？", "answer": "B", "options": ["A. x + 2 = 5", "B. 3x = 12", "C. 2x − 1 = 9", "D. x ÷ 2 = 4"], "errorHint": "將 x = 4 代入 B 項：3 × 4 = 12，左右相等。", "source": "香港教材 第四批（L1 概念）"},
-    {"id": "HK-U4-L3-01", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U4", "topic": "EX-HK-U4", "relatedUnit": "U4", "type": "WP", "diff": "L3", "unitLabel": "本", "prompt": "【應用】小明買 3 本相同的書，付了 $40，找回 $4。每本書售多少元？", "answer": "12", "aliases": ["12元"], "errorHint": "3x + 4 = 40 → 3x = 36 → x = 12 元。", "source": "香港教材 第四批（L3 壓軸）"},
+    {"id": "HK-U4-L3-01", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U4", "topic": "EX-HK-U4", "relatedUnit": "U4", "type": "WP", "diff": "L3", "unitLabel": "元", "prompt": "【應用】小明買 3 本相同的書，付了 $40，找回 $4。每本書售多少元？", "answer": "12", "aliases": ["12元"], "errorHint": "3x + 4 = 40 → 3x = 36 → x = 12 元。", "source": "香港教材 第四批（L3 壓軸）"},
     {"id": "HK-U5-L1-01", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U5", "topic": "EX-HK-U5", "relatedUnit": "U5", "type": "MC", "diff": "L1", "prompt": "【概念】求一組數據的平均數，正確公式是？", "answer": "A", "options": ["A. 總數 ÷ 項數", "B. 總數 × 項數", "C. 最大值 − 最小值", "D. 總數 + 項數"], "errorHint": "平均數 = 數據總和 ÷ 數據個數（項數）。", "source": "香港教材 第四批（L1 概念）"},
     {"id": "HK-U5-L1-02", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U5", "topic": "EX-HK-U5", "relatedUnit": "U5", "type": "MC", "diff": "L1", "prompt": "【概念】計算一組包含「0」的數據的平均數時，「0」應該如何處理？", "answer": "B", "options": ["A. 忽略不計，項目減 1", "B. 仍當作 1 項計入項數", "C. 改為 1 再計算", "D. 只在最大值時計算"], "errorHint": "0 也是一筆真實數據，計算平均數時分母必須計入。", "source": "香港教材 第四批（L1 概念）"},
     {"id": "HK-U5-L1-03", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U5", "topic": "EX-HK-U5", "relatedUnit": "U5", "type": "AVG", "diff": "L1", "prompt": "求 4、8、12 這三個數的平均數。", "answer": "8", "errorHint": "(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8。", "source": "香港教材 第四批（L1 概念）"},
@@ -165,14 +165,14 @@
     {"id": "HK-U6-L1-01", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U6", "topic": "EX-HK-U6", "relatedUnit": "U6", "type": "MC", "diff": "L1", "prompt": "【概念】平行四邊形的「高」與「底」必須滿足什麼關係？", "answer": "C", "options": ["A. 互相平行", "B. 長度相等", "C. 互相垂直（90°）", "D. 互為斜邊"], "errorHint": "從對邊向底邊作的垂線才是對應的高。", "source": "香港教材 第二批（L1 概念）"},
     {"id": "HK-U6-L1-02", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U6", "topic": "EX-HK-U6", "relatedUnit": "U6", "type": "MC", "diff": "L1", "prompt": "【概念】計算梯形面積時，正確公式是？", "answer": "B", "options": ["A. (上底 + 下底) × 高", "B. (上底 + 下底) × 高 ÷ 2", "C. 上底 × 下底 ÷ 2", "D. 底 × 高 ÷ 2"], "errorHint": "梯形面積 = (上底 + 下底) × 高 ÷ 2。", "source": "香港教材 第二批（L1 概念）"},
     {"id": "HK-U6-L3-01", "scope": "ext", "sourceType": "hk", "unit": "EX-HK-U6", "topic": "EX-HK-U6", "relatedUnit": "U6", "type": "GEO", "diff": "L3", "unitLabel": "cm²", "prompt": "【應用】一塊三角形玻璃底 18 cm，高 12 cm，面積是多少 cm²？", "answer": "108", "aliases": ["108cm²", "108cm2"], "errorHint": "18 × 12 ÷ 2 = 108 cm²。", "source": "香港教材 第二批（L3 壓軸）"},
-    // ==================== EX-HK-FRMUL (Cross-Topic Grade 5) ====================
-    { id: 'HK-FR-01', scope: 'ext', crossTopic: true, sourceType: 'hk', unit: 'EX-HK-FRMUL', topic: 'EX-HK-FRMUL', type: 'FR', diff: 'L2',
+    // ==================== EX-HK-FRMUL (Cross-Topic Grade 5 — Beyond P5A Core) ====================
+    { id: 'HK-FR-01', scope: 'ext', crossTopic: true, curriculumScope: 'beyond_p5a', outOfP5ACore: true, sourceType: 'hk', unit: 'EX-HK-FRMUL', topic: 'EX-HK-FRMUL', type: 'FR', diff: 'L2',
       prompt: '【跨課題・分數乘法】計算：2[[1/3]] × [[3/7]]', answer: '1', aliases: ['21/21'],
       errorHint: '先化為假分數：7/3 × 3/7 = 1。', source: '香港教材 第一批' },
-    { id: 'HK-FR-02', scope: 'ext', crossTopic: true, sourceType: 'hk', unit: 'EX-HK-FRMUL', topic: 'EX-HK-FRMUL', type: 'FR', diff: 'L2',
+    { id: 'HK-FR-02', scope: 'ext', crossTopic: true, curriculumScope: 'beyond_p5a', outOfP5ACore: true, sourceType: 'hk', unit: 'EX-HK-FRMUL', topic: 'EX-HK-FRMUL', type: 'FR', diff: 'L2',
       prompt: '【跨課題・分數除法】計算：[[5/6]] ÷ [[10/9]]', answer: '3/4', aliases: ['45/60'],
       errorHint: '除分數等於乘倒數：5/6 × 9/10 = 45/60 = 3/4。', source: '香港教材 第三批' },
-    { id: 'HK-FR-03', scope: 'ext', crossTopic: true, sourceType: 'hk', unit: 'EX-HK-FRMUL', topic: 'EX-HK-FRMUL', type: 'FR', diff: 'L3',
+    { id: 'HK-FR-03', scope: 'ext', crossTopic: true, curriculumScope: 'beyond_p5a', outOfP5ACore: true, sourceType: 'hk', unit: 'EX-HK-FRMUL', topic: 'EX-HK-FRMUL', type: 'FR', diff: 'L3',
       prompt: '【跨課題・分數四則】計算：[[3/4]] + [[1/2]] × [[2/5]]', answer: '19/20', aliases: [],
       errorHint: '先乘後加：1/2 × 2/5 = 1/5，再算 3/4 + 1/5 = 15/20 + 4/20 = 19/20。', source: '香港教材 第三批' },
 
