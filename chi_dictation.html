@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文科默書</title>
+  <style>
+    :root {
+      --bg: #f3f3f7;
+      --bg-soft: #e9e8f0;
+      --card: #ffffff;
+      --primary: #565272;
+      --primary-dark: #3d3a54;
+      --primary-light: #e7e6ef;
+      --accent: #7a688f;
+      --accent-bg: #f2eef6;
+      --text: #252333;
+      --muted: #5d5970;
+      --border: #d8d5e3;
+      --ok: #25734a;
+      --ok-bg: #e7f4ec;
+      --err: #b43c32;
+      --err-bg: #fbeceb;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(45, 41, 68, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto;
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.96rem; flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0; font-size: 1.12rem; font-weight: 800;
+      color: var(--primary-dark); letter-spacing: 0.02em;
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; font-family: inherit;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .badge-count {
+      display: inline-block; margin-left: 5px; padding: 1px 7px;
+      border-radius: 999px; font-size: 0.75rem;
+      background: var(--accent-bg); color: var(--primary-dark); font-weight: 700;
+    }
+    .tab-btn.active .badge-count { background: rgba(255,255,255,0.24); color: #fff; }
+
+    /* Layout & Cards */
+    .shell { max-width: 960px; margin: 0 auto; padding: 18px 16px 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      transition: all 0.14s ease; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-dark); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+    .btn-accent { background: var(--accent-bg); border-color: #cec4db; color: #4c3e5e; }
+    .btn-accent:hover:not(:disabled) { background: #e9e1f0; border-color: var(--accent); }
+    .btn-sm { padding: 6px 11px; font-size: 0.83rem; border-radius: 8px; }
+    .btn-lg { min-height: 46px; padding: 10px 18px; font-size: 0.96rem; border-radius: 12px; }
+    .btn-start-lg { min-width: 118px; padding: 10px 20px; font-size: 0.96rem; }
+    .link-btn {
+      border: none; background: none; color: var(--primary);
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; padding: 2px 4px;
+      font-family: inherit;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    select, input[type="text"], input[type="password"] {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 11px; border-radius: 9px;
+      font-size: 0.88rem; font-weight: 600; font-family: inherit;
+    }
+    select:focus, input:focus { outline: 2px solid var(--primary-light); border-color: var(--primary); }
+
+    /* Setup Bar */
+    .setup-bar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .setup-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.88rem; font-weight: 800; color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    /* Voice Toggle & Status Pill */
+    .voice-toggle {
+      display: inline-flex; border: 1.5px solid var(--border);
+      border-radius: 999px; padding: 2px; background: var(--bg-soft); gap: 2px;
+    }
+    .voice-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .voice-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .voice-status {
+      font-size: 0.78rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--muted);
+      max-width: 100%; line-height: 1.35; display: inline-block;
+    }
+    .voice-status.warn {
+      background: var(--accent-bg); color: #4c3e5e;
+      border: 1px solid #cec4db;
+    }
+    .voice-status.err {
+      background: var(--err-bg); color: var(--err);
+      border: 1px solid #dfa7a0;
+    }
+
+    /* Unit Grid */
+    .unit-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .unit-card {
+      border: 1.5px solid var(--border); background: #fff;
+      border-radius: 12px; padding: 11px 12px; text-align: left;
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+      width: 100%; display: flex; flex-direction: column; gap: 4px;
+    }
+    .unit-card:hover { border-color: var(--primary); }
+    .unit-card.selected {
+      background: var(--primary-light); border-color: var(--primary);
+    }
+    .unit-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px;
+    }
+    .unit-card-title { font-weight: 800; font-size: 0.94rem; color: var(--primary-dark); }
+    .unit-card-meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .unit-acc {
+      font-size: 0.72rem; font-weight: 700; padding: 1px 8px;
+      border-radius: 999px; background: var(--bg-soft); color: var(--muted);
+      white-space: nowrap;
+    }
+    .unit-acc.good { background: var(--ok-bg); color: var(--ok); }
+    .unit-acc.mid { background: var(--accent-bg); color: #4c3e5e; }
+    .unit-acc.low { background: var(--err-bg); color: var(--err); }
+    .empty-box {
+      padding: 20px; text-align: center; border-radius: 12px;
+      border: 1.5px dashed var(--border); color: var(--muted);
+      font-size: 0.9rem; font-weight: 600; background: var(--bg);
+      grid-column: 1 / -1;
+    }
+
+    /* Section Category Pills */
+    .cat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cat-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .cat-pill:hover { border-color: var(--primary); }
+    .cat-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .cat-pill .c {
+      font-size: 0.76rem; padding: 1px 7px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--muted); font-weight: 700;
+    }
+    .cat-pill.active .c { background: rgba(255,255,255,0.24); color: #fff; }
+
+    .opt-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+      padding: 12px 0; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border);
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .check-inline input { accent-color: var(--primary); width: 16px; height: 16px; }
+    .setup-footer {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; margin-top: 14px;
+    }
+    .meta-strip { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* Pills & Progress */
+    .pill {
+      display: inline-flex; align-items: center;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+      background: var(--bg-soft); color: var(--primary-dark);
+    }
+    .pill-ex { background: var(--accent-bg); color: #4c3e5e; }
+    .stage-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .progress-track {
+      height: 7px; border-radius: 999px; background: var(--bg-soft);
+      overflow: hidden; margin-bottom: 14px;
+    }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    /* Stage */
+    .prompt-stage {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 26px 18px;
+      text-align: center; display: flex; flex-direction: column;
+      align-items: center; gap: 12px;
+    }
+    .prompt-num { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+    .prompt-sub { font-size: 0.92rem; font-weight: 700; color: var(--primary); }
+    .prompt-main {
+      font-size: clamp(1.28rem, 3.2vw, 1.72rem);
+      font-weight: 800; color: var(--primary-dark);
+      line-height: 1.5;
+    }
+    .audio-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 4px;
+    }
+    .audio-settings {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px 14px; padding: 10px 14px;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      width: 100%; font-size: 0.85rem; font-weight: 700; color: var(--primary-dark);
+    }
+    .auto-status {
+      font-size: 0.88rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 10px;
+      background: var(--primary-light); color: var(--primary-dark);
+    }
+    .auto-status.done { background: var(--ok-bg); color: var(--ok); }
+    .stage-nav {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; margin-top: 16px;
+    }
+
+    /* Review & Proper Name Underline */
+    .review-tip {
+      font-size: 0.88rem; color: var(--primary-dark);
+      background: var(--primary-light); border: 1px solid #cdc9de;
+      border-radius: 10px; padding: 9px 13px; margin-bottom: 12px; font-weight: 700;
+    }
+    .passage-box {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 14px;
+    }
+    .passage-box h3 {
+      margin: 0 0 10px; font-size: 1rem; color: var(--primary-dark);
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .ans-passage {
+      font-size: clamp(1.08rem, 2.5vw, 1.24rem);
+      font-weight: 700; letter-spacing: 0.03em; line-height: 2;
+      color: var(--text);
+    }
+    .ans-passage p { margin: 0 0 10px; }
+    .ans-passage p:last-child { margin-bottom: 0; }
+    .proper-name {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 5px;
+      text-decoration-color: #c84b4b;
+      padding: 0 1px;
+    }
+    .proper-legend {
+      display: inline-block; margin-top: 8px;
+      font-size: 0.82rem; font-weight: 700;
+      color: #8b2929; background: var(--err-bg);
+      border: 1px solid #e7a8a8; border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .review-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1.5px solid var(--border); background: #fff;
+      border-radius: 12px; padding: 11px 14px; margin-bottom: 8px;
+    }
+    .review-row.is-wrong { background: var(--err-bg); border-color: #dfa7a0; }
+    .review-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .review-idx {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--primary); color: #fff;
+      font-size: 0.82rem; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .review-row.is-wrong .review-idx { background: var(--err); }
+    .review-word { font-size: 1.12rem; font-weight: 800; color: var(--text); }
+    .review-meta { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .review-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mark-btn.is-wrong { background: var(--err); border-color: var(--err); color: #fff; }
+    .mark-btn.is-ok { background: var(--ok-bg); border-color: #a6d5b9; color: var(--ok); }
+
+    /* Mistakes & Bank */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 12px;
+    }
+    .list-item {
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px; background: #fff;
+    }
+    .list-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .list-main { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .list-sub { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(37, 35, 51, 0.48);
+      display: grid; place-items: center; padding: 16px;
+    }
+    .modal-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; width: 100%; max-width: 390px;
+      box-shadow: 0 12px 32px rgba(37,35,51,0.22);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--primary-dark); }
+    .modal-desc { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+    .pin-input {
+      width: 100%; text-align: center; font-size: 1.25rem;
+      letter-spacing: 0.35em; font-weight: 800; padding: 10px;
+      margin-bottom: 8px;
+    }
+    .pin-err { font-size: 0.84rem; color: var(--err); font-weight: 700; min-height: 20px; margin-bottom: 10px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #252333; color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.88rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 90; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Styles */
+    #printSheet { display: none; }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .shell, .modal-backdrop, .toast { display: none !important; }
+      #printSheet { display: block !important; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+      .print-header {
+        display: flex; justify-content: space-between; align-items: flex-end;
+        border-bottom: 2px solid #222; padding-bottom: 8px; margin-bottom: 16px;
+      }
+      .print-header h2 { margin: 0; font-size: 16pt; }
+      .print-meta { font-size: 10pt; color: #333; }
+      .print-section-title { font-size: 11.5pt; font-weight: 800; margin: 14px 0 8px; }
+      .print-write-box {
+        border: 1px solid #888; min-height: 160px; padding: 10px;
+        margin-bottom: 16px; background: repeating-linear-gradient(to bottom, #fff, #fff 28px, #ddd 29px);
+      }
+      .print-vocab-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px;
+      }
+      .print-vocab-line {
+        border-bottom: 1px solid #444; padding-bottom: 4px; font-size: 11pt; min-height: 28px;
+      }
+      .print-ans-page { page-break-before: always; }
+      .print-passage-ans {
+        border: 1px solid #aaa; padding: 10px 12px; font-size: 11pt;
+        line-height: 1.9; margin-bottom: 12px; background: #fafafa;
+      }
+      .print-passage-ans p { margin: 0 0 8px; }
+      .print-vocab-ans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 14px; font-size: 10.5pt; }
+      .proper-name {
+        text-decoration: underline; text-decoration-thickness: 2px;
+        text-underline-offset: 4px; text-decoration-color: #c84b4b;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .unit-grid { grid-template-columns: 1fr; }
+      .review-row { flex-direction: column; align-items: flex-start; }
+      .review-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">中</div>
+        <h1>中文科默書</h1>
+      </div>
+      <nav class="tabs" aria-label="主導覽">
+        <button class="tab-btn active" data-tab="dictate" type="button">默書</button>
+        <button class="tab-btn" data-tab="mistakes" type="button">錯題本 <span class="badge-count" id="mistakeBadge">0</span></button>
+        <button class="tab-btn" data-tab="bank" type="button">詞庫</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- Tab 1: Dictate -->
+    <main id="tab-dictate">
+      <!-- Setup Screen -->
+      <section class="card" id="setupCard">
+        <div class="setup-bar">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="termSelect" aria-label="選擇學期">
+              <option value="S1">第一學期</option>
+              <option value="S2" disabled>第二學期（即將推出）</option>
+            </select>
+            <select id="periodSelect" aria-label="選擇時段">
+              <option value="all">全部</option>
+              <option value="1">第一段</option>
+              <option value="2">第二段</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--primary-dark);">語音：</span>
+            <div class="voice-toggle" role="group" aria-label="朗讀語言">
+              <button type="button" class="voice-btn active" data-lang="zh-HK">粵語</button>
+              <button type="button" class="voice-btn" data-lang="zh-CN">普通話</button>
+            </div>
+          </div>
+        </div>
+        <div class="voice-status hidden" id="voiceStatusSetup" role="status" aria-live="polite" style="margin:-6px 0 12px;"></div>
+
+        <div class="setup-label">
+          <span>1. 選擇默書範圍</span>
+          <span>
+            <button class="link-btn" id="selectAllBtn" type="button">全選</button> ·
+            <button class="link-btn" id="clearAllBtn" type="button">清除</button>
+          </span>
+        </div>
+        <div class="unit-grid" id="unitGrid"></div>
+
+        <div class="setup-label"><span>2. 選擇部分</span></div>
+        <div class="cat-row" id="catRow"></div>
+
+        <div class="opt-strip">
+          <label class="check-inline">
+            <input type="checkbox" id="shuffleCheck" />
+            <span>隨機打亂生字順序</span>
+          </label>
+          <button class="btn btn-sm" id="pinSettingBtn" type="button">家長解鎖 PIN</button>
+          <button class="btn btn-sm" id="resetStatsBtn" type="button">重設統計（保留錯題）</button>
+        </div>
+
+        <div class="setup-footer">
+          <div class="meta-strip" id="poolSummary">載入中…</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn" id="printBtn" type="button">列印 A4</button>
+            <button class="btn btn-accent" id="redoMistakesBtn" type="button">重默錯詞</button>
+            <button class="btn btn-primary btn-start-lg" id="startBtn" type="button">開始默書</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phase 1: Dictation Stage -->
+      <section class="card hidden" id="stageCard">
+        <div class="stage-top">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="pill" id="stageCounter">1 / 1</span>
+            <span class="pill" id="stageUnitTag">默書 1</span>
+            <span class="pill pill-ex" id="stageCatTag">背默課文</span>
+          </div>
+          <button class="btn btn-sm" id="quitBtn" type="button">返回</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+
+        <div class="prompt-stage">
+          <div class="prompt-num" id="promptNum">第 1 / 1 項</div>
+          <div class="prompt-sub" id="promptSub"></div>
+          <div class="prompt-main" id="promptMain">請在默書簿上默寫</div>
+
+          <div class="audio-bar" id="audioBar">
+            <button class="btn btn-primary btn-lg" id="readBtn" type="button">朗讀生字</button>
+            <button class="btn btn-lg" id="pauseBtn" type="button">暫停</button>
+            <button class="btn btn-lg" id="stopBtn" type="button">停止</button>
+          </div>
+
+          <div class="audio-settings" id="audioSettings">
+            <div class="voice-toggle" role="group" aria-label="朗讀語言">
+              <button type="button" class="voice-btn active" data-lang="zh-HK">粵語</button>
+              <button type="button" class="voice-btn" data-lang="zh-CN">普通話</button>
+            </div>
+            <label>次數：
+              <select id="repeatSelect">
+                <option value="1">1 遍</option>
+                <option value="2" selected>2 遍</option>
+                <option value="3">3 遍</option>
+              </select>
+            </label>
+            <label>語速：
+              <select id="rateSelect">
+                <option value="0.72">0.72x 慢</option>
+                <option value="0.86" selected>0.86x 適中</option>
+                <option value="1.0">1.0x 正常</option>
+              </select>
+            </label>
+            <label>自動換題：
+              <select id="autoSecSelect">
+                <option value="0" selected>手動</option>
+                <option value="5">5 秒</option>
+                <option value="8">8 秒</option>
+                <option value="12">12 秒</option>
+              </select>
+            </label>
+          </div>
+          <div class="voice-status hidden" id="voiceStatus" role="status" aria-live="polite"></div>
+          <div class="auto-status hidden" id="autoStatus"></div>
+        </div>
+
+        <div class="stage-nav">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-lg" id="prevBtn" type="button">上一個</button>
+            <button class="btn btn-lg" id="nextBtn" type="button">下一個</button>
+          </div>
+          <button class="btn btn-accent btn-lg" id="finishBtn" type="button">完成並解鎖核對</button>
+        </div>
+      </section>
+
+      <!-- Phase 2: Unlocked Self-Check Review -->
+      <section class="card hidden" id="reviewCard">
+        <div class="stage-top">
+          <div>
+            <h2 style="margin:0;font-size:1.12rem;color:var(--primary-dark);" id="reviewTitle">核對標準答案</h2>
+            <span class="meta-strip" id="reviewSub">請對照默書簿核對，寫錯的生字請點擊標記。</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="reviewPrintBtn" type="button">列印 A4 答案</button>
+            <button class="btn btn-sm" id="reviewBackBtn" type="button">返回首頁</button>
+          </div>
+        </div>
+
+        <div class="review-tip" id="reviewTip">預設全部為「✅ 默對」，請將默書簿中寫錯的生字點選為「❌ 寫錯了」。</div>
+        <div id="reviewPassages"></div>
+        <div id="reviewList"></div>
+
+        <div class="setup-footer">
+          <div class="meta-strip" id="reviewSummary"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn btn-lg" id="restartBtn" type="button">重新開始</button>
+            <button class="btn btn-accent btn-lg hidden" id="reviewWrongBtn" type="button">重默本次錯詞</button>
+            <button class="btn btn-primary btn-lg" id="confirmBtn" type="button">儲存並更新錯題本</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: Mistakes Bank -->
+    <section class="card hidden" id="tab-mistakes">
+      <div class="stage-top">
+        <div>
+          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">錯題本（連續默對 2/2 自動清除）</h2>
+          <span class="meta-strip">記錄每個錯詞的攻克進度（0/2、1/2）。</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" id="mistakeStartBtn" type="button">全部錯詞重默</button>
+          <button class="btn btn-sm" id="mistakeClearBtn" type="button">清空錯題本</button>
+        </div>
+      </div>
+      <div id="mistakeList"></div>
+    </section>
+
+    <!-- Tab 3: Word Bank -->
+    <section class="card hidden" id="tab-bank">
+      <div class="stage-top">
+        <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">詞庫瀏覽</h2>
+      </div>
+      <div class="filter-bar">
+        <select id="bankUnitFilter" aria-label="篩選默書範圍"></select>
+        <select id="bankPartFilter" aria-label="篩選部分">
+          <option value="all">全部部分</option>
+          <option value="recite">1. 背默課文</option>
+          <option value="vocab">2. 讀默生字</option>
+        </select>
+        <input type="text" id="bankSearch" placeholder="搜尋課文或生字…" style="flex:1 1 180px;" />
+      </div>
+      <div class="meta-strip" id="bankCountLabel" style="margin-bottom:10px;"></div>
+      <div id="bankList"></div>
+    </section>
+  </div>
+
+  <!-- Parent PIN Modal -->
+  <div class="modal-backdrop hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">家長解鎖核對</h3>
+      <p class="modal-desc" id="pinModalDesc">請輸入家長 PIN（預設 1234）以解鎖標準答案。</p>
+      <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" placeholder="••••" />
+      <div class="pin-err" id="pinErr"></div>
+      <div class="modal-actions">
+        <button class="btn" id="pinCancelBtn" type="button">取消</button>
+        <button class="btn btn-primary" id="pinSubmitBtn" type="button">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable A4 Sheet -->
+  <div id="printSheet"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/chi_dictation.js"></script>
+  <script>
+    (function () {
+      const STORE_KEY = 'chi_dictation_platform_v1';
+      const LESSONS = window.CHI_DICTATION_LESSONS || {};
+      const UNIT_ORDER = window.CHI_DICTATION_UNIT_ORDER || Object.keys(LESSONS);
+      const CAT_META = [
+        { id: 'recite', label: '1. 背默課文' },
+        { id: 'vocab', label: '2. 讀默生字' }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (s) => String(s || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const stripMarkup = (s) => String(s || '').replace(/__/g, '');
+      const renderAnnotatedHtml = (s) => escapeHtml(s).replace(/__(.+?)__/g, '<span class="proper-name">$1</span>');
+      const renderPassageHtml = (raw) => String(raw || '').split(/\n+/).map(p => p.trim()).filter(Boolean)
+        .map(p => `<p>${renderAnnotatedHtml(p)}</p>`).join('');
+      const hasProperName = (s) => /__.+?__/.test(String(s || ''));
+
+      const defaultState = {
+        selectedUnits: UNIT_ORDER.slice(),
+        activeCat: 'vocab',
+        shuffle: false,
+        lang: 'zh-HK',
+        repeatCount: 2,
+        rate: 0.86,
+        autoSec: 0,
+        parentPin: '1234',
+        mistakes: {},
+        unitStats: {}
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) return Object.assign({}, defaultState, JSON.parse(raw));
+        } catch (e) {}
+        return Object.assign({}, defaultState);
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      const state = loadState();
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function getItems(units, cat) {
+        const out = [];
+        units.forEach(u => {
+          const l = LESSONS[u];
+          if (!l) return;
+          if ((cat === 'all' || cat === 'recite') && l.passage) {
+            out.push({
+              id: `chi_recite:${u}`, unit: u, unitLabel: l.label, unitTitle: l.title,
+              cat: 'recite', text: l.passage, display: l.title
+            });
+          }
+          if ((cat === 'all' || cat === 'vocab') && Array.isArray(l.vocab)) {
+            l.vocab.forEach((w, i) => {
+              out.push({
+                id: `chi_word:${u}:${i}`, unit: u, unitLabel: l.label, unitTitle: l.title,
+                cat: 'vocab', origNo: i + 1, text: w, display: w
+              });
+            });
+          }
+        });
+        return out;
+      }
+
+      /* ===== Audio Engine with Voice-Pack Detection ===== */
+      const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+      let session = {
+        items: [], idx: 0, mode: 'normal', wrongSet: new Set(), submitted: false,
+        paused: false, seq: 0, autoTimer: null, cdTimer: null, repeatTimer: null, cdLeft: 0
+      };
+
+      function pickVoice(lang) {
+        if (!synth) return { voice: null, matched: false, hasVoices: false, hasSynth: false, lang: lang || 'zh-HK' };
+        const want = lang === 'zh-CN' ? 'zh-CN' : 'zh-HK';
+        let voices = [];
+        try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+        let exact = null;
+        if (want === 'zh-HK') {
+          exact = voices.find(v => /^zh[-_]HK$/i.test(v.lang))
+            || voices.find(v => /zh[-_].*hk/i.test(v.lang) || /cantonese|粵|廣東/i.test(v.name));
+        } else {
+          exact = voices.find(v => /^zh[-_]CN$/i.test(v.lang))
+            || voices.find(v => /^zh[-_]TW$/i.test(v.lang) && !/cantonese|粵/i.test(v.name))
+            || voices.find(v => /mandarin|普通話|國語|putonghua/i.test(v.name));
+        }
+        const fallback = exact ? null : voices.find(v => /^zh/i.test(v.lang));
+        return {
+          voice: exact || fallback || null,
+          matched: !!exact,
+          hasVoices: voices.length > 0,
+          hasSynth: true,
+          lang: want
+        };
+      }
+
+      function updateVoiceStatus() {
+        const els = [$('voiceStatusSetup'), $('voiceStatus')].filter(Boolean);
+        if (!els.length) return;
+        const info = pickVoice(state.lang || 'zh-HK');
+        const label = info.lang === 'zh-HK' ? '粵語 (zh-HK)' : '普通話 (zh-CN)';
+        let text = '', cls = 'voice-status';
+        if (!info.hasSynth) {
+          text = '此瀏覽器不支援語音朗讀功能。';
+          cls = 'voice-status err';
+        } else if (!info.hasVoices) {
+          text = '語音包：正在偵測裝置語音…';
+        } else if (info.matched && info.voice) {
+          text = `語音就緒：${info.voice.name} (${info.voice.lang})`;
+        } else if (info.voice) {
+          text = `裝置未安裝 ${label} 語音包，將改用 ${info.voice.name} (${info.voice.lang})`;
+          cls = 'voice-status warn';
+        } else {
+          text = `裝置未偵測到任何中文語音包（目標：${label}）。`;
+          cls = 'voice-status err';
+        }
+        els.forEach(el => { el.textContent = text; el.className = cls; });
+      }
+      if (synth && 'onvoiceschanged' in synth) {
+        try { synth.addEventListener('voiceschanged', updateVoiceStatus); }
+        catch (e) { synth.onvoiceschanged = updateVoiceStatus; }
+      }
+
+      function clearTimers() {
+        clearTimeout(session.autoTimer); session.autoTimer = null;
+        clearInterval(session.cdTimer); session.cdTimer = null;
+        clearTimeout(session.repeatTimer); session.repeatTimer = null;
+        session.cdLeft = 0;
+      }
+      function setAutoStatus(msg, done) {
+        const el = $('autoStatus');
+        if (!msg) { el.classList.add('hidden'); return; }
+        el.textContent = msg;
+        el.className = 'auto-status' + (done ? ' done' : '');
+      }
+      function stopAudio() {
+        session.seq++;
+        session.paused = false;
+        clearTimers();
+        if (synth) { try { synth.cancel(); } catch (e) {} }
+        $('pauseBtn').textContent = '暫停';
+        setAutoStatus('');
+      }
+      function speakOnce(text, onEnd) {
+        if (!synth || !text) { if (onEnd) onEnd(); return; }
+        const seq = session.seq;
+        const u = new SpeechSynthesisUtterance(stripMarkup(text));
+        const info = pickVoice(state.lang || 'zh-HK');
+        u.lang = info.lang;
+        u.rate = parseFloat(state.rate) || 0.86;
+        if (info.voice) u.voice = info.voice;
+        updateVoiceStatus();
+        u.onend = () => { if (seq === session.seq && onEnd) onEnd(); };
+        u.onerror = () => { if (seq === session.seq) { session.paused = false; $('pauseBtn').textContent = '暫停'; } };
+        synth.speak(u);
+      }
+      function readCurrent() {
+        const cur = session.items[session.idx];
+        if (!cur || cur.cat === 'recite') return;
+        stopAudio();
+        const seq = session.seq;
+        const times = Math.max(1, parseInt(state.repeatCount, 10) || 1);
+        let left = times;
+        function playLoop() {
+          if (seq !== session.seq) return;
+          setAutoStatus(`朗讀中（第 ${times - left + 1} / ${times} 遍）…`);
+          speakOnce(cur.text, () => {
+            if (seq !== session.seq) return;
+            left--;
+            if (left > 0) {
+              session.repeatTimer = setTimeout(playLoop, 700);
+            } else {
+              scheduleAutoNext(seq);
+            }
+          });
+        }
+        playLoop();
+      }
+      function scheduleAutoNext(seq) {
+        const sec = parseInt(state.autoSec, 10) || 0;
+        if (sec <= 0 || session.idx >= session.items.length - 1) {
+          setAutoStatus(session.idx >= session.items.length - 1 ? '已到最後一項，完成後請按「完成並解鎖核對」。' : '', session.idx >= session.items.length - 1);
+          return;
+        }
+        session.cdLeft = sec;
+        setAutoStatus(`${session.cdLeft} 秒後自動跳到下一個生字…`);
+        session.cdTimer = setInterval(() => {
+          if (seq !== session.seq || session.paused) return;
+          session.cdLeft--;
+          if (session.cdLeft <= 0) {
+            clearInterval(session.cdTimer); session.cdTimer = null;
+            session.idx++;
+            renderStage();
+            readCurrent();
+          } else {
+            setAutoStatus(`${session.cdLeft} 秒後自動跳到下一個生字…`);
+          }
+        }, 1000);
+      }
+
+      /* ===== Tabs ===== */
+      function switchTab(tab) {
+        stopAudio();
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        ['dictate', 'mistakes', 'bank'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+        if (tab === 'mistakes') renderMistakes();
+        if (tab === 'bank') renderBank();
+      }
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+      /* ===== Voice Buttons Sync ===== */
+      function syncLangButtons() {
+        document.querySelectorAll('.voice-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+        updateVoiceStatus();
+      }
+      document.querySelectorAll('.voice-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.lang = b.dataset.lang;
+          saveState();
+          syncLangButtons();
+          const info = pickVoice(state.lang);
+          const lbl = state.lang === 'zh-HK' ? '粵語 (zh-HK)' : '普通話 (zh-CN)';
+          if (info.hasVoices && !info.matched && info.voice) {
+            showToast(`裝置未安裝 ${lbl} 語音包，改用 ${info.voice.lang}`);
+          } else {
+            showToast(`朗讀語言已切換為${lbl}`);
+          }
+        });
+      });
+
+      /* ===== Setup Render ===== */
+      function getVisibleUnits() {
+        const pv = $('periodSelect').value || 'all';
+        return UNIT_ORDER.filter(u => {
+          const st = (LESSONS[u] || {}).stage;
+          if (pv === '1') return st === 's1';
+          if (pv === '2') return st === 's2';
+          return true;
+        });
+      }
+
+      function renderSetup() {
+        syncLangButtons();
+        $('shuffleCheck').checked = !!state.shuffle;
+        $('repeatSelect').value = String(state.repeatCount);
+        $('rateSelect').value = String(state.rate);
+        $('autoSecSelect').value = String(state.autoSec);
+
+        const visibleUnits = getVisibleUnits();
+        const grid = $('unitGrid');
+        if (!visibleUnits.length) {
+          grid.innerHTML = `<div class="empty-box">此時段尚未新增默書內容，請切換為「全部」或「第二段」。</div>`;
+        } else {
+          grid.innerHTML = visibleUnits.map(u => {
+            const l = LESSONS[u];
+            const sel = state.selectedUnits.includes(u);
+            const vCnt = (l.vocab || []).length;
+            const st = state.unitStats[u];
+            let accTxt = '未練習', accCls = '';
+            if (st && st.total > 0) {
+              const pct = Math.round((st.ok / st.total) * 100);
+              accTxt = `${pct}%`;
+              accCls = pct >= 85 ? 'good' : (pct >= 65 ? 'mid' : 'low');
+            }
+            return `<button type="button" class="unit-card${sel ? ' selected' : ''}" data-unit="${u}">
+              <div class="unit-card-top">
+                <span class="unit-card-title">${sel ? '☑ ' : '☐ '}${escapeHtml(l.label)}　${escapeHtml(l.title)}</span>
+                <span class="unit-acc ${accCls}">${accTxt}</span>
+              </div>
+              <div class="unit-card-meta">${l.passage ? '1 篇背默 · ' : ''}${vCnt} 個生字</div>
+            </button>`;
+          }).join('');
+          grid.querySelectorAll('.unit-card').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.unit;
+              const i = state.selectedUnits.indexOf(id);
+              if (i >= 0) state.selectedUnits.splice(i, 1);
+              else state.selectedUnits.push(id);
+              saveState();
+              renderSetup();
+            });
+          });
+        }
+
+        const activeUnits = state.selectedUnits.filter(u => visibleUnits.includes(u));
+        const catRow = $('catRow');
+        const visibleCats = CAT_META.filter(c => getItems(activeUnits, c.id).length > 0);
+        if (visibleCats.length && !visibleCats.some(c => c.id === state.activeCat)) {
+          state.activeCat = visibleCats[0].id;
+        }
+        catRow.innerHTML = visibleCats.length
+          ? visibleCats.map(c => {
+              const n = getItems(activeUnits, c.id).length;
+              return `<button type="button" class="cat-pill${state.activeCat === c.id ? ' active' : ''}" data-cat="${c.id}">
+                <span>${escapeHtml(c.label)}</span><span class="c">${n}</span>
+              </button>`;
+            }).join('')
+          : `<span class="meta-strip">請先選擇默書範圍</span>`;
+        catRow.querySelectorAll('.cat-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCat = btn.dataset.cat;
+            saveState();
+            renderSetup();
+          });
+        });
+
+        const totalCount = getItems(activeUnits, 'all').length;
+        const activePool = getItems(activeUnits, state.activeCat);
+        const mCount = Object.keys(state.mistakes).length;
+        $('mistakeBadge').textContent = mCount;
+        $('redoMistakesBtn').disabled = mCount === 0;
+        $('startBtn').disabled = activePool.length === 0;
+        $('poolSummary').innerHTML = `已選 <strong>${activePool.length}</strong> · 總計 <strong>${totalCount}</strong> · 錯詞 <strong>${mCount}</strong>`;
+      }
+
+      $('periodSelect').addEventListener('change', (e) => {
+        const v = e.target.value;
+        if (v === '1') state.selectedUnits = UNIT_ORDER.filter(u => (LESSONS[u] || {}).stage === 's1');
+        else if (v === '2') state.selectedUnits = UNIT_ORDER.filter(u => (LESSONS[u] || {}).stage === 's2');
+        else state.selectedUnits = UNIT_ORDER.slice();
+        saveState(); renderSetup();
+      });
+      $('selectAllBtn').addEventListener('click', () => {
+        const vis = getVisibleUnits();
+        state.selectedUnits = Array.from(new Set(state.selectedUnits.concat(vis)));
+        saveState(); renderSetup();
+      });
+      $('clearAllBtn').addEventListener('click', () => {
+        const vis = new Set(getVisibleUnits());
+        state.selectedUnits = state.selectedUnits.filter(u => !vis.has(u));
+        saveState(); renderSetup();
+      });
+      $('shuffleCheck').addEventListener('change', (e) => { state.shuffle = e.target.checked; saveState(); });
+      $('repeatSelect').addEventListener('change', (e) => { state.repeatCount = parseInt(e.target.value, 10) || 2; saveState(); });
+      $('rateSelect').addEventListener('change', (e) => { state.rate = parseFloat(e.target.value) || 0.86; saveState(); });
+      $('autoSecSelect').addEventListener('change', (e) => {
+        state.autoSec = parseInt(e.target.value, 10) || 0; saveState();
+        if (state.autoSec === 0) { clearTimers(); setAutoStatus(''); }
+      });
+      $('resetStatsBtn').addEventListener('click', () => {
+        state.unitStats = {};
+        saveState(); renderSetup();
+        showToast('已重設單元統計（錯題本已保留）');
+      });
+
+      /* ===== Stage ===== */
+      function startSession(items, mode) {
+        if (!items || !items.length) { showToast('請先選擇有內容的默書範圍'); return; }
+        let queue = items.slice();
+        if (mode !== 'recite' && state.shuffle) queue = shuffle(queue);
+        session.items = queue;
+        session.idx = 0;
+        session.mode = mode || 'normal';
+        session.wrongSet = new Set();
+        session.submitted = false;
+        updateVoiceStatus();
+        $('setupCard').classList.add('hidden');
+        $('reviewCard').classList.add('hidden');
+        $('stageCard').classList.remove('hidden');
+        renderStage();
+      }
+      function renderStage() {
+        const cur = session.items[session.idx];
+        if (!cur) return;
+        const isRecite = cur.cat === 'recite';
+        $('stageCounter').textContent = `${session.idx + 1} / ${session.items.length}`;
+        $('stageUnitTag').textContent = `${cur.unitLabel} ${cur.unitTitle}`;
+        $('stageCatTag').textContent = isRecite ? '背默課文' : (session.mode === 'mistakes' ? '錯詞重默' : '讀默生字');
+        $('progressFill').style.width = `${((session.idx + 1) / session.items.length) * 100}%`;
+        $('promptNum').textContent = isRecite
+          ? `背默篇目 ${session.idx + 1} / ${session.items.length}`
+          : `生字 ${session.idx + 1} / ${session.items.length}${state.shuffle ? '（隨機順序）' : ''}`;
+
+        $('audioBar').classList.toggle('hidden', isRecite);
+        $('audioSettings').classList.toggle('hidden', isRecite);
+        $('voiceStatus').classList.toggle('hidden', isRecite);
+        setAutoStatus('');
+
+        if (isRecite) {
+          $('promptSub').textContent = '請憑記憶在默書簿寫出原文、標點符號與專名號（無語音提示）';
+          $('promptMain').textContent = `背默：${cur.unitTitle}`;
+        } else {
+          $('promptSub').textContent = '點擊「朗讀生字」聆聽，並在默書簿手寫';
+          $('promptMain').textContent = `讀默第 ${session.idx + 1} 個生字`;
+          updateVoiceStatus();
+        }
+        $('prevBtn').disabled = session.idx === 0;
+        $('nextBtn').disabled = session.idx >= session.items.length - 1;
+      }
+
+      $('startBtn').addEventListener('click', () => {
+        const vis = getVisibleUnits();
+        const activeUnits = state.selectedUnits.filter(u => vis.includes(u));
+        const pool = getItems(activeUnits, state.activeCat);
+        startSession(pool, state.activeCat === 'recite' ? 'recite' : 'vocab');
+      });
+      $('redoMistakesBtn').addEventListener('click', () => {
+        const list = Object.values(state.mistakes).map(m => m.item);
+        if (!list.length) { showToast('目前沒有錯詞！'); return; }
+        startSession(list, 'mistakes');
+      });
+      $('readBtn').addEventListener('click', readCurrent);
+      $('pauseBtn').addEventListener('click', () => {
+        if (!synth) return;
+        if (!session.paused) {
+          try { synth.pause(); } catch (e) {}
+          session.paused = true;
+          $('pauseBtn').textContent = '繼續';
+        } else {
+          try { synth.resume(); } catch (e) {}
+          session.paused = false;
+          $('pauseBtn').textContent = '暫停';
+        }
+      });
+      $('stopBtn').addEventListener('click', stopAudio);
+      $('prevBtn').addEventListener('click', () => {
+        if (session.idx <= 0) return;
+        stopAudio(); session.idx--; renderStage();
+      });
+      $('nextBtn').addEventListener('click', () => {
+        if (session.idx >= session.items.length - 1) return;
+        stopAudio(); session.idx++; renderStage();
+      });
+      $('quitBtn').addEventListener('click', () => {
+        stopAudio();
+        $('stageCard').classList.add('hidden');
+        $('setupCard').classList.remove('hidden');
+        renderSetup();
+      });
+
+      /* ===== Parent PIN Modal ===== */
+      let pinCallback = null;
+      let pinMode = 'unlock';
+      function openPinModal(mode, onSuccess) {
+        pinMode = mode;
+        pinCallback = onSuccess;
+        $('pinInput').value = '';
+        $('pinErr').textContent = '';
+        if (mode === 'change') {
+          $('pinModalTitle').textContent = '設定家長解鎖 PIN';
+          $('pinModalDesc').textContent = '請輸入新的 4–8 位數字 PIN（目前預設：' + (state.parentPin || '1234') + '）。';
+        } else {
+          $('pinModalTitle').textContent = '家長解鎖核對';
+          $('pinModalDesc').textContent = '請輸入家長 PIN（預設 1234）以解鎖標準答案。';
+        }
+        $('pinModal').classList.remove('hidden');
+        setTimeout(() => $('pinInput').focus(), 60);
+      }
+      function closePinModal() {
+        $('pinModal').classList.add('hidden');
+        pinCallback = null;
+      }
+      $('pinSettingBtn').addEventListener('click', () => openPinModal('change'));
+      $('pinCancelBtn').addEventListener('click', closePinModal);
+      $('pinSubmitBtn').addEventListener('click', () => {
+        const val = ($('pinInput').value || '').trim();
+        if (pinMode === 'change') {
+          if (!/^\d{4,8}$/.test(val)) {
+            $('pinErr').textContent = '請輸入 4–8 位純數字。';
+            return;
+          }
+          state.parentPin = val; saveState();
+          closePinModal();
+          showToast('已更新家長解鎖 PIN');
+          return;
+        }
+        if (val !== (state.parentPin || '1234')) {
+          $('pinErr').textContent = 'PIN 不正確，請再試一次。';
+          return;
+        }
+        const cb = pinCallback;
+        closePinModal();
+        if (cb) cb();
+      });
+      $('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('pinSubmitBtn').click(); });
+
+      $('finishBtn').addEventListener('click', () => {
+        stopAudio();
+        openPinModal('unlock', openReview);
+      });
+
+      /* ===== Review ===== */
+      function openReview() {
+        $('stageCard').classList.add('hidden');
+        $('reviewCard').classList.remove('hidden');
+        renderReview();
+      }
+      function renderReview() {
+        const isReciteMode = session.items.every(x => x.cat === 'recite');
+        const passBox = $('reviewPassages');
+        const listBox = $('reviewList');
+        const reciteItems = session.items.filter(x => x.cat === 'recite');
+        const vocabItems = session.items.filter(x => x.cat !== 'recite');
+
+        $('reviewTip').classList.toggle('hidden', isReciteMode);
+        $('confirmBtn').classList.toggle('hidden', isReciteMode || session.submitted);
+        $('reviewWrongBtn').classList.toggle('hidden', !session.submitted || session.wrongSet.size === 0);
+
+        if (reciteItems.length) {
+          passBox.innerHTML = reciteItems.map(it => `
+            <div class="passage-box">
+              <h3>${escapeHtml(it.unitLabel)} · ${escapeHtml(it.unitTitle)}（核對原文與標點符號）</h3>
+              <div class="ans-passage">${renderPassageHtml(it.text)}</div>
+              ${hasProperName(it.text) ? '<div class="proper-legend">紅線標示處為專名號，默書簿請記得畫底線</div>' : ''}
+            </div>
+          `).join('');
+        } else {
+          passBox.innerHTML = '';
+        }
+
+        if (vocabItems.length) {
+          listBox.innerHTML = vocabItems.map((it, idx) => {
+            const wrong = session.wrongSet.has(it.id);
+            const m = state.mistakes[it.id];
+            const streak = m ? `${m.streak || 0}/2 攻克` : '';
+            return `<div class="review-row${wrong ? ' is-wrong' : ''}">
+              <div class="review-left">
+                <div class="review-idx">${idx + 1}</div>
+                <div>
+                  <div class="review-word">${escapeHtml(it.text)}</div>
+                  <div class="review-meta">${escapeHtml(it.unitLabel)}${it.origNo && state.shuffle ? ` · 原表第 ${it.origNo} 個` : ''}${streak ? ` · ${streak}` : ''}</div>
+                </div>
+              </div>
+              <div class="review-actions">
+                <button type="button" class="btn btn-sm" data-say="${escapeHtml(it.text)}">🔊 重聽</button>
+                <button type="button" class="btn btn-sm mark-btn ${wrong ? 'is-wrong' : 'is-ok'}" data-toggle="${escapeHtml(it.id)}"${session.submitted ? ' disabled' : ''}>
+                  ${wrong ? '❌ 寫錯了' : '✅ 默對'}
+                </button>
+              </div>
+            </div>`;
+          }).join('');
+          listBox.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => {
+            stopAudio(); speakOnce(b.dataset.say);
+          }));
+          listBox.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => {
+            if (session.submitted) return;
+            const id = b.dataset.toggle;
+            if (session.wrongSet.has(id)) session.wrongSet.delete(id);
+            else session.wrongSet.add(id);
+            renderReview();
+          }));
+          const okN = vocabItems.length - session.wrongSet.size;
+          const pct = Math.round((okN / vocabItems.length) * 100);
+          $('reviewSummary').innerHTML = session.submitted
+            ? `已儲存：默對 <strong>${okN} / ${vocabItems.length}</strong>（${pct}%）· 寫錯 <strong>${session.wrongSet.size}</strong>`
+            : `已標記 <strong>${session.wrongSet.size}</strong> 個寫錯 · 默對 <strong>${okN} / ${vocabItems.length}</strong>`;
+        } else {
+          listBox.innerHTML = '';
+          $('reviewSummary').textContent = '請自行對照默書簿中的課文原文、標點符號與專名號。';
+        }
+      }
+
+      $('confirmBtn').addEventListener('click', () => {
+        if (session.submitted) return;
+        const vocabItems = session.items.filter(x => x.cat !== 'recite');
+        let cleared = 0;
+        vocabItems.forEach(it => {
+          const isWrong = session.wrongSet.has(it.id);
+          if (!state.unitStats[it.unit]) state.unitStats[it.unit] = { ok: 0, total: 0 };
+          state.unitStats[it.unit].total++;
+          if (!isWrong) state.unitStats[it.unit].ok++;
+
+          if (isWrong) {
+            state.mistakes[it.id] = {
+              item: it, streak: 0,
+              wrongCount: (state.mistakes[it.id]?.wrongCount || 0) + 1
+            };
+          } else if (state.mistakes[it.id]) {
+            state.mistakes[it.id].streak = (state.mistakes[it.id].streak || 0) + 1;
+            if (state.mistakes[it.id].streak >= 2) {
+              delete state.mistakes[it.id];
+              cleared++;
+            }
+          }
+        });
+        session.submitted = true;
+        saveState();
+        $('mistakeBadge').textContent = Object.keys(state.mistakes).length;
+        renderReview();
+        showToast(cleared > 0 ? `已儲存，並攻克移出 ${cleared} 個錯詞！` : '已儲存本次核對並更新錯題本');
+      });
+
+      $('reviewWrongBtn').addEventListener('click', () => {
+        const list = session.items.filter(x => session.wrongSet.has(x.id));
+        if (list.length) startSession(list, 'mistakes');
+      });
+      $('restartBtn').addEventListener('click', () => startSession(session.items, session.mode));
+      $('reviewBackBtn').addEventListener('click', () => {
+        $('reviewCard').classList.add('hidden');
+        $('setupCard').classList.remove('hidden');
+        renderSetup();
+      });
+
+      /* ===== Mistakes Tab ===== */
+      function renderMistakes() {
+        const list = Object.values(state.mistakes);
+        $('mistakeBadge').textContent = list.length;
+        $('mistakeStartBtn').disabled = list.length === 0;
+        $('mistakeClearBtn').disabled = list.length === 0;
+        const el = $('mistakeList');
+        if (!list.length) {
+          el.innerHTML = `<div class="empty-box">太好了，錯題本目前是空的！</div>`;
+          return;
+        }
+        el.innerHTML = list.map(m => `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <span class="pill">${escapeHtml(m.item.unitLabel)}</span>
+                <span class="pill pill-ex" style="margin-left:4px;">${m.streak || 0}/2 攻克</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" type="button" data-msay="${escapeHtml(m.item.text)}">🔊</button>
+                <button class="btn btn-sm" type="button" data-mdel="${escapeHtml(m.item.id)}">移除</button>
+              </div>
+            </div>
+            <div class="list-main">${escapeHtml(m.item.text)}</div>
+          </div>
+        `).join('');
+        el.querySelectorAll('[data-msay]').forEach(b => b.addEventListener('click', () => {
+          stopAudio(); speakOnce(b.dataset.msay);
+        }));
+        el.querySelectorAll('[data-mdel]').forEach(b => b.addEventListener('click', () => {
+          delete state.mistakes[b.dataset.mdel];
+          saveState(); renderMistakes(); renderSetup();
+        }));
+      }
+      $('mistakeStartBtn').addEventListener('click', () => {
+        const list = Object.values(state.mistakes).map(m => m.item);
+        if (!list.length) return;
+        switchTab('dictate');
+        startSession(list, 'mistakes');
+      });
+      $('mistakeClearBtn').addEventListener('click', () => {
+        state.mistakes = {}; saveState(); renderMistakes(); renderSetup();
+        showToast('已清空錯題本');
+      });
+
+      /* ===== Bank Tab ===== */
+      function initBankFilters() {
+        const sel = $('bankUnitFilter');
+        sel.innerHTML = `<option value="all">全部默書</option>` + UNIT_ORDER.map(u => {
+          const l = LESSONS[u];
+          return `<option value="${u}">${escapeHtml(l.label)}　${escapeHtml(l.title)}</option>`;
+        }).join('');
+      }
+      function renderBank() {
+        const uf = $('bankUnitFilter').value || 'all';
+        const pf = $('bankPartFilter').value || 'all';
+        const kw = ($('bankSearch').value || '').trim().toLowerCase();
+        const units = uf === 'all' ? UNIT_ORDER : [uf];
+        let list = getItems(units, pf);
+        if (kw) list = list.filter(x => (x.text + ' ' + x.unitTitle + ' ' + x.unitLabel).toLowerCase().includes(kw));
+        $('bankCountLabel').textContent = `顯示 ${list.length} 項`;
+        $('bankList').innerHTML = list.map(x => {
+          if (x.cat === 'recite') {
+            return `<div class="list-item">
+              <div class="list-top">
+                <div>
+                  <span class="pill">${escapeHtml(x.unitLabel)}</span>
+                  <span class="pill pill-ex" style="margin-left:4px;">背默課文</span>
+                </div>
+              </div>
+              <div class="list-main" style="margin-bottom:6px;">${escapeHtml(x.unitTitle)}</div>
+              <div class="ans-passage" style="font-size:0.98rem;font-weight:500;">${renderPassageHtml(x.text)}</div>
+            </div>`;
+          }
+          return `<div class="list-item">
+            <div class="list-top">
+              <div>
+                <span class="pill">${escapeHtml(x.unitLabel)}</span>
+                <span class="pill" style="margin-left:4px;">讀默生字</span>
+              </div>
+              <button class="btn btn-sm" type="button" data-bsay="${escapeHtml(x.text)}">🔊 朗讀</button>
+            </div>
+            <div class="list-main">${escapeHtml(x.text)}</div>
+          </div>`;
+        }).join('') || `<div class="empty-box">找不到符合條件的內容。</div>`;
+        $('bankList').querySelectorAll('[data-bsay]').forEach(b => b.addEventListener('click', () => {
+          stopAudio(); speakOnce(b.dataset.bsay);
+        }));
+      }
+      $('bankUnitFilter').addEventListener('change', renderBank);
+      $('bankPartFilter').addEventListener('change', renderBank);
+      $('bankSearch').addEventListener('input', renderBank);
+
+      /* ===== A4 Print Worksheet + Answer Key ===== */
+      function buildPrint(items) {
+        const reciteItems = items.filter(x => x.cat === 'recite');
+        const vocabItems = items.filter(x => x.cat !== 'recite');
+        let html = `<div class="print-header">
+          <div><h2>中文科默書紙</h2><div class="print-meta">姓名：____________　日期：____________</div></div>
+          <div class="print-meta">分數：________</div>
+        </div>`;
+        if (reciteItems.length) {
+          reciteItems.forEach(it => {
+            html += `<div class="print-section-title">背默課文：${escapeHtml(it.unitLabel)}　${escapeHtml(it.unitTitle)}</div>`;
+            html += `<div class="print-write-box"></div>`;
+          });
+        }
+        if (vocabItems.length) {
+          html += `<div class="print-section-title">讀默生字（共 ${vocabItems.length} 個）</div>`;
+          html += `<div class="print-vocab-grid">` + vocabItems.map((_, i) => `<div class="print-vocab-line">${i + 1}.</div>`).join('') + `</div>`;
+        }
+        // Answer Key Page
+        html += `<div class="print-ans-page">
+          <div class="print-header">
+            <div><h2>中文科默書 — 標準答案</h2><div class="print-meta">紅線標示處為專名號</div></div>
+          </div>`;
+        if (reciteItems.length) {
+          reciteItems.forEach(it => {
+            html += `<div class="print-section-title">${escapeHtml(it.unitLabel)}　${escapeHtml(it.unitTitle)}</div>`;
+            html += `<div class="print-passage-ans">${renderPassageHtml(it.text)}</div>`;
+          });
+        }
+        if (vocabItems.length) {
+          html += `<div class="print-section-title">讀默生字答案</div>`;
+          html += `<div class="print-vocab-ans">` + vocabItems.map((it, i) => `<div><strong>${i + 1}.</strong> ${escapeHtml(it.text)}</div>`).join('') + `</div>`;
+        }
+        html += `</div>`;
+        $('printSheet').innerHTML = html;
+        window.print();
+      }
+      $('printBtn').addEventListener('click', () => {
+        const vis = getVisibleUnits();
+        const activeUnits = state.selectedUnits.filter(u => vis.includes(u));
+        const items = getItems(activeUnits, 'all');
+        if (!items.length) { showToast('請先選擇要列印的默書範圍'); return; }
+        buildPrint(items);
+      });
+      $('reviewPrintBtn').addEventListener('click', () => buildPrint(session.items));
+
+      /* ===== Init ===== */
+      initBankFilters();
+      renderSetup();
+      updateVoiceStatus();
+    })();
+  </script>
+</body>
+</html>

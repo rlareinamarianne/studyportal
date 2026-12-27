@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>溫習平台</title>
+  <meta name="theme-color" content="#34404a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --bg-soft: #eaecef;
+      --card: #ffffff;
+      --primary: #34404a;
+      --primary-dark: #232c33;
+      --text: #1f262c;
+      --muted: #5e6a75;
+      --border: #dde2e7;
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(28, 36, 44, 0.05);
+      --shadow-hover: 0 8px 24px rgba(28, 36, 44, 0.09);
+
+      /* Subject Palettes */
+      --chi: #565272; --chi-light: #e7e6ef;
+      --eng: #2b5f6e; --eng-light: #dfedf0;
+      --gs: #456850;  --gs-light: #dce8db;
+      --math: #335c81; --math-light: #e0ecf5;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1000px; margin: 0 auto;
+      padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.96rem; flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0; font-size: 1.15rem; font-weight: 800;
+      color: var(--primary-dark); letter-spacing: 0.02em;
+    }
+    .status-summary {
+      font-size: 0.84rem; font-weight: 700;
+      color: var(--muted); background: var(--bg-soft);
+      padding: 5px 12px; border-radius: 999px;
+    }
+
+    /* Main Container */
+    .shell { max-width: 1000px; margin: 0 auto; padding: 20px 18px 48px; }
+
+    /* Filter Bar */
+    .filter-row {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; font-family: inherit;
+    }
+    .pill-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .pill-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .total-mistakes {
+      font-size: 0.85rem; font-weight: 700; color: var(--muted);
+    }
+
+    /* 6-Section Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .portal-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .portal-card:not(.coming-soon):hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--subj-color, var(--primary));
+    }
+    .portal-card.coming-soon {
+      background: #fafafa;
+      border-style: dashed;
+      opacity: 0.88;
+    }
+    .card-accent-bar {
+      height: 5px; width: 100%;
+      background: var(--subj-color, var(--primary));
+    }
+    .portal-card.coming-soon .card-accent-bar {
+      opacity: 0.45;
+    }
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      flex: 1;
+    }
+    .card-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title-wrap { display: flex; align-items: center; gap: 11px; }
+    .subj-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--subj-light, var(--bg-soft));
+      color: var(--subj-color, var(--primary));
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.98rem; flex-shrink: 0;
+    }
+    .card-title {
+      margin: 0; font-size: 1.08rem; font-weight: 800;
+      color: var(--primary-dark); line-height: 1.25;
+    }
+    .card-type {
+      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      margin-top: 2px;
+    }
+    .state-badge {
+      font-size: 0.74rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      white-space: nowrap; flex-shrink: 0;
+      background: var(--subj-light, var(--bg-soft));
+      color: var(--subj-color, var(--primary));
+    }
+    .state-badge.pending {
+      background: var(--bg-soft); color: var(--muted);
+    }
+    .card-desc {
+      margin: 0; font-size: 0.88rem; color: var(--muted);
+      line-height: 1.5; flex: 1;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .mini-pill {
+      font-size: 0.76rem; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--muted);
+    }
+    .mini-pill.has-wrong {
+      background: #fbeceb; color: #b43c32;
+    }
+    .open-btn {
+      text-decoration: none;
+      border: 1px solid var(--subj-color, var(--primary));
+      background: var(--subj-color, var(--primary));
+      color: #fff;
+      padding: 7px 16px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap; transition: opacity 0.14s ease;
+    }
+    .open-btn:hover { opacity: 0.9; }
+    .open-btn.disabled {
+      background: var(--bg-soft); border-color: var(--border);
+      color: var(--muted); pointer-events: none;
+    }
+
+    /* Info Bar */
+    .note-bar {
+      margin-top: 18px;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px;
+      font-size: 0.84rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .palette-dots {
+      display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .dot-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 0.8rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #232c33; color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: all 0.2s ease; z-index: 90; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">學</div>
+        <h1>溫習平台</h1>
+      </div>
+      <div class="status-summary" id="statusSummary">已啟用 6 / 6 個版塊</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="filter-row">
+      <div class="filter-pills" id="filterPills" role="tablist" aria-label="篩選科目"></div>
+      <div class="total-mistakes" id="totalMistakes">本機紀錄：讀取中…</div>
+    </div>
+
+    <div class="grid" id="portalGrid"></div>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SECTIONS = [
+        {
+          id: 'chi_review',
+          subject: 'chi',
+          subjectLabel: '中文科',
+          icon: '中',
+          title: '中文科溫習',
+          type: '練習 · 錯題本 · 題庫',
+          desc: '涵蓋 5A/5B U1–U6 核心、Z1 語言的寶藏、E1 大自然的話、4 份校內真題、樂思 26 週專項與 11 類動態出題。',
+          countLabel: '645 題 + 動態',
+          file: 'chinese.html',
+          ready: true,
+          color: '#565272',
+          light: '#e7e6ef',
+          storeKey: 'chi_review_platform_v1',
+          storePath: 'mistakes'
+        },
+        {
+          id: 'chi_dictation',
+          subject: 'chi',
+          subjectLabel: '中文科',
+          icon: '中',
+          title: '中文科默書',
+          type: '背默與讀默',
+          desc: '收錄第二段默書 1–3（3 篇背默課文＋63 個生字），支援粵語／普通話切換、語音包偵測、專名號紅線核對與家長 PIN 解鎖。',
+          countLabel: '66 項',
+          file: 'chi_dictation.html',
+          ready: true,
+          color: '#565272',
+          light: '#e7e6ef',
+          storeKey: 'chi_dictation_platform_v1',
+          storePath: 'mistakes'
+        },
+        {
+          id: 'eng_review',
+          subject: 'eng',
+          subjectLabel: 'English',
+          icon: 'EN',
+          title: 'English Review',
+          type: 'Practice · Mistakes · Bank',
+          desc: 'Ch 1–6 全英文介面，涵蓋 508 題靜態題庫、8 大動態模組、21 篇閱讀與聽力，支援 UK／US 語音與裝置語音包偵測。',
+          countLabel: '508 題 + 動態',
+          file: 'eng.html',
+          ready: true,
+          color: '#2b5f6e',
+          light: '#dfedf0',
+          storeKey: 'eng_review_platform_v1',
+          storePath: 'mistakes'
+        },
+        {
+          id: 'eng_dictation',
+          subject: 'eng',
+          subjectLabel: 'English',
+          icon: 'EN',
+          title: 'English Dictation',
+          type: 'Dictate · Mistakes · Bank',
+          desc: '收錄 Ch 2, 4–6（共 201 項，Bonus 已預設納入），支援 UK／US 語音包偵測、重複次數、家長 PIN 解鎖與 A4 列印。',
+          countLabel: '201 項',
+          file: 'eng_dictation.html',
+          ready: true,
+          color: '#2b5f6e',
+          light: '#dfedf0',
+          storeKey: 'eng_dictation_platform_v1',
+          storePath: 'mistakes'
+        },
+        {
+          id: 'math_review',
+          subject: 'math',
+          subjectLabel: '數學科',
+          icon: '數',
+          title: '數學科溫習',
+          type: '練習 · 錯題本 · 題庫',
+          desc: '包含 316 題固定題庫（核心 187 題＋EX 129 題）與 L1–L3 動態生成題型，搭配 2/2 錯題本與 A4 列印。',
+          countLabel: '316 題 + 動態',
+          file: 'math.html',
+          ready: true,
+          color: '#335c81',
+          light: '#e0ecf5',
+          storeKey: 'math_review_mistakes_v1',
+          storePath: 'root'
+        },
+        {
+          id: 'gs_review',
+          subject: 'gs',
+          subjectLabel: '常識科',
+          icon: '常',
+          title: '常識科溫習',
+          type: '練習 · 錯題本 · 題庫',
+          desc: '涵蓋 146 題核心題、48 題 EX 延伸題、4 個動態題型與 8 張 SVG 圖表，搭配 2/2 錯題本與 A4 列印。',
+          countLabel: '194 題 + 動態',
+          file: 'gs.html',
+          ready: true,
+          color: '#456850',
+          light: '#dce8db',
+          storeKey: 'gs_p5_study_state_v1',
+          storePath: 'mistakes'
+        }
+      ];
+
+      const FILTERS = [
+        { id: 'all', label: '全部' },
+        { id: 'chi', label: '中文' },
+        { id: 'eng', label: '英文' },
+        { id: 'gs', label: '常識' },
+        { id: 'math', label: '數學' }
+      ];
+
+      let activeFilter = 'all';
+
+      function readMistakeCount(sec) {
+        if (!sec.ready || !sec.storeKey) return 0;
+        try {
+          const raw = localStorage.getItem(sec.storeKey);
+          if (!raw) return 0;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return 0;
+          const obj = sec.storePath === 'root' ? parsed : parsed[sec.storePath];
+          return obj && typeof obj === 'object' ? Object.keys(obj).length : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function renderFilters() {
+        const wrap = document.getElementById('filterPills');
+        wrap.innerHTML = FILTERS.map(f => {
+          const n = f.id === 'all' ? SECTIONS.length : SECTIONS.filter(s => s.subject === f.id).length;
+          return `<button type="button" class="pill-btn${activeFilter === f.id ? ' active' : ''}" data-filter="${f.id}">${f.label} (${n})</button>`;
+        }).join('');
+        wrap.querySelectorAll('.pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.filter;
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById('portalGrid');
+        const list = activeFilter === 'all'
+          ? SECTIONS
+          : SECTIONS.filter(s => s.subject === activeFilter);
+
+        let sumMistakes = 0;
+        let readyCount = 0;
+        SECTIONS.forEach(s => {
+          if (s.ready) {
+            readyCount++;
+            sumMistakes += readMistakeCount(s);
+          }
+        });
+        document.getElementById('statusSummary').textContent = `已啟用 ${readyCount} / ${SECTIONS.length} 個版塊`;
+        document.getElementById('totalMistakes').textContent = sumMistakes > 0
+          ? `錯題總計：${sumMistakes}`
+          : '';
+
+        grid.innerHTML = list.map(s => {
+          const m = readMistakeCount(s);
+          const styleAttr = `--subj-color:${s.color};--subj-light:${s.light};`;
+          const badge = s.ready ? '' : `<span class="state-badge pending">即將推出</span>`;
+          const wrongPill = (s.ready && m > 0) ? `<span class="mini-pill has-wrong">錯題 ${m}</span>` : '';
+          const countPill = s.ready ? `<span class="mini-pill">${s.countLabel}</span>` : '';
+          const btnHtml = s.ready
+            ? `<a class="open-btn" href="${s.file}" data-file="${s.file}" data-title="${s.title}">進入 →</a>`
+            : `<span class="open-btn disabled">尚未建立</span>`;
+
+          return `<article class="portal-card${s.ready ? '' : ' coming-soon'}" style="${styleAttr}">
+            <div class="card-accent-bar"></div>
+            <div class="card-body">
+              <div class="card-head" style="align-items:center;">
+                <div class="card-title-wrap">
+                  <div class="subj-icon">${s.icon}</div>
+                  <h2 class="card-title">${s.title}</h2>
+                </div>
+                ${badge}
+              </div>
+              <div class="card-footer">
+                <div class="meta-tags">
+                  ${countPill}
+                  ${wrongPill}
+                </div>
+                ${btnHtml}
+              </div>
+            </div>
+          </article>`;
+        }).join('');
+
+        // Graceful preview hint if running inside an isolated iframe where sibling files aren't mounted
+        grid.querySelectorAll('a.open-btn').forEach(a => {
+          a.addEventListener('click', (e) => {
+            try {
+              if (window.self !== window.top && window.location.protocol !== 'file:') {
+                e.preventDefault();
+                showToast(`離線包開啟後會進入 ${a.dataset.title}（${a.dataset.file}）`);
+              }
+            } catch (err) {
+              e.preventDefault();
+              showToast(`離線包開啟後會進入 ${a.dataset.title}（${a.dataset.file}）`);
+            }
+          });
+        });
+      }
+
+      renderFilters();
+      renderGrid();
+    })();
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

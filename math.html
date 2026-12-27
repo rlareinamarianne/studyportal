@@ -1,0 +1,2615 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>數學科溫習</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --bg-soft: #e2e8f0;
+      --card: #ffffff;
+      --primary: #335c81;
+      --primary-dark: #23415c;
+      --primary-light: #e0ecf5;
+      --accent: #4e80a8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d4dee8;
+      --ok: #1f7a4c;
+      --ok-bg: #e6f4ec;
+      --err: #b43c32;
+      --err-bg: #fceceb;
+      --warn: #9a6518;
+      --warn-bg: #fdf5e4;
+      --hk: #0f766e;
+      --hk-bg: #e6f5f3;
+      --pep: #6d28d9;
+      --pep-bg: #f2ecfc;
+      --ll: #b45309;
+      --ll-bg: #fef3e2;
+      --shadow: 0 4px 18px rgba(30, 58, 95, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--bg); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-count {
+      background: var(--err);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .tab-btn.active .badge-count { background: #fff; color: var(--err); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    .alert-banner {
+      background: var(--err-bg);
+      border: 1px solid #f0c2be;
+      color: var(--err);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    /* Setup Controls */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 68px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { border-color: var(--accent); background: var(--primary-light); }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .pill.ex-toggle {
+      border-color: var(--accent);
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+
+    .pill.ex-toggle.active {
+      background: var(--hk);
+      border-color: var(--hk);
+      color: #fff;
+    }
+
+    .pill.src-hk.active { background: var(--hk); border-color: var(--hk); color: #fff; }
+    .pill.src-pep.active { background: var(--pep); border-color: var(--pep); color: #fff; }
+    .pill.src-ll.active { background: var(--ll); border-color: var(--ll); color: #fff; }
+
+    .ex-drawer {
+      background: #f8fafc;
+      border: 1px dashed #b9c9d9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .unit-chip {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .unit-chip:hover { border-color: var(--accent); }
+    .unit-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .unit-chip .u-title { font-size: 13px; font-weight: 700; }
+    .unit-chip .u-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .unit-chip.active .u-cnt { background: #fff; color: var(--primary-dark); }
+
+    .setup-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pool-summary {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pool-summary strong { color: var(--primary-dark); font-size: 15px; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--bg); }
+
+    .btn-danger {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid #ecc0bc;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Quiz View */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-text { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .tag.core { background: var(--primary-light); color: var(--primary-dark); }
+    .tag.hk { background: var(--hk-bg); color: var(--hk); }
+    .tag.pep { background: var(--pep-bg); color: var(--pep); }
+    .tag.lloyds { background: var(--ll-bg); color: var(--ll); }
+    .tag.xt { background: var(--warn-bg); color: var(--warn); }
+    .tag.dyn { background: #e0f2fe; color: #0369a1; }
+    .pill.mode-btn.active { background: #0369a1; border-color: #0369a1; color: #fff; }
+    .seen-note { font-size: 12px; color: var(--muted); margin-left: 8px; }
+
+    .q-prompt {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    /* Stacked CSS fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.85em;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    .frac .num {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac .den {
+      padding: 1px 4px 0;
+    }
+
+    .geo-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .geo-box svg { max-width: 100%; height: auto; }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .ans-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 11px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      color: var(--text);
+    }
+    .ans-input:focus { border-color: var(--primary); }
+
+    .inline-blank {
+      display: inline-block;
+      width: 96px;
+      padding: 4px 8px;
+      margin: 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--primary-dark);
+      outline: none;
+    }
+    .inline-blank:focus { border-color: var(--primary-dark); background: var(--primary-light); }
+
+    .unit-suffix {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid #b5dec6; color: #165436; }
+    .feedback.err { background: var(--err-bg); border: 1px solid #ecc0bc; color: #7f251e; }
+    .feedback-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .feedback-source { font-size: 12px; opacity: 0.78; margin-top: 6px; }
+
+    .q-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Result Summary */
+    .result-hero {
+      text-align: center;
+      padding: 14px 8px 18px;
+    }
+    .score-ring {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .score-sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+    /* Mistakes & Overview */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--primary-dark); line-height: 1.15; }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .list-item-body { flex: 1; min-width: 220px; }
+    .list-item-q { font-weight: 600; font-size: 14px; margin: 4px 0; }
+    .list-item-ans { font-size: 13px; color: var(--ok); font-weight: 700; }
+    .list-item-hint { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 600px) {
+      .q-prompt { font-size: 16px; }
+      .brand h1 { font-size: 16px; }
+      .card { padding: 14px; }
+      .filter-label { min-width: auto; width: 100%; }
+    }
+
+    /* === Added: Tier 1 UX, Formula Modal, Avg Chips & Scratchpad === */
+    .unit-acc {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .unit-acc.good { background: #dcfce7; color: #166534; }
+    .unit-acc.mid  { background: #fef3c7; color: #92400e; }
+    .unit-acc.low  { background: #fee2e2; color: #991b1b; }
+    .unit-chip.active .unit-acc { background: rgba(255,255,255,0.22); color: #fff; }
+
+    .quiz-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tool-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover { background: #e2e8f0; }
+    .tool-btn.active {
+      background: #335c81;
+      color: #fff;
+      border-color: #335c81;
+    }
+
+    .feedback.warn {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .streak-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .avg-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .avg-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .avg-chip.is-zero {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* Side-by-side Quiz + Scratchpad */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .quiz-shell.pad-open {
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      }
+      .app-shell.wide-mode {
+        max-width: 1220px;
+      }
+    }
+    .scratchpad-panel {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .sp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sp-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .sp-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .sp-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .sp-swatch.active {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px #fff inset;
+      transform: scale(1.08);
+    }
+    .sp-mini-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sp-mini-btn:hover { background: #e2e8f0; }
+    .sp-mini-btn.active {
+      background: #335c81;
+      color: #fff;
+      border-color: #335c81;
+    }
+    .sp-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #ffffff;
+      touch-action: none;
+    }
+    .sp-canvas-wrap.grid-on {
+      background-image:
+        linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+        linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    #scratchCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+
+    /* === GS-Aligned Setup Layout (Slate Indigo Palette) === */
+    .setup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .select-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .gs-select {
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .gs-select:focus { outline: 2px solid #335c81; outline-offset: 1px; }
+    .setup-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #23415c;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .text-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #335c81;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    .unit-group-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .unit-card-gs {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.14s ease;
+    }
+    .unit-card-gs:hover { border-color: #6b8fae; }
+    .unit-card-gs.active {
+      background: #eef4fa;
+      border-color: #4f7394;
+    }
+    .unit-card-gs-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      width: 100%;
+    }
+    .gs-chk {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid #94a3b8;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .unit-card-gs.active .gs-chk {
+      background: #335c81;
+      border-color: #335c81;
+    }
+    .unit-card-cnt {
+      color: #64748b;
+      font-weight: 500;
+      font-size: 0.82rem;
+    }
+    .setup-divider {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 14px 0;
+    }
+    .inline-ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .inline-ctrl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: #334155;
+      font-weight: 600;
+    }
+    .setup-footer-gs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .meta-strip {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .meta-strip strong { color: #23415c; }
+    .btn-start-lg {
+      padding: 10px 26px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+    }
+    .unit-card-gs.active .unit-acc {
+      background: #dce8f4;
+      color: #21405c;
+    }
+
+    /* === Aligned Utility Styles: Timer & A4 Print === */
+    .timer-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #eef3f8; color: #335c81; font-size: 0.84rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    #printSheet { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printSheet, #printSheet * { visibility: visible; }
+      #printSheet { display: block !important; position: absolute; left: 0; top: 0; width: 100%; padding: 12mm 14mm; background: #fff; color: #111; font-size: 11pt; line-height: 1.55; }
+      .print-q { margin-bottom: 16px; page-break-inside: avoid; }
+      .print-q svg { max-width: 240px; height: auto; display: block; margin: 6px 0; }
+      .print-work-space { height: 42px; border-bottom: 1px dashed #aaa; margin-top: 6px; }
+      .print-page-break { page-break-before: always; }
+      .print-ans-item { margin-bottom: 8px; font-size: 10pt; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" style="padding:10px 16px; margin-bottom:12px;">
+      <div class="brand" style="gap:10px;">
+        <div class="brand-icon" style="width:34px; height:34px; font-size:17px; border-radius:10px;" aria-hidden="true">∑</div>
+        <h1>數學科溫習</h1>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="主要功能">
+        <button class="tab-btn active" data-view="setup">練習</button>
+        <button class="tab-btn" data-view="mistakes">錯題本<span class="badge-count" id="mistakeBadge">0</span></button>
+        <button class="tab-btn" data-view="overview">題庫</button>
+      </nav>
+    </header>
+
+    <div id="loadError" class="alert-banner hidden"></div>
+
+    <!-- SETUP VIEW -->
+    <section id="view-setup">
+      <div class="card" style="padding:18px 20px;">
+        <div class="setup-bar">
+          <div class="select-group">
+            <select id="selTerm" class="gs-select" aria-label="選擇學期">
+              <option value="S1">上學期</option>
+              <option value="S2" disabled>下學期（待擴充）</option>
+            </select>
+            <select id="selPeriod" class="gs-select" aria-label="選擇段別">
+              <option value="all">全部</option>
+              <option value="1">第一段</option>
+              <option value="2">第二段</option>
+            </select>
+          </div>
+          <button type="button" class="pill ex-toggle" id="exToggleBtn">＋ 包含 EX 延伸</button>
+        </div>
+
+        <div id="exDrawer" class="ex-drawer hidden" style="margin-bottom:14px;">
+          <div class="filter-row" style="margin-bottom:8px;">
+            <div class="filter-label">來源篩選</div>
+            <div class="pill-group" id="sourceFilterGroup"></div>
+          </div>
+          <div class="filter-row" style="margin-bottom:0;">
+            <div class="filter-label">跨課題</div>
+            <div class="pill-group">
+              <button type="button" class="pill active" id="crossTopicBtn">含跨課題延伸（crossTopic）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-label">
+          <span>單元</span>
+          <span class="text-actions">
+            <button type="button" class="link-btn" id="btnUnitAll">全選</button>
+            <span style="color:#94a3b8;">·</span>
+            <button type="button" class="link-btn" id="btnUnitNone">清除</button>
+          </span>
+        </div>
+        <div class="unit-group-list" id="unitGrid"></div>
+
+        <hr class="setup-divider">
+
+        <div class="setup-label">
+          <span>練習設定</span>
+          <span class="text-actions">
+            <button type="button" class="link-btn" id="resetSeenBtn">重置已練紀錄</button>
+            <span style="color:#94a3b8;">·</span>
+            <button type="button" class="link-btn" id="resetStatsBtn">重置統計（保留錯題本）</button>
+          </span>
+        </div>
+        <div class="pill-group">
+          <button type="button" class="pill mode-btn active" id="dynToggleBtn">動態換數出題（無限題）</button>
+          <button type="button" class="pill active" id="unseenToggleBtn">優先抽未做過題目</button>
+        </div>
+
+        <div class="inline-ctrl-row">
+          <label class="inline-ctrl-item">難度
+            <select id="selDiff" class="gs-select" aria-label="選擇難度">
+              <option value="all">全部</option>
+              <option value="L1">L1 基礎</option>
+              <option value="L2">L2 進階</option>
+              <option value="L3">L3 挑戰</option>
+            </select>
+          </label>
+          <label class="inline-ctrl-item">題數
+            <select id="selCount" class="gs-select" aria-label="選擇題數">
+              <option value="5">5 題</option>
+              <option value="10" selected>10 題</option>
+              <option value="15">15 題</option>
+            </select>
+          </label>
+          <label class="inline-ctrl-item" style="cursor:pointer;">
+            <input type="checkbox" id="chkTimer" checked /> 計時
+          </label>
+        </div>
+
+        <div class="setup-footer-gs">
+          <div class="meta-strip" id="poolSummary">符合條件：<strong>0</strong> 題</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn-secondary" id="btnRetryMistakesQuick" style="padding:9px 16px; border-radius:10px;">重做錯題</button>
+            <button type="button" class="btn-primary btn-start-lg" id="startBtn">開始作答</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-shell" id="quizShell">
+        <div class="card" id="quizCard">
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+            <div class="progress-text" id="progressText">1 / 10</div>
+          </div>
+          <div class="quiz-toolbar" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:space-between;">
+            <button type="button" class="tool-btn" id="scratchToggleBtn">✏️ 草稿紙</button>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="timer-badge" id="timerBadge">00:00</span>
+              <button type="button" class="tool-btn" id="btnPrintWorksheet">列印 A4</button>
+            </div>
+          </div>
+          <div class="q-meta" id="qMeta"></div>
+          <div class="q-prompt" id="qPrompt"></div>
+          <div id="qExtraArea"></div>
+          <div class="geo-box hidden" id="geoBox"></div>
+          <div id="qInputArea"></div>
+          <div id="qFeedback" class="feedback hidden"></div>
+          <div class="q-actions">
+            <button type="button" class="btn-secondary" id="quitQuizBtn">返回設定</button>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-primary" id="submitBtn">批改答案</button>
+              <button type="button" class="btn-primary hidden" id="nextBtn">下一題</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="scratchpad-panel hidden" id="scratchpadPanel" aria-label="手寫草稿紙">
+          <div class="sp-header">
+            <div class="sp-title">✏️ 計算草稿紙</div>
+            <button type="button" class="sp-mini-btn" id="spCloseBtn">收起</button>
+          </div>
+          <div class="sp-toolbar">
+            <button type="button" class="sp-swatch active" data-color="#0f172a" style="background:#0f172a" title="黑色"></button>
+            <button type="button" class="sp-swatch" data-color="#2563eb" style="background:#2563eb" title="藍色"></button>
+            <button type="button" class="sp-swatch" data-color="#dc2626" style="background:#dc2626" title="紅色"></button>
+            <button type="button" class="sp-swatch" data-color="#059669" style="background:#059669" title="綠色"></button>
+            <button type="button" class="sp-mini-btn" id="spEraserBtn">橡皮擦</button>
+            <button type="button" class="sp-mini-btn active" id="spGridBtn">格線</button>
+            <button type="button" class="sp-mini-btn" id="spPalmBtn" title="開啟後僅接受觸控筆或滑鼠書寫，防止手掌誤觸">防誤觸</button>
+            <button type="button" class="sp-mini-btn" id="spUndoBtn">撤銷</button>
+            <button type="button" class="sp-mini-btn" id="spClearBtn">清除</button>
+          </div>
+          <div class="sp-canvas-wrap grid-on" id="spCanvasWrap">
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+        </aside>
+      </div>
+
+      <div class="card hidden" id="resultCard">
+        <div class="result-hero">
+          <div class="score-ring" id="scoreRing">0%</div>
+          <div class="score-sub" id="scoreSub"></div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn-primary" id="retryWrongBtn">重練本次錯題</button>
+          <button type="button" class="btn-secondary" id="backSetupBtn">回到練習設定</button>
+        </div>
+        <div id="resultList"></div>
+      </div>
+    </section>
+
+    <!-- MISTAKES VIEW -->
+    <section id="view-mistakes" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:17px;">我的錯題本</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="practiceMistakesBtn">重練全部錯題</button>
+            <button type="button" class="btn-danger" id="clearMistakesBtn">清空錯題本</button>
+          </div>
+        </div>
+        <div id="mistakesList"></div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW VIEW -->
+    <section id="view-overview" class="hidden">
+      <div class="card">
+        <h2 style="margin:0 0 12px; font-size:17px;">題庫分佈總覽</h2>
+        <div class="stat-grid" id="overviewStats"></div>
+        <div id="overviewUnits"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="printSheet" aria-hidden="true"></div>
+  <script src="data/math.js"></script>
+  <script src="data/math_ex_hk.js"></script>
+  <script src="data/math_ex_pep.js"></script>
+  <script src="data/math_gen.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'math_review_mistakes_v1';
+    const SEEN_KEY = 'math_review_seen_v1';
+    const DYN_MISTAKES_KEY = 'math_review_dyn_mistakes_v1';
+    const STREAKS_KEY = 'math_review_streaks_v1';
+    const UNIT_STATS_KEY = 'math_review_unit_stats_v1';
+    const meta = window.MATH_META;
+    const coreBank = window.MATH_BANK || [];
+    const hkModules = window.MATH_EX_HK_MODULES || [];
+    const hkBank = window.MATH_EX_HK_BANK || [];
+    const pepModules = window.MATH_EX_PEP_MODULES || [];
+    const pepBank = window.MATH_EX_PEP_BANK || [];
+
+    const allExtModules = hkModules.concat(pepModules);
+    const allExtBank = hkBank.concat(pepBank);
+    const fullBank = coreBank.concat(allExtBank);
+
+    if (!meta || !coreBank.length) {
+      const errEl = document.getElementById('loadError');
+      errEl.textContent = '無法載入題庫檔案（data/math.js）。請確認 math.html 與 data/ 資料夾位於同一層目錄。';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    // ==================== STATE ====================
+    const state = {
+      view: 'setup',
+      period: 'all', // '1' | '2' | 'all'
+      selectedUnits: new Set(),
+      includeEx: false,
+      sourceFilter: 'all', // 'all' | 'hk' | 'pep' | 'lloyds'
+      includeCrossTopic: true,
+      enableDynamic: true,
+      prioritizeUnseen: true,
+      diff: 'all', // 'all' | 'L1' | 'L2' | 'L3'
+      count: 10, // number | 'all'
+      quiz: {
+        items: [],
+        idx: 0,
+        answers: [],
+        checked: false,
+        currentChoice: ''
+      },
+      mistakes: loadMistakes(),
+      streaks: loadJsonObj(STREAKS_KEY),
+      unitStats: loadJsonObj(UNIT_STATS_KEY),
+      dynMistakes: loadDynMistakes(),
+      seenIds: loadSeen()
+    };
+
+    function loadJsonObj(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+      } catch (e) { return {}; }
+    }
+    function saveJsonObj(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function loadSeen() {
+      try {
+        const raw = localStorage.getItem(SEEN_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function saveSeen() {
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(state.seenIds)); } catch (e) {}
+    }
+    function loadDynMistakes() {
+      try {
+        const raw = localStorage.getItem(DYN_MISTAKES_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function saveDynMistakes() {
+      try { localStorage.setItem(DYN_MISTAKES_KEY, JSON.stringify(state.dynMistakes)); } catch (e) {}
+      updateMistakeBadge();
+    }
+    function updateMistakeBadge() {
+      const total = state.mistakes.length + state.dynMistakes.length;
+      document.getElementById('mistakeBadge').textContent = String(total);
+    }
+
+    function loadMistakes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMistakes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.mistakes));
+      } catch (e) {}
+      updateMistakeBadge();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    // ==================== RENDER HELPERS ====================
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderMathText(str) {
+      // Converts [[a/b]] to stacked fraction HTML
+      return escapeHtml(str).replace(/\[\[(\d+|[a-zA-Z])\/(\d+|[a-zA-Z])\]\]/g,
+        '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+    }
+
+    function renderPromptWithBlanks(q) {
+      let idx = 0;
+      const html = escapeHtml(q.prompt)
+        .replace(/\[\[(\d+|[a-zA-Z])\/(\d+|[a-zA-Z])\]\]/g,
+          '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
+        .replace(/\{\{([^}]+)\}\}/g, () => {
+          const i = idx++;
+          return `<input type="text" class="inline-blank" data-blank="${i}" autocomplete="off" placeholder="？">`;
+        });
+      return html;
+    }
+
+    function renderGeoSvg(kind) {
+      const svgs = {
+        joined_rect: `<svg width="320" height="120" viewBox="0 0 320 120">
+          <rect x="30" y="28" width="120" height="68" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+          <rect x="150" y="28" width="120" height="68" fill="#e6f5f3" stroke="#335c81" stroke-width="2.5"/>
+          <line x1="150" y1="28" x2="150" y2="96" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="90" y="20" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">8 cm</text>
+          <text x="210" y="20" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">8 cm</text>
+          <text x="282" y="66" font-size="13" fill="#23415c" font-weight="700">5 cm</text>
+        </svg>`,
+        l_shape: `<svg width="260" height="145" viewBox="0 0 260 145">
+          <path d="M40 20 H145 V72 H215 V125 H40 Z" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+          <path d="M145 20 H215 V72" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,4"/>
+          <text x="128" y="141" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">12 m</text>
+          <text x="20" y="76" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">9 m</text>
+        </svg>`,
+        obtuse_tri: `<svg width="300" height="130" viewBox="0 0 300 130">
+          <polygon points="90,96 200,96 260,26" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+          <line x1="200" y1="96" x2="260" y2="96" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,4"/>
+          <line x1="260" y1="26" x2="260" y2="96" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+          <polyline points="249,96 249,85 260,85" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+          <text x="145" y="116" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">底</text>
+          <text x="275" y="65" font-size="13" fill="#b43c32" font-weight="700">高</text>
+        </svg>`,
+        parallelogram: `<svg width="300" height="135" viewBox="0 0 300 135">
+          <polygon points="55,105 225,105 265,30 95,30" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+          <line x1="95" y1="30" x2="95" y2="105" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+          <polyline points="95,95 105,95 105,105" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+          <text x="145" y="123" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">14 cm</text>
+          <text x="104" y="72" font-size="13" fill="#b43c32" font-weight="700">8 cm</text>
+          <text x="64" y="64" font-size="12" fill="#64748b" font-weight="600">10 cm</text>
+        </svg>`,
+        triangle: `<svg width="280" height="130" viewBox="0 0 280 130">
+          <polygon points="45,102 235,102 125,26" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+          <line x1="125" y1="26" x2="125" y2="102" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+          <polyline points="125,92 135,92 135,102" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+          <text x="140" y="121" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">12 m</text>
+          <text x="134" y="68" font-size="13" fill="#b43c32" font-weight="700">7 m</text>
+        </svg>`,
+        trapezoid: `<svg width="280" height="135" viewBox="0 0 280 135">
+          <polygon points="80,30 195,30 235,102 45,102" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+          <line x1="100" y1="30" x2="100" y2="102" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+          <polyline points="100,92 110,92 110,102" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+          <text x="138" y="22" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">8 cm</text>
+          <text x="140" y="121" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">14 cm</text>
+          <text x="108" y="70" font-size="13" fill="#b43c32" font-weight="700">6 cm</text>
+        </svg>`,
+        hollow_rect: `<svg width="300" height="145" viewBox="0 0 300 145">
+          <rect x="45" y="20" width="210" height="100" fill="#d9ecdf" stroke="#335c81" stroke-width="2.5"/>
+          <polygon points="118,52 182,52 200,92 100,92" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="150" y="138" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">15 m</text>
+          <text x="24" y="74" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">10 m</text>
+          <text x="150" y="47" text-anchor="middle" font-size="11" fill="#0369a1" font-weight="700">4 m</text>
+          <text x="150" y="106" text-anchor="middle" font-size="11" fill="#0369a1" font-weight="700">6 m</text>
+          <text x="150" y="76" text-anchor="middle" font-size="11" fill="#0369a1" font-weight="700">高 3 m</text>
+        </svg>`
+      };
+      return svgs[kind] || '';
+    }
+
+    // ==================== MATH GRADING ====================
+    function cleanText(s) {
+      return String(s || '')
+        .trim()
+        .replace(/[−–—]/g, '-')
+        .replace(/[×✕]/g, '*')
+        .replace(/[，,]/g, '')
+        .replace(/＝/g, '=')
+        .replace(/\s+/g, ' ');
+    }
+
+    function parseFractionValue(s) {
+      const t = cleanText(s).replace(/^[a-zA-Z]=\s*/, '').replace(/(升|米|元|歲|分|個|粒|部|段|杯|小時|cm²|cm2|m²|m2|cm³|cm3|cm|m|kg|平方米)$/i, '').trim();
+      let m = t.match(/^(-?\d+)\s+(\d+)\/(\d+)$/);
+      if (m) {
+        const w = Number(m[1]), n = Number(m[2]), d = Number(m[3]);
+        if (d === 0) return null;
+        return w < 0 ? w - n / d : w + n / d;
+      }
+      m = t.match(/^(-?\d+)\/(\d+)$/);
+      if (m) {
+        const n = Number(m[1]), d = Number(m[2]);
+        if (d === 0) return null;
+        return n / d;
+      }
+      if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+      return null;
+    }
+
+    function normalizeAlg(s) {
+      return cleanText(s).replace(/\s+/g, '').replace(/\*/g, '').toLowerCase();
+    }
+
+    function isFractionUnreduced(raw) {
+      const t = cleanText(raw).replace(/^[a-zA-Z]\s*=\s*/, '').replace(/\s+(?=\/)/g, '').replace(/\/\s+/g, '/');
+      let m = t.match(/^-?\d+\s+(\d+)\/(\d+)$/);
+      if (!m) m = t.match(/^-?(\d+)\/(\d+)$/);
+      if (!m) return false;
+      const num = Math.abs(Number(m[1])), den = Math.abs(Number(m[2]));
+      if (den <= 1 || num === 0) return false;
+      const g = (window.MATH_GEN ? window.MATH_GEN.gcd : gcd)(num, den);
+      return g > 1;
+    }
+
+    function checkSingleAnswer(userRaw, target, aliases, q) {
+      const uClean = cleanText(userRaw);
+      const tClean = cleanText(target);
+      if (!uClean) return { ok: false, retry: false, msg: '尚未輸入答案。' };
+
+      if (q && q.strictZeros) {
+        const stripped = uClean.replace(/\s+/g, '');
+        if (stripped === tClean) return { ok: true };
+        const uv = parseFractionValue(stripped);
+        const tv = parseFractionValue(tClean);
+        if (uv !== null && tv !== null && Math.abs(uv - tv) < 1e-9) {
+          const dpText = q.roundPlaces ? `小數點後 ${q.roundPlaces} 位` : '指定小數位數';
+          return {
+            ok: false,
+            retry: true,
+            msg: `數值正確！但題目要求取至${dpText}，請補齊末尾的 0 後再送出。`
+          };
+        }
+        return { ok: false, retry: false };
+      }
+
+      const normList = [tClean].concat((aliases || []).map(cleanText));
+      const uCompact = normalizeAlg(uClean);
+      for (const cand of normList) {
+        if (uCompact === normalizeAlg(cand)) return { ok: true };
+      }
+
+      const uCore = uClean.replace(/^[a-zA-Z]\s*=\s*/, '').replace(/(升|米|元|歲|分|個|粒|部|段|杯|小時|cm²|cm2|m²|m2|cm³|cm3|cm|m|kg|平方米)$/i, '').trim();
+      const tCore = tClean.replace(/^[a-zA-Z]\s*=\s*/, '');
+      if (normalizeAlg(uCore) === normalizeAlg(tCore)) return { ok: true };
+
+      const uv = parseFractionValue(uClean);
+      const tv = parseFractionValue(tClean);
+      if (uv !== null && tv !== null && Math.abs(uv - tv) < 1e-9 && (!q || q.type !== 'ALG')) {
+        if (q && (q.needsSimplify || q.type === 'FR') && isFractionUnreduced(uClean)) {
+          return {
+            ok: false,
+            retry: true,
+            msg: '數值正確，但尚未約至最簡！請先約分後再送出一次。'
+          };
+        }
+        return { ok: true };
+      }
+
+      if (q && q.type === 'ALG') {
+        const splitTerms = expr => normalizeAlg(expr).replace(/-/g, '+-').split('+').filter(Boolean).sort().join('+');
+        if (splitTerms(uCore) === splitTerms(tCore)) return { ok: true };
+      }
+
+      return { ok: false, retry: false };
+    }
+
+    function sourceBadge(q) {
+      if (q.isDynamic) return '<span class="tag dyn">動態生成</span>';
+      if (q.scope === 'core') return '<span class="tag core">澳門核心</span>';
+      if (q.sourceType === 'hk') return '<span class="tag hk">香港版</span>';
+      if (q.sourceType === 'pep') return '<span class="tag pep">內地版</span>';
+      if (q.sourceType === 'lloyds') return '<span class="tag lloyds">樂思</span>';
+      return '<span class="tag">延伸</span>';
+    }
+
+    // ==================== DYNAMIC GENERATORS ====================
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+    function lcm(a, b) { return (a * b) / gcd(a, b); }
+    function formatFrac(n, d) {
+      if (n === 0) return '0';
+      const sign = n < 0 ? '-' : '';
+      n = Math.abs(n);
+      const g = gcd(n, d);
+      n /= g; d /= g;
+      if (d === 1) return sign + String(n);
+      if (n > d) return `${sign}${Math.floor(n / d)} ${n % d}/${d}`;
+      return `${sign}${n}/${d}`;
+    }
+
+    function genFrAdd() {
+      const pairs = [[2,3],[2,5],[3,4],[3,5],[4,5],[3,8],[4,6],[6,8],[4,10],[5,6],[6,9],[4,12],[6,10]];
+      const [d1, d2] = pick(pairs);
+      const n1 = randInt(1, d1 - 1);
+      const n2 = randInt(1, d2 - 1);
+      const L = lcm(d1, d2);
+      const sumN = n1 * (L / d1) + n2 * (L / d2);
+      const ans = formatFrac(sumN, L);
+      return {
+        id: `DYN-U1A-${Date.now()}-${randInt(100,999)}`,
+        sig: `fradd:${n1}/${d1}+${n2}/${d2}`,
+        scope: 'core', isDynamic: true, unit: 'U1', topic: 'L1', type: 'FR', diff: sumN > L ? 'L2' : 'L1',
+        prompt: `計算：[[${n1}/${d1}]] + [[${n2}/${d2}]]（請填最簡分數或帶分數）`,
+        answer: ans, aliases: [`${sumN}/${L}`],
+        errorHint: `最小公倍數是 ${L}：${n1*(L/d1)}/${L} + ${n2*(L/d2)}/${L} = ${sumN}/${L}，化簡為 ${ans}。`,
+        source: '動態參數題（U1 分數加法）'
+      };
+    }
+
+    function genFrSub() {
+      const pairs = [[2,3],[3,4],[4,5],[5,6],[3,8],[4,6],[6,8],[4,10],[5,8],[6,9]];
+      const [d1, d2] = pick(pairs);
+      let n1 = randInt(1, d1 - 1), n2 = randInt(1, d2 - 1);
+      const L = lcm(d1, d2);
+      let a = n1 * (L / d1), b = n2 * (L / d2);
+      if (a === b) return genFrSub();
+      let p1 = [n1, d1], p2 = [n2, d2];
+      if (a < b) { [p1, p2] = [p2, p1]; [a, b] = [b, a]; }
+      const diffN = a - b;
+      const ans = formatFrac(diffN, L);
+      return {
+        id: `DYN-U1S-${Date.now()}-${randInt(100,999)}`,
+        sig: `frsub:${p1[0]}/${p1[1]}-${p2[0]}/${p2[1]}`,
+        scope: 'core', isDynamic: true, unit: 'U1', topic: 'L2', type: 'FR', diff: 'L1',
+        prompt: `計算：[[${p1[0]}/${p1[1]}]] − [[${p2[0]}/${p2[1]}]]（請約至最簡）`,
+        answer: ans, aliases: [`${diffN}/${L}`],
+        errorHint: `公分母是 ${L}：${a}/${L} − ${b}/${L} = ${diffN}/${L} = ${ans}。`,
+        source: '動態參數題（U1 分數減法）'
+      };
+    }
+
+    function genDecMul() {
+      const a = randInt(12, 95);
+      const b = randInt(11, 49);
+      const pa = pick([1, 2]);
+      const pb = 1;
+      const totalP = pa + pb;
+      const prod = a * b;
+      const aStr = (a / Math.pow(10, pa)).toFixed(pa);
+      const bStr = (b / Math.pow(10, pb)).toFixed(pb);
+      const ans = String(Number((prod / Math.pow(10, totalP)).toFixed(totalP)));
+      return {
+        id: `DYN-U2M-${Date.now()}-${randInt(100,999)}`,
+        sig: `dmul:${aStr}x${bStr}`,
+        scope: 'core', isDynamic: true, unit: 'U2', topic: 'L5', type: 'CAL', diff: 'L2',
+        prompt: `計算：${aStr} × ${bStr}`,
+        answer: ans, aliases: [],
+        errorHint: `先當整數計算 ${a} × ${b} = ${prod}，再點回 ${totalP} 位小數（去掉末尾多餘 0）得 ${ans}。`,
+        source: '動態參數題（U2 小數乘法）'
+      };
+    }
+
+    function genDecDiv() {
+      const q = randInt(12, 85) / 10; // e.g. 1.2 ~ 8.5
+      const d = pick([0.2, 0.4, 0.5, 0.6, 0.8, 1.2, 1.5, 2.5]);
+      const dividend = Math.round(q * d * 100) / 100;
+      const ans = String(q);
+      return {
+        id: `DYN-U2D-${Date.now()}-${randInt(100,999)}`,
+        sig: `ddiv:${dividend}/${d}`,
+        scope: 'core', isDynamic: true, unit: 'U2', topic: 'L8', type: 'CAL', diff: 'L2',
+        prompt: `計算：${dividend} ÷ ${d}`,
+        answer: ans, aliases: [],
+        errorHint: `被除數與除數同乘 10 化為整數除法：${Math.round(dividend * 10 * 10) / 10} ÷ ${Math.round(d * 10)} = ${ans}。`,
+        source: '動態參數題（U2 小數除法）'
+      };
+    }
+
+    function genDecRnd() {
+      const a = randInt(15, 89) / 10;
+      const b = randInt(13, 67) / 100;
+      const places = pick([1, 2]);
+      const exact = Math.round(a * b * 1000) / 1000;
+      const factor = Math.pow(10, places);
+      const rounded = (Math.floor(exact * factor + 0.5 + 1e-9) / factor).toFixed(places);
+      return {
+        id: `DYN-U2R-${Date.now()}-${randInt(100,999)}`,
+        sig: `drnd:${a}x${b}p${places}`,
+        scope: 'core', isDynamic: true, unit: 'U2', topic: 'L9', type: 'RND', diff: 'L2', strictZeros: true,
+        prompt: `計算並取近似值至${places === 1 ? '一位' : '兩位'}小數：${a} × ${b}`,
+        answer: rounded, aliases: [],
+        errorHint: `精確值為 ${exact}，四捨五入至${places === 1 ? '一位' : '兩位'}小數得 ${rounded}（若有末尾 0 必須保留）。`,
+        source: '動態參數題（U2 近似值）'
+      };
+    }
+
+    function genAlgSimp() {
+      const v = pick(['x', 'y', 'm', 'n', 'k', 'c']);
+      const a = randInt(5, 16);
+      const b = randInt(2, 15);
+      const c = randInt(2, 9);
+      const op = pick(['+', '-']);
+      const coef = op === '+' ? a + c : a - c;
+      const sign2 = pick(['+', '-']);
+      const ans = `${coef}${v}${sign2}${b}`;
+      const alt = `${sign2 === '+' ? '' : '-'}${b}+${coef}${v}`;
+      return {
+        id: `DYN-U3S-${Date.now()}-${randInt(100,999)}`,
+        sig: `algs:${a}${v}${sign2}${b}${op}${c}${v}`,
+        scope: 'core', isDynamic: true, unit: 'U3', topic: 'L11', type: 'ALG', diff: 'L2',
+        prompt: `化簡代數式：${a}${v} ${sign2 === '+' ? '+' : '−'} ${b} ${op === '+' ? '+' : '−'} ${c}${v}`,
+        answer: ans, aliases: [alt],
+        errorHint: `只能合併同類項：(${a}${op}${c})${v} = ${coef}${v}，常數項保留 ${sign2 === '+' ? '+' : '−'}${b}。`,
+        source: '動態參數題（U3 代數式化簡）'
+      };
+    }
+
+    function genEqSolve() {
+      const v = pick(['x', 'y', 'm', 'u', 'p']);
+      const x = randInt(3, 18);
+      const kind = pick(['2step', 'combine']);
+      if (kind === 'combine') {
+        const a = randInt(2, 6), b = randInt(2, 5);
+        const c = (a + b) * x;
+        return {
+          id: `DYN-U4C-${Date.now()}-${randInt(100,999)}`,
+          sig: `eqc:${a}+${b}:${x}`,
+          scope: 'core', isDynamic: true, unit: 'U4', topic: 'L14', type: 'EQ', diff: 'L2',
+          prompt: `解方程：${a}${v} + ${b}${v} = ${c}，${v} = ？`,
+          answer: String(x), aliases: [`${v}=${x}`],
+          errorHint: `先合併同類項：${a + b}${v} = ${c}，再兩邊同除以 ${a + b} 得 ${v} = ${x}。`,
+          source: '動態參數題（U4 合併同類項方程）'
+        };
+      }
+      const a = randInt(2, 7);
+      const b = randInt(3, 19);
+      const op = pick(['+', '-']);
+      const c = op === '+' ? a * x + b : a * x - b;
+      return {
+        id: `DYN-U4T-${Date.now()}-${randInt(100,999)}`,
+        sig: `eq2:${a}${v}${op}${b}=${c}`,
+        scope: 'core', isDynamic: true, unit: 'U4', topic: 'L14', type: 'EQ', diff: 'L2',
+        prompt: `解方程：${a}${v} ${op === '+' ? '+' : '−'} ${b} = ${c}，${v} = ？`,
+        answer: String(x), aliases: [`${v}=${x}`],
+        errorHint: `先移項得 ${a}${v} = ${a * x}，再除以 ${a} 得 ${v} = ${x}。`,
+        source: '動態參數題（U4 兩步方程）'
+      };
+    }
+
+    function genAvgBasic() {
+      const avg = randInt(15, 42);
+      const n = pick([4, 5]);
+      const nums = [];
+      let sum = 0;
+      for (let i = 0; i < n - 1; i++) {
+        const val = avg + randInt(-10, 10);
+        nums.push(val);
+        sum += val;
+      }
+      const last = avg * n - sum;
+      if (last <= 0) return genAvgBasic();
+      nums.push(last);
+      return {
+        id: `DYN-U5B-${Date.now()}-${randInt(100,999)}`,
+        sig: `avg:${nums.join(',')}`,
+        scope: 'core', isDynamic: true, unit: 'U5', topic: 'L17', type: 'AVG', diff: 'L1',
+        prompt: `求這組數據的平均數：${nums.join(', ')}`,
+        answer: String(avg), aliases: [],
+        errorHint: `總和 ${avg * n} ÷ ${n} 個數 = ${avg}。`,
+        source: '動態參數題（U5 求平均數）'
+      };
+    }
+
+    function genAvgMissing() {
+      const avg = randInt(18, 45);
+      const n = 4;
+      const a = avg + randInt(-9, 9);
+      const b = avg + randInt(-9, 9);
+      const c = avg + randInt(-9, 9);
+      const miss = avg * n - (a + b + c);
+      if (miss <= 0) return genAvgMissing();
+      return {
+        id: `DYN-U5M-${Date.now()}-${randInt(100,999)}`,
+        sig: `avgm:${avg}:${a},${b},${c}`,
+        scope: 'core', isDynamic: true, unit: 'U5', topic: 'L17', type: 'AVG', diff: 'L2',
+        prompt: `四個數的平均數是 ${avg}，其中三個數分別是 ${a}、${b}、${c}，求第四個數。`,
+        answer: String(miss), aliases: [],
+        errorHint: `反求總和 ${avg} × 4 = ${avg * 4}，再減已知三數總和 ${a + b + c} = ${miss}。`,
+        source: '動態參數題（U5 反求缺數）'
+      };
+    }
+
+    function genGeoPara() {
+      const base = randInt(8, 20);
+      const h = randInt(5, 13);
+      const slant = h + randInt(2, 5);
+      const area = base * h;
+      const svgHtml = `<svg width="300" height="135" viewBox="0 0 300 135">
+        <polygon points="55,105 225,105 265,30 95,30" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+        <line x1="95" y1="30" x2="95" y2="105" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+        <polyline points="95,95 105,95 105,105" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+        <text x="145" y="123" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">${base} cm</text>
+        <text x="104" y="72" font-size="13" fill="#b43c32" font-weight="700">${h} cm</text>
+        <text x="64" y="64" font-size="12" fill="#64748b" font-weight="600">${slant} cm</text>
+      </svg>`;
+      return {
+        id: `DYN-U6P-${Date.now()}-${randInt(100,999)}`,
+        sig: `gpara:${base}x${h}`,
+        scope: 'core', isDynamic: true, unit: 'U6', topic: 'L21', type: 'GEO', diff: 'L1',
+        unitLabel: 'cm²', svgHtml,
+        prompt: `平行四邊形的底是 ${base} cm，對應高是 ${h} cm，斜邊長 ${slant} cm，求面積（cm²）。`,
+        answer: String(area), aliases: [`${area}cm²`, `${area}cm2`],
+        errorHint: `底 × 對應高 = ${base} × ${h} = ${area} cm²（斜邊 ${slant} cm 是干擾資訊）。`,
+        source: '動態參數題（U6 平行四邊形面積）'
+      };
+    }
+
+    function genGeoTri() {
+      const b = randInt(3, 12) * 2; // even for clean integer area
+      const h = randInt(5, 16);
+      const area = (b * h) / 2;
+      const svgHtml = `<svg width="280" height="130" viewBox="0 0 280 130">
+        <polygon points="45,102 235,102 125,26" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+        <line x1="125" y1="26" x2="125" y2="102" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+        <polyline points="125,92 135,92 135,102" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+        <text x="140" y="121" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">${b} m</text>
+        <text x="134" y="68" font-size="13" fill="#b43c32" font-weight="700">${h} m</text>
+      </svg>`;
+      return {
+        id: `DYN-U6T-${Date.now()}-${randInt(100,999)}`,
+        sig: `gtri:${b}x${h}`,
+        scope: 'core', isDynamic: true, unit: 'U6', topic: 'L22', type: 'GEO', diff: 'L1',
+        unitLabel: 'm²', svgHtml,
+        prompt: `三角形的底是 ${b} m，高是 ${h} m，求面積（m²）。`,
+        answer: String(area), aliases: [`${area}m²`, `${area}m2`],
+        errorHint: `底 × 高 ÷ 2 = ${b} × ${h} ÷ 2 = ${area} m²（切記要 ÷ 2）。`,
+        source: '動態參數題（U6 三角形面積）'
+      };
+    }
+
+    function genGeoTrap() {
+      const top = randInt(4, 12);
+      const bot = top + randInt(3, 10);
+      const h = randInt(2, 6) * 2;
+      const area = ((top + bot) * h) / 2;
+      const svgHtml = `<svg width="280" height="135" viewBox="0 0 280 135">
+        <polygon points="80,30 195,30 235,102 45,102" fill="#e0ecf5" stroke="#335c81" stroke-width="2.5"/>
+        <line x1="100" y1="30" x2="100" y2="102" stroke="#b43c32" stroke-width="2" stroke-dasharray="5,3"/>
+        <polyline points="100,92 110,92 110,102" fill="none" stroke="#b43c32" stroke-width="1.8"/>
+        <text x="138" y="22" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">${top} cm</text>
+        <text x="140" y="121" text-anchor="middle" font-size="13" fill="#23415c" font-weight="700">${bot} cm</text>
+        <text x="108" y="70" font-size="13" fill="#b43c32" font-weight="700">${h} cm</text>
+      </svg>`;
+      return {
+        id: `DYN-U6Z-${Date.now()}-${randInt(100,999)}`,
+        sig: `gtrap:${top},${bot}x${h}`,
+        scope: 'core', isDynamic: true, unit: 'U6', topic: 'L23', type: 'GEO', diff: 'L2',
+        unitLabel: 'cm²', svgHtml,
+        prompt: `梯形上底 ${top} cm，下底 ${bot} cm，高 ${h} cm，求面積（cm²）。`,
+        answer: String(area), aliases: [`${area}cm²`, `${area}cm2`],
+        errorHint: `(上底+下底) × 高 ÷ 2 = (${top}+${bot}) × ${h} ÷ 2 = ${area} cm²。`,
+        source: '動態參數題（U6 梯形面積）'
+      };
+    }
+
+    const UNIT_GENERATORS = {
+      U1: [genFrAdd, genFrSub],
+      U2: [genDecMul, genDecDiv, genDecRnd],
+      U3: [genAlgSimp],
+      U4: [genEqSolve],
+      U5: [genAvgBasic, genAvgMissing],
+      U6: [genGeoPara, genGeoTri, genGeoTrap]
+    };
+
+    function generateDynamicForUnits(targetUnits, howMany) {
+      if (window.MATH_GEN && typeof window.MATH_GEN.generateForUnits === 'function') {
+        return window.MATH_GEN.generateForUnits(targetUnits, howMany, state.diff);
+      }
+      const fns = [];
+      targetUnits.forEach(uid => {
+        if (UNIT_GENERATORS[uid]) fns.push(...UNIT_GENERATORS[uid]);
+      });
+      if (!fns.length) return [];
+      const out = [];
+      const usedSigs = new Set();
+      let tries = 0;
+      while (out.length < howMany && tries < howMany * 12) {
+        tries++;
+        const q = pick(fns)();
+        if (state.diff !== 'all' && q.diff !== state.diff) continue;
+        if (usedSigs.has(q.sig)) continue;
+        usedSigs.add(q.sig);
+        out.push(q);
+      }
+      return out;
+    }
+
+    // ==================== FILTER POOL ====================
+    function getFilteredPool() {
+      let pool = coreBank.filter(q => {
+        if (state.period !== 'all') {
+          const uObj = meta.coreUnits.find(u => u.id === q.unit);
+          if (!uObj || String(uObj.period) !== state.period) return false;
+        }
+        if (state.selectedUnits.size > 0 && !state.selectedUnits.has(q.unit)) return false;
+        return true;
+      });
+
+      if (state.includeEx) {
+        let ext = allExtBank.filter(q => {
+          if (state.sourceFilter !== 'all' && q.sourceType !== state.sourceFilter) return false;
+          if (q.crossTopic) {
+            return state.includeCrossTopic && state.selectedUnits.size === 0;
+          }
+          if (state.period !== 'all' && q.relatedUnit) {
+            const uObj = meta.coreUnits.find(u => u.id === q.relatedUnit);
+            if (!uObj || String(uObj.period) !== state.period) return false;
+          }
+          if (state.selectedUnits.size > 0 && !state.selectedUnits.has(q.relatedUnit)) return false;
+          return true;
+        });
+        pool = pool.concat(ext);
+      }
+
+      if (state.diff !== 'all') {
+        pool = pool.filter(q => q.diff === state.diff);
+      }
+      return pool;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ==================== SETUP RENDER ====================
+    function renderSetup() {
+      const selPeriod = document.getElementById('selPeriod');
+      if (selPeriod) selPeriod.value = state.period;
+      const selDiff = document.getElementById('selDiff');
+      if (selDiff) selDiff.value = state.diff;
+      const selCount = document.getElementById('selCount');
+      if (selCount) selCount.value = String(state.count);
+
+      const exBtn = document.getElementById('exToggleBtn');
+      const exDrawer = document.getElementById('exDrawer');
+      exBtn.classList.toggle('active', state.includeEx);
+      exBtn.textContent = state.includeEx ? '✓ 已含 EX 延伸' : '＋ 包含 EX 延伸';
+      exDrawer.classList.toggle('hidden', !state.includeEx);
+
+      const srcOpts = [
+        { id: 'all', label: '全部來源' },
+        { id: 'hk', label: `香港版（${allExtBank.filter(q => q.sourceType === 'hk').length}）` },
+        { id: 'pep', label: `內地版（${allExtBank.filter(q => q.sourceType === 'pep').length}）` },
+        { id: 'lloyds', label: `樂思（${allExtBank.filter(q => q.sourceType === 'lloyds').length}）` }
+      ];
+      const sEl = document.getElementById('sourceFilterGroup');
+      sEl.innerHTML = srcOpts.map(o =>
+        `<button type="button" class="pill ${state.sourceFilter === o.id ? 'active' : ''}" data-src="${o.id}">${o.label}</button>`
+      ).join('');
+      sEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.sourceFilter = b.dataset.src;
+        renderSetup();
+      }));
+
+      document.getElementById('crossTopicBtn').classList.toggle('active', state.includeCrossTopic);
+      document.getElementById('dynToggleBtn').classList.toggle('active', state.enableDynamic);
+      document.getElementById('unseenToggleBtn').classList.toggle('active', state.prioritizeUnseen);
+
+      const visibleUnits = meta.coreUnits.filter(u => state.period === 'all' || String(u.period) === state.period);
+      const uGrid = document.getElementById('unitGrid');
+      uGrid.innerHTML = visibleUnits.map(u => {
+        const coreCnt = coreBank.filter(q => q.unit === u.id).length;
+        const exCnt = state.includeEx ? allExtBank.filter(q =>
+          q.relatedUnit === u.id && (state.sourceFilter === 'all' || q.sourceType === state.sourceFilter)
+        ).length : 0;
+        const totalCnt = coreCnt + exCnt;
+        const active = state.selectedUnits.size === 0 || state.selectedUnits.has(u.id);
+        const st = state.unitStats[u.id];
+        let accHtml = '';
+        if (st && st.total > 0) {
+          const pct = Math.round((st.right / st.total) * 100);
+          const cls = pct >= 80 ? 'good' : (pct >= 55 ? 'mid' : 'low');
+          accHtml = `<span class="unit-acc ${cls}" style="margin-left:22px;">正確率 ${pct}% (${st.right}/${st.total})</span>`;
+        }
+        return `<button type="button" class="unit-card-gs${active ? ' active' : ''}" data-unit="${u.id}">
+          <span class="unit-card-gs-main">
+            <span class="gs-chk">${active ? '✓' : ''}</span>
+            <span>${escapeHtml(u.title)}</span>
+            <span class="unit-card-cnt">（${totalCnt}）</span>
+          </span>
+          ${accHtml}
+        </button>`;
+      }).join('');
+      uGrid.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.unit;
+        if (state.selectedUnits.size === 0) {
+          // 原本代表全選，點選某一格則改為排除該格或單選？跟隨直覺：切換成其他全部仍選取
+          visibleUnits.forEach(u => { if (u.id !== id) state.selectedUnits.add(u.id); });
+        } else if (state.selectedUnits.has(id)) {
+          state.selectedUnits.delete(id);
+          if (state.selectedUnits.size === 0) state.selectedUnits.add('__none__');
+        } else {
+          state.selectedUnits.delete('__none__');
+          state.selectedUnits.add(id);
+        }
+        renderSetup();
+      }));
+
+      const pool = getFilteredPool();
+      const seenSet = new Set(state.seenIds);
+      const unseenCnt = pool.filter(q => !seenSet.has(q.id)).length;
+      const mTotal = state.mistakes.length + state.dynMistakes.length;
+      const dynNote = state.enableDynamic ? ' · 動態換數' : '';
+      const exCntAll = allExtBank.length;
+      document.getElementById('poolSummary').innerHTML =
+        `核心 <strong>${coreBank.length}</strong> · 延伸 <strong>${exCntAll}</strong> · 符合條件 <strong>${pool.length}</strong>（未練 ${unseenCnt}） · 錯題 <strong>${mTotal}</strong>${dynNote}`;
+      document.getElementById('startBtn').disabled = pool.length === 0 && !state.enableDynamic;
+      const qRetry = document.getElementById('btnRetryMistakesQuick');
+      if (qRetry) qRetry.disabled = mTotal === 0;
+    }
+
+    // ==================== QUIZ FLOW ====================
+    function applyConsecutivePenalty(items) {
+      const remaining = shuffle(items);
+      const out = [];
+      const subtypeKey = q => q.subtype || `${q.unit}_${q.type}`;
+      while (remaining.length > 0) {
+        const last1 = out.length >= 1 ? subtypeKey(out[out.length - 1]) : null;
+        const last2 = out.length >= 2 ? subtypeKey(out[out.length - 2]) : null;
+        let pickIdx = 0;
+        if (last1 && last1 === last2) {
+          const alt = remaining.findIndex(item => subtypeKey(item) !== last1);
+          if (alt !== -1) pickIdx = alt;
+        } else if (last1) {
+          const alt = remaining.findIndex(item => subtypeKey(item) !== last1);
+          if (alt !== -1 && Math.random() < 0.7) pickIdx = alt;
+        }
+        out.push(remaining.splice(pickIdx, 1)[0]);
+      }
+      return out;
+    }
+
+    function startQuiz(items) {
+      if (!items.length) {
+        showToast('目前篩選條件下沒有題目');
+        return;
+      }
+      state.quiz = {
+        items: applyConsecutivePenalty(items),
+        idx: 0,
+        answers: [],
+        checked: false,
+        currentChoice: ''
+      };
+      switchView('quiz');
+      document.getElementById('quizCard').classList.remove('hidden');
+      document.getElementById('resultCard').classList.add('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qz = state.quiz;
+      const q = qz.items[qz.idx];
+      qz.checked = false;
+      qz.currentChoice = '';
+
+      document.getElementById('progressFill').style.width = `${((qz.idx + 1) / qz.items.length) * 100}%`;
+      document.getElementById('progressText').textContent = `${qz.idx + 1} / ${qz.items.length}`;
+
+      const tags = [
+        sourceBadge(q),
+        q.crossTopic ? '<span class="tag xt">跨課題</span>' : '',
+        `<span class="tag">${escapeHtml(meta.typeLabels[q.type] || q.type)}</span>`,
+        `<span class="tag">${escapeHtml(q.diff)}</span>`,
+        `<span class="tag">${escapeHtml(q.topic)}</span>`
+      ].join('');
+      document.getElementById('qMeta').innerHTML = tags;
+
+      const geoBox = document.getElementById('geoBox');
+      if (q.svgHtml) {
+        geoBox.innerHTML = q.svgHtml;
+        geoBox.classList.remove('hidden');
+      } else if (q.svg) {
+        geoBox.innerHTML = renderGeoSvg(q.svg);
+        geoBox.classList.remove('hidden');
+      } else {
+        geoBox.innerHTML = '';
+        geoBox.classList.add('hidden');
+      }
+
+      const promptEl = document.getElementById('qPrompt');
+      const extraEl = document.getElementById('qExtraArea');
+      if (extraEl) extraEl.innerHTML = q.extraHtml || '';
+      const inputArea = document.getElementById('qInputArea');
+      document.getElementById('qFeedback').classList.add('hidden');
+      document.getElementById('submitBtn').classList.remove('hidden');
+      document.getElementById('nextBtn').classList.add('hidden');
+
+      if (q.blanks && q.blanks.length > 0) {
+        promptEl.innerHTML = renderPromptWithBlanks(q);
+        inputArea.innerHTML = '';
+        const firstBlank = promptEl.querySelector('.inline-blank');
+        if (firstBlank) setTimeout(() => firstBlank.focus(), 40);
+        promptEl.querySelectorAll('.inline-blank').forEach(inp => {
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+        });
+      } else if (q.options && q.options.length > 0) {
+        promptEl.innerHTML = renderMathText(q.prompt);
+        inputArea.innerHTML = `<div class="opt-grid">${q.options.map(opt =>
+          `<button type="button" class="opt-btn" data-opt="${escapeHtml(opt)}">${renderMathText(opt)}</button>`
+        ).join('')}</div>`;
+        inputArea.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (qz.checked) return;
+            inputArea.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            qz.currentChoice = btn.dataset.opt;
+          });
+        });
+      } else {
+        promptEl.innerHTML = renderMathText(q.prompt);
+        inputArea.innerHTML = `<div class="input-row">
+          <input type="text" class="ans-input" id="singleAnsInput" autocomplete="off" placeholder="輸入答案（分數可寫如 7/8 或 1 1/2）">
+          ${q.unitLabel ? `<span class="unit-suffix">${escapeHtml(q.unitLabel)}</span>` : ''}
+        </div>`;
+        const inp = document.getElementById('singleAnsInput');
+        if (inp) {
+          setTimeout(() => inp.focus(), 40);
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+        }
+      }
+    }
+
+    function checkAnswer() {
+      const qz = state.quiz;
+      if (qz.checked) return;
+      const q = qz.items[qz.idx];
+      let ok = false;
+      let userText = '';
+      let extraMsg = '';
+
+      if (q.blanks && q.blanks.length > 0) {
+        const inputs = Array.from(document.querySelectorAll('#qPrompt .inline-blank'));
+        const vals = inputs.map(i => i.value.trim());
+        if (vals.some(v => !v)) {
+          showToast('請先填完所有空格');
+          return;
+        }
+        ok = q.blanks.every((target, i) => {
+          const al = q.aliases && q.aliases[i] ? q.aliases[i] : [];
+          return checkSingleAnswer(vals[i], target, al, q).ok;
+        });
+        userText = vals.join('、');
+      } else if (q.options && q.options.length > 0) {
+        if (!qz.currentChoice) {
+          showToast('請先選擇一個答案');
+          return;
+        }
+        userText = qz.currentChoice;
+        const selectedLetter = userText.trim().charAt(0);
+        ok = (userText === q.answer) || (q.answer.length === 1 && selectedLetter === q.answer);
+        document.querySelectorAll('#qInputArea .opt-btn').forEach(btn => {
+          btn.disabled = true;
+          const optVal = btn.dataset.opt;
+          const isTarget = (optVal === q.answer) || (q.answer.length === 1 && optVal.trim().charAt(0) === q.answer);
+          if (isTarget) btn.classList.add('correct');
+          else if (optVal === userText && !ok) btn.classList.add('wrong');
+        });
+      } else {
+        const inp = document.getElementById('singleAnsInput');
+        userText = inp ? inp.value.trim() : '';
+        if (!userText) {
+          showToast('請先輸入答案');
+          return;
+        }
+        const res = checkSingleAnswer(userText, q.answer, q.aliases, q);
+        if (res.retry) {
+          const fb = document.getElementById('qFeedback');
+          fb.className = 'feedback warn';
+          fb.innerHTML = `<div class="feedback-title">差一步就滿分！</div><div>${escapeHtml(res.msg)}</div>`;
+          fb.classList.remove('hidden');
+          if (inp) inp.focus();
+          return;
+        }
+        ok = res.ok;
+        extraMsg = res.msg || '';
+        if (inp) inp.disabled = true;
+      }
+
+      qz.checked = true;
+      qz.answers.push({ id: q.id, ok, userText });
+
+      const statUnit = q.unit || q.relatedUnit;
+      if (statUnit) {
+        if (!state.unitStats[statUnit]) state.unitStats[statUnit] = { right: 0, total: 0 };
+        state.unitStats[statUnit].total += 1;
+        if (ok) state.unitStats[statUnit].right += 1;
+        saveJsonObj(UNIT_STATS_KEY, state.unitStats);
+      }
+
+      if (!q.isDynamic && !state.seenIds.includes(q.id)) {
+        state.seenIds.push(q.id);
+        saveSeen();
+      }
+
+      const mKey = q.isDynamic ? ('dyn:' + q.sig) : q.id;
+      const inStaticM = !q.isDynamic && state.mistakes.includes(q.id);
+      const inDynM = q.isDynamic && state.dynMistakes.some(m => m.sig === q.sig);
+      let masteryNote = '';
+      if (!ok) {
+        state.streaks[mKey] = 0;
+        saveJsonObj(STREAKS_KEY, state.streaks);
+        if (q.isDynamic) {
+          if (!inDynM) {
+            state.dynMistakes.push(q);
+            saveDynMistakes();
+          }
+        } else if (!inStaticM) {
+          state.mistakes.push(q.id);
+          saveMistakes();
+        }
+      } else if (inStaticM || inDynM) {
+        const nextStreak = (state.streaks[mKey] || 0) + 1;
+        if (nextStreak >= 2) {
+          delete state.streaks[mKey];
+          saveJsonObj(STREAKS_KEY, state.streaks);
+          if (q.isDynamic) {
+            state.dynMistakes = state.dynMistakes.filter(m => m.sig !== q.sig);
+            saveDynMistakes();
+          } else {
+            state.mistakes = state.mistakes.filter(id => id !== q.id);
+            saveMistakes();
+          }
+          masteryNote = '🎉 已連續答對 2 次，移出錯題本！';
+          showToast(masteryNote);
+        } else {
+          state.streaks[mKey] = nextStreak;
+          saveJsonObj(STREAKS_KEY, state.streaks);
+          masteryNote = `錯題進度：連對 ${nextStreak}/2（再答對 1 次即可移出）`;
+        }
+      }
+
+      const displayAns = q.blanks ? q.blanks.join('、') : q.answer;
+      const fb = document.getElementById('qFeedback');
+      fb.className = `feedback ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<div class="feedback-title">${ok ? '答對了！' : '這題可以再檢查一下'}</div>
+        <div>標準答案：<strong>${escapeHtml(displayAns)}${q.unitLabel && !q.blanks ? ' ' + escapeHtml(q.unitLabel) : ''}</strong></div>
+        ${masteryNote ? `<div style="margin-top:4px; font-weight:700;">${escapeHtml(masteryNote)}</div>` : ''}
+        ${extraMsg ? `<div style="margin-top:4px; font-weight:600;">${escapeHtml(extraMsg)}</div>` : ''}
+        <div style="margin-top:4px;">解析：${escapeHtml(q.errorHint || '')}</div>
+        <div class="feedback-source">來源：${escapeHtml(q.source || '')}</div>`;
+      fb.classList.remove('hidden');
+
+      document.getElementById('submitBtn').classList.add('hidden');
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.textContent = (qz.idx + 1 < qz.items.length) ? '下一題' : '查看成績';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function showResults() {
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.remove('hidden');
+      const qz = state.quiz;
+      const correctCount = qz.answers.filter(a => a.ok).length;
+      const pct = Math.round((correctCount / qz.items.length) * 100);
+      document.getElementById('scoreRing').textContent = `${pct}%`;
+      document.getElementById('scoreSub').textContent = `答對 ${correctCount} / ${qz.items.length} 題`;
+
+      const wrongItems = qz.answers.filter(a => !a.ok).map(a => qz.items.find(q => q.id === a.id)).filter(Boolean);
+      const retryBtn = document.getElementById('retryWrongBtn');
+      retryBtn.classList.toggle('hidden', wrongItems.length === 0);
+      retryBtn.onclick = () => startQuiz(wrongItems);
+
+      document.getElementById('resultList').innerHTML = qz.answers.map(a => {
+        const q = qz.items.find(it => it.id === a.id);
+        if (!q) return '';
+        const ansStr = q.blanks ? q.blanks.join('、') : q.answer;
+        return `<div class="list-item">
+          <div class="list-item-body">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="tag" style="background:${a.ok ? 'var(--ok-bg)' : 'var(--err-bg)'}; color:${a.ok ? 'var(--ok)' : 'var(--err)'}">${a.ok ? '答對' : '待加強'}</span>
+              ${sourceBadge(q)}
+              <span class="tag">${escapeHtml(q.topic)}</span>
+            </div>
+            <div class="list-item-q">${renderMathText(q.prompt)}</div>
+            <div class="list-item-ans">標準答案：${escapeHtml(ansStr)}${a.ok ? '' : `（你的作答：${escapeHtml(a.userText)}）`}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== MISTAKES VIEW ====================
+    function renderMistakes() {
+      const listEl = document.getElementById('mistakesList');
+      const staticItems = state.mistakes.map(id => fullBank.find(q => q.id === id)).filter(Boolean);
+      const items = staticItems.concat(state.dynMistakes);
+      document.getElementById('practiceMistakesBtn').disabled = items.length === 0;
+      document.getElementById('clearMistakesBtn').disabled = items.length === 0;
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="empty-state">目前沒有錯題紀錄，繼續保持！</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map(q => {
+        const ansStr = q.blanks ? q.blanks.join('、') : q.answer;
+        const mk = q.isDynamic ? ('dyn:' + q.sig) : q.id;
+        const stNum = state.streaks[mk] || 0;
+        const stPill = `<span class="streak-pill">連對 ${stNum}/2</span>`;
+        return `<div class="list-item">
+          <div class="list-item-body">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">${sourceBadge(q)}${stPill}<span class="tag">${escapeHtml(q.topic)}</span><span class="tag">${escapeHtml(q.diff)}</span></div>
+            <div class="list-item-q">${renderMathText(q.prompt)}</div>
+            <div class="list-item-ans">答案：${escapeHtml(ansStr)}</div>
+            <div class="list-item-hint">${escapeHtml(q.errorHint || '')}</div>
+          </div>
+          <button type="button" class="btn-secondary" data-rm="${escapeHtml(q.id)}">移出</button>
+        </div>`;
+      }).join('');
+
+      listEl.querySelectorAll('button[data-rm]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rmId = btn.dataset.rm;
+          state.mistakes = state.mistakes.filter(id => id !== rmId);
+          state.dynMistakes = state.dynMistakes.filter(m => m.id !== rmId);
+          saveMistakes();
+          saveDynMistakes();
+          renderMistakes();
+          showToast('已移出錯題本');
+        });
+      });
+    }
+
+    // ==================== OVERVIEW VIEW ====================
+    function renderOverview() {
+      const hkOnly = hkBank.filter(q => q.sourceType === 'hk').length;
+      const llOnly = hkBank.filter(q => q.sourceType === 'lloyds').length;
+      const pepCnt = pepBank.length;
+      const xtCnt = allExtBank.filter(q => q.crossTopic).length;
+
+      document.getElementById('overviewStats').innerHTML = [
+        { num: fullBank.length, lbl: '總題數' },
+        { num: coreBank.length, lbl: '澳門核心（L1–L24）' },
+        { num: hkOnly, lbl: '香港版延伸' },
+        { num: pepCnt, lbl: '內地版延伸' },
+        { num: llOnly, lbl: '樂思延伸' },
+        { num: xtCnt, lbl: '跨課題（crossTopic）' }
+      ].map(s => `<div class="stat-box"><div class="stat-num">${s.num}</div><div class="stat-lbl">${s.lbl}</div></div>`).join('');
+
+      const unitRows = meta.coreUnits.map(u => {
+        const c = coreBank.filter(q => q.unit === u.id).length;
+        const h = hkBank.filter(q => q.relatedUnit === u.id && q.sourceType === 'hk').length;
+        const l = hkBank.filter(q => q.relatedUnit === u.id && q.sourceType === 'lloyds').length;
+        const p = pepBank.filter(q => q.relatedUnit === u.id).length;
+        return `<div class="list-item">
+          <div class="list-item-body">
+            <div style="font-weight:700; color:var(--primary-dark);">${escapeHtml(u.title)}</div>
+            <div class="list-item-hint">第 ${u.period} 段｜課次：${u.topics.map(t => t.id).join('、')}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="tag core">核心 ${c}</span>
+            ${h ? `<span class="tag hk">香港 ${h}</span>` : ''}
+            ${p ? `<span class="tag pep">內地 ${p}</span>` : ''}
+            ${l ? `<span class="tag lloyds">樂思 ${l}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      const modRows = allExtModules.filter(m => m.crossTopic).map(m => {
+        const cnt = allExtBank.filter(q => q.unit === m.id).length;
+        const cls = m.sourceType === 'pep' ? 'pep' : 'hk';
+        return `<div class="list-item">
+          <div class="list-item-body">
+            <div style="font-weight:700;">${escapeHtml(m.title)}</div>
+            <div class="list-item-hint">${escapeHtml(m.desc || '')}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="tag xt">跨課題</span>
+            <span class="tag ${cls}">${cnt} 題</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('overviewUnits').innerHTML = unitRows + modRows;
+    }
+
+    // ==================== NAVIGATION & EVENTS ====================
+    function switchView(v) {
+      state.view = v;
+      ['setup', 'quiz', 'mistakes', 'overview'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v);
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === v || (v === 'quiz' && b.dataset.view === 'setup'));
+      });
+      if (v === 'setup') renderSetup();
+      if (v === 'mistakes') renderMistakes();
+      if (v === 'overview') renderOverview();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => switchView(b.dataset.view));
+    });
+
+    document.getElementById('exToggleBtn').addEventListener('click', () => {
+      state.includeEx = !state.includeEx;
+      renderSetup();
+    });
+
+    document.getElementById('crossTopicBtn').addEventListener('click', () => {
+      state.includeCrossTopic = !state.includeCrossTopic;
+      renderSetup();
+    });
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      if (state.selectedUnits.size === 1 && state.selectedUnits.has('__none__')) {
+        showToast('請至少選擇一個單元');
+        return;
+      }
+      const pool = getFilteredPool();
+      const targetN = state.count === 'all' ? pool.length : state.count;
+      let chosen = [];
+
+      const visibleUnits = state.selectedUnits.size > 0
+        ? Array.from(state.selectedUnits)
+        : meta.coreUnits.filter(u => state.period === 'all' || String(u.period) === state.period).map(u => u.id);
+
+      let orderedPool = shuffle(pool);
+      if (state.prioritizeUnseen) {
+        const seenSet = new Set(state.seenIds);
+        const unseen = shuffle(pool.filter(q => !seenSet.has(q.id)));
+        const seen = shuffle(pool.filter(q => seenSet.has(q.id)));
+        orderedPool = unseen.concat(seen);
+        if (unseen.length === 0 && pool.length > 0) {
+          showToast('此範圍的固定題已全數練完，將搭配動態新題或重新洗牌');
+        }
+      }
+
+      if (state.enableDynamic && state.count !== 'all') {
+        const desiredStatic = Math.max(0, targetN - Math.max(1, Math.round(targetN * 0.45)));
+        const staticItems = orderedPool.slice(0, desiredStatic);
+        const dynNeeded = Math.max(0, targetN - staticItems.length);
+        const dynItems = generateDynamicForUnits(visibleUnits, dynNeeded);
+        chosen = staticItems.concat(dynItems);
+      } else {
+        chosen = orderedPool.slice(0, targetN);
+      }
+      // Anti-consecutive topic & type ordering
+      const antiConsecutive = arr => {
+        const out = [];
+        const rem = arr.slice();
+        while (rem.length) {
+          const last = out[out.length - 1];
+          let bestIdx = 0;
+          if (last) {
+            let bestScore = -1e9;
+            for (let i = 0; i < rem.length; i++) {
+              let sc = 0;
+              if (rem[i].topic !== last.topic) sc += 2;
+              if (rem[i].type !== last.type) sc += 1;
+              if (sc > bestScore) { bestScore = sc; bestIdx = i; }
+            }
+          }
+          out.push(rem.splice(bestIdx, 1)[0]);
+        }
+        return out;
+      };
+      startQuiz(antiConsecutive(chosen));
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', checkAnswer);
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (state.quiz.idx + 1 < state.quiz.items.length) {
+        state.quiz.idx += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+    document.getElementById('quitQuizBtn').addEventListener('click', () => switchView('setup'));
+    document.getElementById('backSetupBtn').addEventListener('click', () => switchView('setup'));
+
+    document.getElementById('dynToggleBtn').addEventListener('click', () => {
+      state.enableDynamic = !state.enableDynamic;
+      renderSetup();
+    });
+    document.getElementById('unseenToggleBtn').addEventListener('click', () => {
+      state.prioritizeUnseen = !state.prioritizeUnseen;
+      renderSetup();
+    });
+    document.getElementById('resetSeenBtn').addEventListener('click', () => {
+      state.seenIds = [];
+      saveSeen();
+      renderSetup();
+      showToast('已重置已練紀錄');
+    });
+    document.getElementById('practiceMistakesBtn').addEventListener('click', () => {
+      const items = state.mistakes.map(id => fullBank.find(q => q.id === id)).filter(Boolean).concat(state.dynMistakes);
+      startQuiz(items);
+    });
+    document.getElementById('clearMistakesBtn').addEventListener('click', () => {
+      state.mistakes = [];
+      state.dynMistakes = [];
+      saveMistakes();
+      saveDynMistakes();
+      renderMistakes();
+      showToast('已清空錯題本');
+    });
+
+    // Init
+    saveMistakes();
+    // ==================== RESET STATS (KEEP MISTAKES) ====================
+    const resetStatsBtn = document.getElementById('resetStatsBtn');
+    if (resetStatsBtn) {
+      resetStatsBtn.addEventListener('click', () => {
+        state.unitStats = {};
+        saveJsonObj(UNIT_STATS_KEY, state.unitStats);
+        renderSetup();
+        showToast('已重置各單元正確率統計（錯題本保留不變）');
+      });
+    }
+
+    // ==================== POINTER-EVENTS SCRATCHPAD ====================
+    const sp = {
+      open: false,
+      color: '#0f172a',
+      eraser: false,
+      grid: true,
+      palmReject: false,
+      strokes: [],
+      current: null,
+      drawing: false
+    };
+    const spPanel = document.getElementById('scratchpadPanel');
+    const quizShell = document.getElementById('quizShell');
+    const appShellEl = document.querySelector('.app-shell');
+    const spToggleBtn = document.getElementById('scratchToggleBtn');
+    const spCloseBtn = document.getElementById('spCloseBtn');
+    const spWrap = document.getElementById('spCanvasWrap');
+    const spCanvas = document.getElementById('scratchCanvas');
+    const spCtx = spCanvas ? spCanvas.getContext('2d') : null;
+
+    function resizeScratchCanvas() {
+      if (!spCanvas || !spWrap || !sp.open) return;
+      const rect = spWrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      spCanvas.width = Math.floor(rect.width * dpr);
+      spCanvas.height = Math.floor(rect.height * dpr);
+      redrawScratch();
+    }
+
+    function redrawScratch() {
+      if (!spCanvas || !spCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      spCtx.save();
+      spCtx.setTransform(1, 0, 0, 1, 0, 0);
+      spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height);
+      spCtx.scale(dpr, dpr);
+      spCtx.lineCap = 'round';
+      spCtx.lineJoin = 'round';
+      for (const st of sp.strokes) {
+        if (!st.pts.length) continue;
+        spCtx.globalCompositeOperation = st.eraser ? 'destination-out' : 'source-over';
+        spCtx.strokeStyle = st.color;
+        spCtx.lineWidth = st.eraser ? 18 : 2.5;
+        spCtx.beginPath();
+        spCtx.moveTo(st.pts[0].x, st.pts[0].y);
+        for (let i = 1; i < st.pts.length; i++) {
+          spCtx.lineTo(st.pts[i].x, st.pts[i].y);
+        }
+        if (st.pts.length === 1) {
+          spCtx.lineTo(st.pts[0].x + 0.1, st.pts[0].y + 0.1);
+        }
+        spCtx.stroke();
+      }
+      spCtx.restore();
+    }
+
+    function setScratchOpen(open) {
+      sp.open = open;
+      if (spPanel) spPanel.classList.toggle('hidden', !open);
+      if (quizShell) quizShell.classList.toggle('pad-open', open);
+      if (appShellEl) appShellEl.classList.toggle('wide-mode', open);
+      if (spToggleBtn) spToggleBtn.classList.toggle('active', open);
+      if (open) {
+        setTimeout(resizeScratchCanvas, 30);
+      }
+    }
+
+    if (spToggleBtn) spToggleBtn.addEventListener('click', () => setScratchOpen(!sp.open));
+    if (spCloseBtn) spCloseBtn.addEventListener('click', () => setScratchOpen(false));
+    window.addEventListener('resize', resizeScratchCanvas);
+
+    document.querySelectorAll('.sp-swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sp.eraser = false;
+        sp.color = btn.dataset.color;
+        document.querySelectorAll('.sp-swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('spEraserBtn').classList.remove('active');
+      });
+    });
+
+    const spEraserBtn = document.getElementById('spEraserBtn');
+    if (spEraserBtn) {
+      spEraserBtn.addEventListener('click', () => {
+        sp.eraser = !sp.eraser;
+        spEraserBtn.classList.toggle('active', sp.eraser);
+      });
+    }
+    const spGridBtn = document.getElementById('spGridBtn');
+    if (spGridBtn && spWrap) {
+      spGridBtn.addEventListener('click', () => {
+        sp.grid = !sp.grid;
+        spWrap.classList.toggle('grid-on', sp.grid);
+        spGridBtn.classList.toggle('active', sp.grid);
+      });
+    }
+    const spPalmBtn = document.getElementById('spPalmBtn');
+    if (spPalmBtn) {
+      spPalmBtn.addEventListener('click', () => {
+        sp.palmReject = !sp.palmReject;
+        spPalmBtn.classList.toggle('active', sp.palmReject);
+        showToast(sp.palmReject ? '已開啟防誤觸（僅接受觸控筆或滑鼠）' : '已關閉防誤觸（接受手指與觸控筆）');
+      });
+    }
+    const spUndoBtn = document.getElementById('spUndoBtn');
+    if (spUndoBtn) {
+      spUndoBtn.addEventListener('click', () => {
+        sp.strokes.pop();
+        redrawScratch();
+      });
+    }
+    const spClearBtn = document.getElementById('spClearBtn');
+    if (spClearBtn) {
+      spClearBtn.addEventListener('click', () => {
+        sp.strokes = [];
+        redrawScratch();
+      });
+    }
+
+    if (spCanvas) {
+      const getPt = e => {
+        const r = spCanvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      };
+      spCanvas.addEventListener('pointerdown', e => {
+        if (sp.palmReject && e.pointerType === 'touch') return;
+        e.preventDefault();
+        spCanvas.setPointerCapture(e.pointerId);
+        sp.drawing = true;
+        sp.current = { color: sp.color, eraser: sp.eraser, pts: [getPt(e)] };
+        sp.strokes.push(sp.current);
+        redrawScratch();
+      });
+      spCanvas.addEventListener('pointermove', e => {
+        if (!sp.drawing || !sp.current) return;
+        if (sp.palmReject && e.pointerType === 'touch') return;
+        e.preventDefault();
+        sp.current.pts.push(getPt(e));
+        redrawScratch();
+      });
+      const endStroke = () => {
+        sp.drawing = false;
+        sp.current = null;
+      };
+      spCanvas.addEventListener('pointerup', endStroke);
+      spCanvas.addEventListener('pointercancel', endStroke);
+    }
+
+    // GS-style Setup Controls
+    const selPeriodEl = document.getElementById('selPeriod');
+    if (selPeriodEl) selPeriodEl.addEventListener('change', e => {
+      state.period = e.target.value;
+      state.selectedUnits.clear();
+      renderSetup();
+    });
+    const selDiffEl = document.getElementById('selDiff');
+    if (selDiffEl) selDiffEl.addEventListener('change', e => {
+      state.diff = e.target.value;
+      renderSetup();
+    });
+    const selCountEl = document.getElementById('selCount');
+    if (selCountEl) selCountEl.addEventListener('change', e => {
+      state.count = e.target.value === 'all' ? 'all' : Number(e.target.value);
+      renderSetup();
+    });
+    const btnUnitAll = document.getElementById('btnUnitAll');
+    if (btnUnitAll) btnUnitAll.addEventListener('click', () => {
+      state.selectedUnits.clear();
+      renderSetup();
+    });
+    const btnUnitNone = document.getElementById('btnUnitNone');
+    if (btnUnitNone) btnUnitNone.addEventListener('click', () => {
+      // Clear selection to none (shows all unchecked cleanly)
+      state.selectedUnits = new Set(['__none__']);
+      renderSetup();
+    });
+    const btnRetryQuick = document.getElementById('btnRetryMistakesQuick');
+    if (btnRetryQuick) btnRetryQuick.addEventListener('click', () => {
+      const items = state.mistakes.map(id => fullBank.find(q => q.id === id)).filter(Boolean).concat(state.dynMistakes);
+      if (!items.length) { showToast('目前沒有錯題紀錄'); return; }
+      startQuiz(items);
+    });
+
+    renderSetup();
+
+    // === Aligned Utility Logic: Timer & A4 Print ===
+    let mathTimerId = null;
+    let mathElapsed = 0;
+    function formatMMSS(sec) {
+      return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }
+    function startMathTimer() {
+      stopMathTimer();
+      mathElapsed = 0;
+      const badge = document.getElementById('timerBadge');
+      const enabled = Boolean(document.getElementById('chkTimer')?.checked);
+      if (badge) {
+        badge.classList.toggle('hidden', !enabled);
+        badge.textContent = '00:00';
+      }
+      if (!enabled) return;
+      mathTimerId = setInterval(() => {
+        mathElapsed += 1;
+        if (badge) badge.textContent = formatMMSS(mathElapsed);
+      }, 1000);
+    }
+    function stopMathTimer() {
+      if (mathTimerId) {
+        clearInterval(mathTimerId);
+        mathTimerId = null;
+      }
+    }
+    const origStartBtnEl = document.getElementById('startBtn');
+    if (origStartBtnEl) {
+      origStartBtnEl.addEventListener('click', () => setTimeout(startMathTimer, 30));
+    }
+    document.getElementById('quitQuizBtn').addEventListener('click', stopMathTimer);
+    document.getElementById('backSetupBtn').addEventListener('click', stopMathTimer);
+
+    document.getElementById('btnPrintWorksheet').addEventListener('click', () => {
+      const items = (state.quiz && state.quiz.items) || [];
+      if (!items.length) {
+        showToast('請先開始一次練習再列印工作紙');
+        return;
+      }
+      const sheet = document.getElementById('printSheet');
+      const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const qHtml = items.map((it, i) => {
+        const prompt = it.prompt || it.q || '';
+        const extra = it.choices && it.choices.length
+          ? it.choices.map((c, ci) => `<div>（　）${'ABCD'[ci] || ci+1}. ${esc(c)}</div>`).join('')
+          : `<div class="print-work-space"></div>`;
+        return `<div class="print-q"><strong>${i + 1}. </strong>${esc(prompt)}${extra}</div>`;
+      }).join('');
+      const ansHtml = items.map((it, i) => {
+        const ans = it.answerDisplay || (it.answer !== undefined ? String(it.answer) : '');
+        const exp = it.explain || it.explanation || '';
+        return `<div class="print-ans-item"><strong>${i + 1}.</strong> ${esc(ans)}${exp ? ` <span style="color:#555;">（${esc(exp)}）</span>` : ''}</div>`;
+      }).join('');
+      sheet.innerHTML = `<h2 style="margin:0 0 8px;">數學科互動溫習工作紙</h2>
+        <div style="margin-bottom:14px; font-size:10pt;">姓名：____________　班別：________　日期：____________　得分：________</div>
+        ${qHtml}
+        <div class="print-page-break"></div>
+        <h3 style="margin:0 0 10px;">參考答案與解析</h3>
+        ${ansHtml}`;
+      window.print();
+    });
+  })();
+  </script>
+</body>
+</html>

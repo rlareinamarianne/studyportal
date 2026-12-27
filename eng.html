@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Review</title>
+  <style>
+    :root {
+      --bg: #f3f6f7;
+      --bg-soft: #e6eef0;
+      --card: #ffffff;
+      --primary: #2b5f6e;
+      --primary-dark: #1d4450;
+      --primary-light: #dfedf0;
+      --accent: #c4842d;
+      --accent-bg: #fdf5e7;
+      --text: #1f2e33;
+      --muted: #586c73;
+      --border: #cfdce0;
+      --ok: #25734a;
+      --ok-bg: #e7f4ec;
+      --err: #b34234;
+      --err-bg: #fbece9;
+      --shadow: 0 4px 18px rgba(29, 68, 80, 0.08);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 56px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.92rem; font-weight: 800; letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; color: var(--primary-dark); }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .badge-count {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tab-btn.active .badge-count { background: rgba(255,255,255,0.22); color: #fff; }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1.5px solid var(--border);
+      background: #fff; color: var(--text);
+      padding: 8px 15px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-dark); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+    .btn-accent {
+      background: var(--accent-bg); border-color: #e4c28d; color: #8c5a14;
+    }
+    .btn-accent:hover:not(:disabled) { background: #faeac9; border-color: var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.81rem; border-radius: 8px; }
+    .btn-start-lg { padding: 11px 26px; font-size: 0.96rem; border-radius: 10px; }
+    .link-btn {
+      background: none; border: none; color: var(--primary);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; padding: 2px 4px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Setup layout */
+    .setup-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    select, input[type="text"], input[type="search"] {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+    select:focus, input:focus { outline: none; border-color: var(--primary); }
+    .ex-toggle-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff; color: var(--muted);
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .ex-toggle-btn.active {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: #7d4f0f;
+    }
+    .setup-label {
+      font-size: 0.86rem; font-weight: 700; color: var(--primary-dark);
+      margin: 0 0 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 720px) { .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .unit-grid { grid-template-columns: 1fr; } }
+    .unit-card {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 9px 11px; border: 1.5px solid var(--border);
+      border-radius: 10px; background: var(--bg);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .unit-card.checked { background: var(--primary-light); border-color: var(--primary); }
+    .unit-card-top { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 0.88rem; }
+    .unit-card-top input { margin: 0; accent-color: var(--primary); }
+    .unit-card-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.77rem; color: var(--muted); margin-left: 20px;
+    }
+    .acc-pill {
+      padding: 1px 6px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      background: #fff; color: var(--primary-dark); border: 1px solid var(--border);
+    }
+    .options-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+    }
+    .seg-group { display: inline-flex; border: 1.5px solid var(--border); border-radius: 9px; overflow: hidden; }
+    .seg-btn {
+      border: none; background: #fff; color: var(--muted);
+      padding: 6px 12px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+    .seg-btn.active { background: var(--primary); color: #fff; }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+    .check-inline input { accent-color: var(--primary); }
+    .setup-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .meta-strip { font-size: 0.82rem; color: var(--muted); }
+    .meta-strip strong { color: var(--primary-dark); }
+
+    /* Quiz View */
+    .quiz-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--primary-light); color: var(--primary-dark);
+    }
+    .pill-ex { background: var(--accent-bg); color: #8c5a14; }
+    .pill-timer { background: #eef3f5; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+    .progress-track {
+      width: 100%; height: 8px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; margin-bottom: 16px;
+    }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    .passage-box {
+      background: #f8fbfb; border: 1.5px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.92rem;
+    }
+    .passage-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 6px;
+    }
+    .passage-title { font-weight: 800; color: var(--primary-dark); }
+    .passage-body { white-space: pre-line; margin: 0; color: #26363c; }
+    .tts-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .q-prompt {
+      font-size: 1.06rem; font-weight: 700; margin: 8px 0 14px; white-space: pre-line;
+    }
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      text-align: left; padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff;
+      font-size: 0.95rem; font-weight: 600; color: var(--text);
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f4f9fa; }
+    .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--err); }
+
+    .fb-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .fb-input { flex: 1 1 240px; padding: 11px 14px; font-size: 1rem; border-radius: 10px; }
+
+    /* Rearrange words */
+    .rw-tray {
+      min-height: 52px; padding: 10px; border: 2px dashed var(--primary);
+      border-radius: 10px; background: #f8fbfc;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;
+    }
+    .rw-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .word-chip {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; transition: all 0.12s ease;
+    }
+    .word-chip:hover { border-color: var(--primary); background: var(--primary-light); }
+    .word-chip.in-tray { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .word-chip.used { opacity: 0.35; cursor: default; }
+
+    .feedback-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.92rem;
+    }
+    .feedback-box.ok { background: var(--ok-bg); border: 1px solid #b5dec4; color: #195435; }
+    .feedback-box.err { background: var(--err-bg); border: 1px solid #eabdb6; color: #842b20; }
+    .quiz-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 16px; }
+
+    /* Bank & Mistake tables */
+    .list-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      margin-bottom: 10px; background: #fff;
+    }
+    .list-item-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .list-prompt { font-weight: 700; margin: 4px 0; white-space: pre-line; }
+    .list-ans { font-size: 0.86rem; color: var(--ok); font-weight: 600; }
+    .list-exp { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+    .summary-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0;
+    }
+    .stat-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; text-align: center;
+    }
+    .stat-num { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--primary-dark); color: #fff;
+      padding: 9px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18); z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    /* Print A4 Worksheet */
+    #printSheet { display: none; }
+    @media print {
+      body { background: #fff; color: #000; }
+      .app-shell, .toast { display: none !important; }
+      #printSheet { display: block !important; font-size: 11pt; line-height: 1.5; padding: 0; }
+      .print-page-break { page-break-before: always; break-before: page; }
+      .print-header { border-bottom: 2px solid #222; padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+      .print-q { margin-bottom: 14px; break-inside: avoid; }
+      .print-passage { border: 1px solid #999; padding: 8px 10px; margin-bottom: 8px; font-size: 9.8pt; white-space: pre-line; background: #f9f9f9; }
+      .print-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-top: 4px; font-size: 10.2pt; }
+      .print-line { border-bottom: 1px solid #444; height: 22px; margin-top: 6px; }
+      .print-ans-item { margin-bottom: 8px; font-size: 10pt; border-bottom: 1px dashed #ccc; padding-bottom: 6px; }
+    }
+
+    /* Dual voice toggle */
+    .voice-toggle {
+      display: inline-flex; align-items: center;
+      border: 1.5px solid var(--border); border-radius: 999px;
+      padding: 2px; background: var(--bg-soft); gap: 2px;
+    }
+    .voice-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .voice-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .voice-status {
+      font-size: 0.78rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-soft); color: var(--muted);
+      max-width: 100%; line-height: 1.35; display: inline-block;
+    }
+    .voice-status.warn {
+      background: var(--accent-bg); color: #8c5a14;
+      border: 1px solid #e4c28d;
+    }
+    .voice-status.err {
+      background: var(--err-bg); color: var(--err);
+      border: 1px solid #dfa7a0;
+    }
+
+    /* Split-screen Reading on desktop */
+    .quiz-layout { display: block; }
+    @media (min-width: 900px) {
+      .app-shell.wide-quiz { max-width: 1180px; }
+      .quiz-layout.has-passage-split {
+        display: grid;
+        grid-template-columns: minmax(320px, 1.05fr) minmax(340px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .quiz-layout.has-passage-split .passage-box {
+        position: sticky;
+        top: 14px;
+        max-height: calc(100vh - 140px);
+        overflow-y: auto;
+        margin-bottom: 0;
+      }
+    }
+
+    /* 2-step interactive Proofreading */
+    .pr-sentence {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 14px; border-radius: 12px;
+      background: #f8fbfb; border: 1.5px solid var(--border);
+      margin: 10px 0 12px; align-items: center;
+    }
+    .pr-tok {
+      border: 1.5px solid transparent;
+      background: #fff; color: var(--text);
+      padding: 5px 10px; border-radius: 8px;
+      font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: all 0.12s ease;
+      box-shadow: 0 1px 2px rgba(29,68,80,0.05);
+    }
+    .pr-tok:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-light); }
+    .pr-tok.picked { border-color: var(--accent); background: var(--accent-bg); color: #7c4f10; font-weight: 700; }
+    .pr-tok.correct-hit { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+    .pr-tok.wrong-hit { border-color: var(--err); background: var(--err-bg); color: var(--err); text-decoration: line-through; }
+    .pr-step-tip { font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; }
+    .pr-punct { font-size: 1.05rem; font-weight: 700; color: var(--text); padding: 0 2px; }
+
+    /* Gentle needs_fix banner (missing apostrophe / capitalization) */
+    .feedback-box.warn {
+      background: #fff8e7; border-color: #e4c28d; color: #7c4f10;
+    }
+
+    /* Compact QWERTY touch pad */
+    .qwerty-pad {
+      margin-top: 10px; padding: 10px; border-radius: 12px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .qwerty-row { display: flex; justify-content: center; gap: 4px; flex-wrap: nowrap; }
+    .q-key {
+      flex: 1 1 0; max-width: 42px; height: 38px;
+      border: 1px solid var(--border); border-radius: 7px;
+      background: #fff; color: var(--text);
+      font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    }
+    .q-key:active { background: var(--primary-light); transform: translateY(1px); }
+    .q-key.wide { flex: 1.6 1 0; max-width: 72px; font-size: 0.82rem; }
+    .q-key.space { flex: 3.5 1 0; max-width: 170px; font-size: 0.8rem; }
+
+    /* Quick reference panel inside Bank tab */
+    .ref-panel {
+      background: #f8fbfb; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    }
+    .ref-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: #fff; border-radius: 8px; overflow: hidden; }
+    .ref-table th, .ref-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .ref-table th { background: var(--primary-light); color: var(--primary-dark); }
+    .cheat-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.87rem; }
+    .cheat-card h4 { margin: 0 0 4px; color: var(--primary-dark); font-size: 0.92rem; }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">EN</div>
+        <h1>English Review</h1>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Main Navigation">
+        <button class="tab-btn active" data-tab="practice">Practice</button>
+        <button class="tab-btn" data-tab="mistakes">Mistakes<span class="badge-count" id="mistakeCountBadge">0</span></button>
+        <button class="tab-btn" data-tab="bank">Bank</button>
+      </nav>
+    </header>
+
+    <!-- Tab 1: Practice -->
+    <main id="view-practice">
+      <!-- Setup Card -->
+      <section class="card" id="setupCard">
+        <div class="setup-bar">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="termSelect" aria-label="Select Term">
+              <option value="S1">1st Term</option>
+              <option value="S2" disabled>2nd Term (Coming Soon)</option>
+            </select>
+            <select id="periodSelect" aria-label="Select Period">
+              <option value="all">All</option>
+              <option value="1">Period 1</option>
+              <option value="2">Period 2</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span style="font-size:0.84rem;font-weight:700;color:var(--primary-dark);">Voice:</span>
+              <div class="voice-toggle" role="group" aria-label="Voice Accent">
+                <button type="button" class="voice-btn active" data-accent="en-GB" title="British">UK</button>
+                <button type="button" class="voice-btn" data-accent="en-US" title="American">US</button>
+              </div>
+            </div>
+            <button class="ex-toggle-btn" id="exToggleBtn" type="button">+ Include EX</button>
+          </div>
+        </div>
+        <div class="voice-status hidden" id="voiceStatusSetup" role="status" aria-live="polite" style="margin:-6px 0 12px;"></div>
+
+        <div class="setup-label">
+          <span>Choose Units</span>
+          <span>
+            <button class="link-btn" id="selectAllBtn" type="button">All</button> ·
+            <button class="link-btn" id="clearAllBtn" type="button">Clear</button>
+          </span>
+        </div>
+        <div class="unit-grid" id="unitGrid"></div>
+
+        <div class="options-row">
+          <span>Questions</span>
+          <div class="seg-group" id="countGroup">
+            <button class="seg-btn" data-count="5" type="button">5 Qs</button>
+            <button class="seg-btn active" data-count="10" type="button">10 Qs</button>
+            <button class="seg-btn" data-count="15" type="button">15 Qs</button>
+          </div>
+
+          <label for="typeSelect">Type</label>
+          <select id="typeSelect">
+            <option value="all">All Types</option>
+            <option value="mc">Multiple Choice / Phonics</option>
+            <option value="fb">Fill in the Blanks</option>
+            <option value="pr">Proofreading</option>
+            <option value="rw">Reorder Words</option>
+            <option value="rd">Reading Comprehension</option>
+            <option value="ls">Listening (EX)</option>
+          </select>
+
+          <label for="levelSelect">Level</label>
+          <select id="levelSelect">
+            <option value="all">All Levels</option>
+            <option value="L1">L1 Basic</option>
+            <option value="L2">L2 Standard</option>
+            <option value="L3">L3 Challenge</option>
+          </select>
+
+          <label class="check-inline"><input type="checkbox" id="timerCheck" checked /> Timer</label>
+          <label class="check-inline"><input type="checkbox" id="unseenCheck" checked /> Unseen First</label>
+          <button class="btn btn-sm" id="resetStatsBtn" type="button">Reset Stats (Keep Mistakes)</button>
+        </div>
+
+        <div class="setup-footer">
+          <div class="meta-strip" id="poolSummary">Loading...</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn" id="printBtn" type="button">Print A4</button>
+            <button class="btn btn-accent" id="redoMistakesBtn" type="button">Redo Mistakes</button>
+            <button class="btn btn-primary btn-start-lg" id="startQuizBtn" type="button">Start Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Quiz Card -->
+      <section class="card hidden" id="quizCard">
+        <div class="quiz-head">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="pill" id="qCounter">1 / 10</span>
+            <span class="pill" id="qUnitTag">Ch 1</span>
+            <span class="pill" id="qTypeTag">MC</span>
+            <span class="pill pill-ex hidden" id="qExTag">EX</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="pill pill-timer hidden" id="timerBadge">00:00</span>
+            <button class="btn btn-sm" id="quitQuizBtn" type="button">Exit</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+
+        <div class="quiz-layout" id="quizLayout">
+          <div class="passage-box hidden" id="passageBox">
+            <div class="passage-head">
+              <span class="passage-title" id="passageTitle"></span>
+              <div class="tts-bar">
+                <button class="btn btn-sm" id="ttsPlayPassageBtn" type="button">Read Passage</button>
+                <button class="btn btn-sm hidden" id="ttsToggleTranscriptBtn" type="button">Show Script</button>
+              </div>
+            </div>
+            <p class="passage-body" id="passageBody"></p>
+          </div>
+
+          <div class="quiz-main">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div class="q-prompt" id="qPrompt" style="flex:1 1 280px;"></div>
+              <div class="tts-bar">
+                <div class="voice-toggle" role="group" aria-label="Voice Accent">
+                  <button type="button" class="voice-btn active" data-accent="en-GB" title="British">UK</button>
+                  <button type="button" class="voice-btn" data-accent="en-US" title="American">US</button>
+                </div>
+                <button class="btn btn-sm" id="ttsSpeakQBtn" type="button">Read</button>
+                <button class="btn btn-sm" id="ttsPauseBtn" type="button">Pause</button>
+                <button class="btn btn-sm" id="ttsStopBtn" type="button">Stop</button>
+              </div>
+            </div>
+            <div class="voice-status hidden" id="voiceStatusQuiz" role="status" aria-live="polite" style="margin:-6px 0 10px;"></div>
+
+            <div id="answerArea"></div>
+            <div id="qwertyWrap" class="hidden"></div>
+            <div class="feedback-box hidden" id="feedbackBox"></div>
+
+            <div class="quiz-actions">
+              <button class="btn" id="checkBtn" type="button">Submit</button>
+              <button class="btn btn-sm hidden" id="togglePadBtn" type="button">⌨ Pad</button>
+              <button class="btn btn-primary hidden" id="nextBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Card -->
+      <section class="card hidden" id="resultCard">
+        <h2 style="margin:0 0 6px;color:var(--primary-dark);">Session Complete</h2>
+        <div class="summary-stats" id="resultStats"></div>
+        <div id="resultReview"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <button class="btn btn-primary" id="backToSetupBtn" type="button">Back to Setup</button>
+          <button class="btn btn-accent hidden" id="resultRedoMistakesBtn" type="button">Practice Mistakes</button>
+          <button class="btn" id="resultPrintBtn" type="button">Print Worksheet (A4)</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tab 2: Mistakes -->
+    <section class="card hidden" id="view-mistakes">
+      <div class="setup-bar" style="margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">Mistakes Bank (2 consecutive corrects to clear)</h2>
+          <span style="font-size:0.84rem;color:var(--muted);">Tracks mastery streak for each question (0/2, 1/2).</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-accent btn-sm" id="mistakeStartBtn" type="button">Practice All Mistakes</button>
+          <button class="btn btn-sm" id="mistakeClearBtn" type="button">Clear All</button>
+        </div>
+      </div>
+      <div id="mistakeList"></div>
+    </section>
+
+    <!-- Tab 3: Bank -->
+    <section class="card hidden" id="view-bank">
+      <div class="setup-bar">
+        <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">Question Bank</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <input type="search" id="bankSearch" placeholder="Search keywords or grammar..." />
+          <select id="bankUnitFilter">
+            <option value="all">All Units</option>
+            <option value="Ch1">Ch 1</option>
+            <option value="Ch2">Ch 2</option>
+            <option value="Ch3">Ch 3</option>
+            <option value="Ch4">Ch 4</option>
+            <option value="Ch5">Ch 5</option>
+            <option value="Ch6">Ch 6</option>
+          </select>
+          <select id="bankSourceFilter">
+            <option value="all">Core + EX</option>
+            <option value="core">Core Only</option>
+            <option value="ex">EX Only</option>
+          </select>
+          <button class="btn btn-sm" id="toggleRefBtn" type="button">Quick Ref</button>
+        </div>
+      </div>
+      <div class="ref-panel hidden" id="refPanel">
+        <div class="ref-tabs">
+          <button class="seg-btn active" data-ref="verbs" type="button">Irregular Verbs</button>
+          <button class="seg-btn" data-ref="pronouns" type="button">Pronoun Table</button>
+          <button class="seg-btn" data-ref="cheats" type="button">Grammar Notes</button>
+        </div>
+        <div id="refBody"></div>
+      </div>
+      <div class="meta-strip" id="bankCountLabel" style="margin-bottom:10px;"></div>
+      <div id="bankList"></div>
+      <div style="text-align:center;margin-top:12px;">
+        <button class="btn btn-sm hidden" id="bankMoreBtn" type="button">Show All</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="printSheet"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="data/eng.js"></script>
+  <script src="data/eng_legacy.js"></script>
+  <script src="data/eng_ex.js"></script>
+  <script src="data/eng_gen.js"></script>
+  <script>
+    (function () {
+      const STORE_KEY = 'eng_review_platform_v1';
+      const defaultState = {
+        seenIds: [],
+        unitStats: {}, // { Ch1: { ok: 0, total: 0 } }
+        mistakes: {},  // { [id]: { q, streak: 0, wrongCount: 1, lastWrong: ts } }
+        includeEx: false,
+        count: 10,
+        level: 'all',
+        typeFilter: 'all',
+        period: 'all',
+        selectedUnits: ['Ch1', 'Ch2', 'Ch3', 'Ch4', 'Ch5', 'Ch6'],
+        useTimer: true,
+        prioritizeUnseen: true,
+        accent: 'en-GB'
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return Object.assign({}, defaultState);
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, defaultState, parsed);
+        } catch (e) {
+          return Object.assign({}, defaultState);
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      const state = loadState();
+      const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/\s+([?.!,;:])/g, '$1').replace(/[’‘]/g, "'");
+
+      const ALL_PASSAGES = Object.assign(
+        {},
+        window.ENG_PASSAGES || {},
+        window.ENG_LEGACY_PASSAGES || {},
+        window.ENG_EX_PASSAGES || {}
+      );
+      const CORE_BANK = (window.ENG_CORE || []).concat(window.ENG_LEGACY_QS || []);
+      const EX_BANK = window.ENG_EX || [];
+      const UNITS = (window.ENG_UNITS || []).slice();
+
+      UNITS.forEach(u => {
+        u.exCount = EX_BANK.filter(q => q.unit === u.id).length;
+        u.coreCount = CORE_BANK.filter(q => q.unit === u.id).length;
+      });
+      state.selectedUnits = (state.selectedUnits || []).filter(id => UNITS.some(u => u.id === id));
+      if (!state.selectedUnits.length) state.selectedUnits = UNITS.map(u => u.id);
+
+      CORE_BANK.forEach(q => {
+        if (q.type === 'pr' && !q.tokens) {
+          const m = String(q.prompt || '').match(/"([^"]*\[([^\]]+)\][^"]*)"/);
+          if (m) {
+            const rawSent = m[1];
+            const punctM = rawSent.match(/([.!?]+)$/);
+            const punct = punctM ? punctM[1] : '';
+            const body = punct ? rawSent.slice(0, -punct.length).trim() : rawSent.trim();
+            const rawTokens = body.split(/\s+/);
+            const tokens = [];
+            const wrongIdxs = [];
+            rawTokens.forEach((tok, i) => {
+              const cleaned = tok.replace(/^\[|\]$/g, '');
+              if (tok.startsWith('[') || tok.endsWith(']') || (q.wrong && norm(cleaned) === norm(q.wrong))) {
+                wrongIdxs.push(i);
+              }
+              tokens.push(cleaned);
+            });
+            if (wrongIdxs.length) {
+              q.tokens = tokens;
+              q.wrongIdxs = wrongIdxs;
+              q.punct = punct;
+              q.prompt = 'Tap the incorrect word(s), then type the correction:';
+            }
+          }
+        }
+      });
+
+      const ENG_REF = window.ENG_REF || { IRREGULAR_VERBS: [], PRONOUN_TABLE: [], GRAMMAR_CHEATS: [] };
+
+      let quiz = {
+        items: [], idx: 0, mode: 'normal', answered: false,
+        selectedOpt: null, rwChosen: [], rwPool: [], prPicked: [], results: [],
+        timerId: null, elapsedSec: 0, lastPrintItems: [], showPad: false
+      };
+      let showAllBank = false;
+
+      const APOSTROPHE_MAP = {
+        hasnt: "hasn't", havent: "haven't", didnt: "didn't", doesnt: "doesn't",
+        dont: "don't", isnt: "isn't", arent: "aren't", wasnt: "wasn't",
+        werent: "weren't", wont: "won't", cant: "can't", couldnt: "couldn't",
+        shouldnt: "shouldn't", wouldnt: "wouldn't", whos: "who's", wheres: "where's",
+        thats: "that's", whats: "what's", theyre: "they're", youre: "you're",
+        weve: "we've", ive: "I've", hes: "he's", shes: "she's"
+      };
+      const CONTRACTIONS = [
+        ["hasn't", 'has not'], ["haven't", 'have not'], ["didn't", 'did not'],
+        ["doesn't", 'does not'], ["don't", 'do not'], ["isn't", 'is not'],
+        ["aren't", 'are not'], ["wasn't", 'was not'], ["weren't", 'were not'],
+        ["won't", 'will not'], ["can't", 'cannot'], ["couldn't", 'could not'],
+        ["shouldn't", 'should not'], ["it's", 'it is'], ["they're", 'they are'],
+        ["who's", 'who is'], ["he's", 'he is'], ["she's", 'she is'], ["we're", 'we are']
+      ];
+      function expandContractions(s) {
+        let out = norm(s);
+        CONTRACTIONS.forEach(([c, f]) => {
+          out = out.replace(new RegExp('\\b' + c + '\\b', 'g'), f);
+        });
+        return out.replace(/\s+/g, ' ').trim();
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      /* ===== TTS (en-GB preferred) ===== */
+      function stopSpeech() {
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      function pickVoice(accent) {
+        const synth = window.speechSynthesis;
+        if (!synth) return { voice: null, matched: false, hasVoices: false, hasSynth: false, lang: 'en-GB' };
+        const lang = accent === 'en-US' ? 'en-US' : 'en-GB';
+        const re = lang === 'en-US' ? /en[-_]US/i : /en[-_]GB/i;
+        let voices = [];
+        try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+        const exact = voices.find(v => re.test(v.lang));
+        const fallback = exact ? null : voices.find(v => /^en/i.test(v.lang));
+        return {
+          voice: exact || fallback || null,
+          matched: !!exact,
+          hasVoices: voices.length > 0,
+          hasSynth: true,
+          lang
+        };
+      }
+      function updateVoiceStatus() {
+        const els = [$('voiceStatusSetup'), $('voiceStatusQuiz')].filter(Boolean);
+        if (!els.length) return;
+        const info = pickVoice(state.accent || 'en-GB');
+        const label = info.lang === 'en-US' ? 'US (en-US)' : 'UK (en-GB)';
+        let text = '', cls = 'voice-status';
+        if (!info.hasSynth) {
+          text = 'Speech synthesis is not supported in this browser.';
+          cls = 'voice-status err';
+        } else if (!info.hasVoices) {
+          text = 'Voice package: waiting for device voices…';
+        } else if (info.matched && info.voice) {
+          text = `Voice ready: ${info.voice.name} (${info.voice.lang})`;
+        } else if (info.voice) {
+          text = `${label} voice not installed — using ${info.voice.name} (${info.voice.lang})`;
+          cls = 'voice-status warn';
+        } else {
+          text = `No English voice package detected on this device for ${label}.`;
+          cls = 'voice-status err';
+        }
+        els.forEach(el => {
+          el.textContent = text;
+          el.className = cls;
+        });
+      }
+      if (window.speechSynthesis && 'onvoiceschanged' in window.speechSynthesis) {
+        try { window.speechSynthesis.addEventListener('voiceschanged', updateVoiceStatus); }
+        catch (e) { window.speechSynthesis.onvoiceschanged = updateVoiceStatus; }
+      }
+      function applyAccentButtons() {
+        document.querySelectorAll('.voice-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.accent === state.accent);
+        });
+        updateVoiceStatus();
+      }
+      document.querySelectorAll('.voice-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.accent = b.dataset.accent || 'en-GB';
+          saveState();
+          applyAccentButtons();
+          const info = pickVoice(state.accent);
+          const lbl = state.accent === 'en-GB' ? 'British (en-GB)' : 'American (en-US)';
+          if (info.hasVoices && !info.matched && info.voice) {
+            showToast(`${lbl} voice not installed — using ${info.voice.lang}`);
+          } else {
+            showToast(`Voice set to ${lbl}`);
+          }
+        });
+      });
+      function speakText(text) {
+        try {
+          if (!window.speechSynthesis) { showToast('Speech synthesis not supported on this browser'); return; }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(String(text || '').replace(/_+/g, 'blank'));
+          const info = pickVoice(state.accent || 'en-GB');
+          if (info.voice) u.voice = info.voice;
+          u.lang = info.lang || state.accent || 'en-GB';
+          u.rate = 0.92;
+          updateVoiceStatus();
+          window.speechSynthesis.speak(u);
+        } catch (e) { showToast('Could not start speech synthesis'); }
+      }
+      $('ttsPauseBtn').addEventListener('click', () => {
+        try {
+          if (!window.speechSynthesis) return;
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            $('ttsPauseBtn').textContent = 'Pause';
+          } else if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.pause();
+            $('ttsPauseBtn').textContent = 'Resume';
+          }
+        } catch (e) {}
+      });
+      $('ttsStopBtn').addEventListener('click', () => { stopSpeech(); $('ttsPauseBtn').textContent = 'Pause'; });
+
+      /* ===== Anti-consecutive shuffle ===== */
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function antiConsecutive(list) {
+        const pool = shuffle(list);
+        const out = [];
+        while (pool.length) {
+          const prev = out[out.length - 1];
+          let pickIdx = 0;
+          if (prev) {
+            const found = pool.findIndex(x => x.unit !== prev.unit || x.type !== prev.type);
+            if (found >= 0) pickIdx = found;
+          }
+          out.push(pool.splice(pickIdx, 1)[0]);
+        }
+        return out;
+      }
+
+      /* ===== Tabs ===== */
+      function switchTab(tab) {
+        stopSpeech();
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        $('view-practice').classList.toggle('hidden', tab !== 'practice');
+        $('view-mistakes').classList.toggle('hidden', tab !== 'mistakes');
+        $('view-bank').classList.toggle('hidden', tab !== 'bank');
+        if (tab === 'mistakes') renderMistakes();
+        if (tab === 'bank') renderBank();
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      /* ===== Setup UI ===== */
+      function getFilteredPool() {
+        let pool = CORE_BANK.slice();
+        if (state.includeEx) pool = pool.concat(EX_BANK);
+        pool = pool.filter(q => state.selectedUnits.includes(q.unit));
+        if (state.level !== 'all') pool = pool.filter(q => q.level === state.level);
+        if (state.typeFilter !== 'all') pool = pool.filter(q => q.type === state.typeFilter);
+        return pool;
+      }
+
+      function renderSetup() {
+        $('periodSelect').value = state.period;
+        $('typeSelect').value = state.typeFilter;
+        $('levelSelect').value = state.level;
+        $('timerCheck').checked = !!state.useTimer;
+        $('unseenCheck').checked = !!state.prioritizeUnseen;
+        $('exToggleBtn').classList.toggle('active', !!state.includeEx);
+        $('exToggleBtn').textContent = state.includeEx ? '✓ EX Included' : '+ Include EX';
+        document.querySelectorAll('#countGroup .seg-btn').forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.count) === Number(state.count));
+        });
+
+        const grid = $('unitGrid');
+        grid.innerHTML = '';
+        UNITS.forEach(u => {
+          if (state.period !== 'all' && String(u.period) !== String(state.period)) return;
+          const checked = state.selectedUnits.includes(u.id);
+          const st = state.unitStats[u.id] || { ok: 0, total: 0 };
+          const acc = st.total > 0 ? Math.round((st.ok / st.total) * 100) + '%' : 'New';
+          const exBadge = u.exCount > 0 ? ` · EX ${u.exCount}` : '';
+          const card = document.createElement('label');
+          card.className = 'unit-card' + (checked ? ' checked' : '');
+          card.innerHTML = `
+            <div class="unit-card-top">
+              <input type="checkbox" value="${u.id}" ${checked ? 'checked' : ''} />
+              <span>${escapeHtml(u.label)}</span>
+            </div>
+            <div class="unit-card-meta">
+              <span>${u.coreCount} Qs${exBadge}</span>
+              <span class="acc-pill">${acc}</span>
+            </div>
+          `;
+          card.querySelector('input').addEventListener('change', (e) => {
+            if (e.target.checked) {
+              if (!state.selectedUnits.includes(u.id)) state.selectedUnits.push(u.id);
+            } else {
+              state.selectedUnits = state.selectedUnits.filter(x => x !== u.id);
+            }
+            saveState();
+            renderSetup();
+          });
+          grid.appendChild(card);
+        });
+
+        const pool = getFilteredPool();
+        const unseen = pool.filter(q => !state.seenIds.includes(q.id)).length;
+        const mCount = Object.keys(state.mistakes).length;
+        $('mistakeCountBadge').textContent = mCount;
+        $('redoMistakesBtn').disabled = mCount === 0;
+        const coreN = pool.filter(q => !q.ext).length;
+        const exN = pool.filter(q => !!q.ext).length;
+        $('poolSummary').innerHTML = `Core <strong>${coreN}</strong> · EX <strong>${exN}</strong> · Mistakes <strong>${mCount}</strong> · Unseen <strong>${unseen}</strong> (+ Dynamic)`;
+        applyAccentButtons();
+      }
+
+      $('periodSelect').addEventListener('change', (e) => {
+        state.period = e.target.value;
+        if (state.period === 'all') state.selectedUnits = UNITS.map(u => u.id);
+        else state.selectedUnits = UNITS.filter(u => String(u.period) === state.period).map(u => u.id);
+        saveState(); renderSetup();
+      });
+      $('typeSelect').addEventListener('change', (e) => { state.typeFilter = e.target.value; saveState(); renderSetup(); });
+      $('levelSelect').addEventListener('change', (e) => { state.level = e.target.value; saveState(); renderSetup(); });
+      $('timerCheck').addEventListener('change', (e) => { state.useTimer = e.target.checked; saveState(); });
+      $('unseenCheck').addEventListener('change', (e) => { state.prioritizeUnseen = e.target.checked; saveState(); });
+      $('exToggleBtn').addEventListener('click', () => { state.includeEx = !state.includeEx; saveState(); renderSetup(); });
+      document.querySelectorAll('#countGroup .seg-btn').forEach(b => {
+        b.addEventListener('click', () => { state.count = Number(b.dataset.count); saveState(); renderSetup(); });
+      });
+      $('selectAllBtn').addEventListener('click', () => {
+        state.selectedUnits = UNITS.filter(u => state.period === 'all' || String(u.period) === state.period).map(u => u.id);
+        saveState(); renderSetup();
+      });
+      $('clearAllBtn').addEventListener('click', () => { state.selectedUnits = []; saveState(); renderSetup(); });
+      $('resetStatsBtn').addEventListener('click', () => {
+        state.unitStats = {};
+        state.seenIds = [];
+        saveState();
+        renderSetup();
+        showToast('Stats & history reset (Mistakes kept)');
+      });
+
+      /* ===== Timer ===== */
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+      function startTimer() {
+        clearInterval(quiz.timerId);
+        quiz.elapsedSec = 0;
+        if (!state.useTimer) { $('timerBadge').classList.add('hidden'); return; }
+        $('timerBadge').classList.remove('hidden');
+        $('timerBadge').textContent = '00:00';
+        quiz.timerId = setInterval(() => {
+          quiz.elapsedSec++;
+          $('timerBadge').textContent = formatTime(quiz.elapsedSec);
+        }, 1000);
+      }
+      function stopTimer() { clearInterval(quiz.timerId); quiz.timerId = null; }
+
+      /* ===== Build Session ===== */
+      function buildSessionItems() {
+        let pool = getFilteredPool();
+        if (state.prioritizeUnseen) {
+          const unseen = pool.filter(q => !state.seenIds.includes(q.id));
+          const seen = pool.filter(q => state.seenIds.includes(q.id));
+          pool = shuffle(unseen).concat(shuffle(seen));
+        } else {
+          pool = shuffle(pool);
+        }
+        const picked = pool.slice(0, state.count);
+        while (picked.length < state.count && state.typeFilter === 'all' && typeof window.generateEngQuestion === 'function') {
+          const g = window.generateEngQuestion(state.selectedUnits, state.level);
+          if (!g) break;
+          picked.push(g);
+        }
+        return antiConsecutive(picked);
+      }
+
+      function startQuiz(items, mode) {
+        if (!items || !items.length) { showToast('Please select at least one unit with questions'); return; }
+        quiz.items = items;
+        quiz.lastPrintItems = items;
+        quiz.idx = 0;
+        quiz.mode = mode || 'normal';
+        quiz.results = [];
+        $('setupCard').classList.add('hidden');
+        $('resultCard').classList.add('hidden');
+        $('quizCard').classList.remove('hidden');
+        switchTab('practice');
+        startTimer();
+        renderQuestion();
+      }
+
+      $('startQuizBtn').addEventListener('click', () => startQuiz(buildSessionItems(), 'normal'));
+      $('redoMistakesBtn').addEventListener('click', () => {
+        const list = Object.values(state.mistakes).map(m => m.q);
+        if (!list.length) { showToast('No mistakes yet!'); return; }
+        startQuiz(antiConsecutive(list), 'mistakes');
+      });
+      $('mistakeStartBtn').addEventListener('click', () => $('redoMistakesBtn').click());
+      $('resultRedoMistakesBtn').addEventListener('click', () => $('redoMistakesBtn').click());
+      $('quitQuizBtn').addEventListener('click', () => {
+        stopTimer(); stopSpeech();
+        const appShell = document.querySelector('.app-shell');
+        if (appShell) appShell.classList.remove('wide-quiz');
+        $('quizCard').classList.add('hidden');
+        $('setupCard').classList.remove('hidden');
+        renderSetup();
+      });
+      $('backToSetupBtn').addEventListener('click', () => {
+        $('resultCard').classList.add('hidden');
+        $('setupCard').classList.remove('hidden');
+        renderSetup();
+      });
+
+      const TYPE_LABELS = { mc: 'MC', fb: 'Fill', pr: 'Proofread', rw: 'Reorder', rd: 'Reading', ls: 'Listening' };
+
+      function renderQuestion() {
+        stopSpeech();
+        $('ttsPauseBtn').textContent = 'Pause';
+        const q = quiz.items[quiz.idx];
+        quiz.answered = false;
+        quiz.selectedOpt = null;
+        quiz.rwChosen = [];
+        quiz.prPicked = [];
+        quiz.rwPool = q.type === 'rw' ? shuffle((q.words || []).map((w, i) => ({ id: i, text: w }))) : [];
+
+        $('qCounter').textContent = `${quiz.idx + 1} / ${quiz.items.length}`;
+        $('qUnitTag').textContent = q.unit;
+        $('qTypeTag').textContent = q.tag || TYPE_LABELS[q.type] || q.type;
+        $('qExTag').classList.toggle('hidden', !q.ext);
+        $('progressFill').style.width = `${((quiz.idx) / quiz.items.length) * 100}%`;
+        $('qPrompt').textContent = q.prompt;
+        $('feedbackBox').classList.add('hidden');
+        $('checkBtn').classList.remove('hidden');
+        $('checkBtn').disabled = false;
+        $('nextBtn').classList.add('hidden');
+
+        // Passage / Listening transcript
+        const hasPassage = !!(q.passage && ALL_PASSAGES[q.passage]);
+        const appShell = document.querySelector('.app-shell');
+        const qLayout = $('quizLayout');
+        if (hasPassage) {
+          const p = ALL_PASSAGES[q.passage];
+          $('passageBox').classList.remove('hidden');
+          $('passageTitle').textContent = p.title + (p.meta ? ` · ${p.meta}` : '');
+          $('passageBody').textContent = p.text;
+          const isLs = q.type === 'ls';
+          $('passageBody').classList.toggle('hidden', isLs);
+          $('ttsToggleTranscriptBtn').classList.toggle('hidden', !isLs);
+          $('ttsToggleTranscriptBtn').textContent = 'Show Script';
+          $('ttsPlayPassageBtn').onclick = () => speakText(p.text);
+          $('ttsToggleTranscriptBtn').onclick = () => {
+            const hidden = $('passageBody').classList.toggle('hidden');
+            $('ttsToggleTranscriptBtn').textContent = hidden ? 'Show Script' : 'Hide Script';
+          };
+          qLayout.classList.toggle('has-passage-split', !isLs);
+          if (appShell) appShell.classList.toggle('wide-quiz', !isLs);
+        } else {
+          $('passageBox').classList.add('hidden');
+          qLayout.classList.remove('has-passage-split');
+          if (appShell) appShell.classList.remove('wide-quiz');
+        }
+        $('ttsSpeakQBtn').onclick = () => speakText(q.speechText || q.prompt);
+
+        const area = $('answerArea');
+        area.innerHTML = '';
+
+        if (q.options && q.options.length) {
+          const grid = document.createElement('div');
+          grid.className = 'opt-grid';
+          shuffle(q.options).forEach(opt => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'opt-btn';
+            b.textContent = opt;
+            b.addEventListener('click', () => {
+              if (quiz.answered) return;
+              grid.querySelectorAll('.opt-btn').forEach(x => x.classList.remove('selected'));
+              b.classList.add('selected');
+              quiz.selectedOpt = opt;
+            });
+            grid.appendChild(b);
+          });
+          area.appendChild(grid);
+        } else if (q.type === 'rw') {
+          const tray = document.createElement('div'); tray.className = 'rw-tray'; tray.id = 'rwTray';
+          const pool = document.createElement('div'); pool.className = 'rw-pool'; pool.id = 'rwPool';
+          const tip = document.createElement('div');
+          tip.style.cssText = 'font-size:0.82rem;color:var(--muted);margin-bottom:8px;';
+          tip.textContent = 'Tap word cards below to build the sentence (tap a placed card to remove):';
+          area.appendChild(tip); area.appendChild(tray); area.appendChild(pool);
+          renderRwChips();
+        } else if (q.type === 'pr' && q.tokens && q.tokens.length) {
+          const tip = document.createElement('div');
+          tip.className = 'pr-step-tip';
+          tip.id = 'prStepTip';
+          const multi = (q.wrongIdxs && q.wrongIdxs.length > 1);
+          tip.textContent = multi
+            ? `Step 1: Tap the ${q.wrongIdxs.length} incorrect words in the sentence`
+            : 'Step 1: Tap the incorrect word in the sentence';
+          area.appendChild(tip);
+
+          const sent = document.createElement('div');
+          sent.className = 'pr-sentence';
+          sent.id = 'prSentence';
+          q.tokens.forEach((tok, idx) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pr-tok';
+            b.textContent = tok;
+            b.dataset.idx = String(idx);
+            b.addEventListener('click', () => {
+              if (quiz.answered) return;
+              if (multi) {
+                const pos = quiz.prPicked.indexOf(idx);
+                if (pos >= 0) quiz.prPicked.splice(pos, 1);
+                else quiz.prPicked.push(idx);
+              } else {
+                quiz.prPicked = [idx];
+              }
+              sent.querySelectorAll('.pr-tok').forEach(x => {
+                x.classList.toggle('picked', quiz.prPicked.includes(Number(x.dataset.idx)));
+              });
+              const inp = $('fbInput');
+              if (inp && quiz.prPicked.length) {
+                const pickedText = quiz.prPicked.slice().sort((a,b)=>a-b).map(i => q.tokens[i]).join(' ');
+                $('prStepTip').textContent = `Step 2: Change "${pickedText}" to:`;
+                try { inp.focus(); } catch (e) {}
+              }
+            });
+            sent.appendChild(b);
+          });
+          if (q.punct) {
+            const sp = document.createElement('span');
+            sp.className = 'pr-punct';
+            sp.textContent = q.punct;
+            sent.appendChild(sp);
+          }
+          area.appendChild(sent);
+
+          const row = document.createElement('div');
+          row.className = 'fb-row';
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.className = 'fb-input'; inp.id = 'fbInput';
+          inp.placeholder = 'Step 2: Type the correction...';
+          inp.autocomplete = 'off';
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !quiz.answered) checkAnswer(); });
+          row.appendChild(inp);
+          area.appendChild(row);
+        } else {
+          const row = document.createElement('div');
+          row.className = 'fb-row';
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.className = 'fb-input'; inp.id = 'fbInput';
+          inp.placeholder = q.type === 'pr' ? 'Type the correct word...' : 'Type your answer...';
+          inp.autocomplete = 'off';
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !quiz.answered) checkAnswer(); });
+          row.appendChild(inp);
+          area.appendChild(row);
+          setTimeout(() => { try { inp.focus(); } catch (e) {} }, 50);
+        }
+
+        const needsInput = !q.options?.length && q.type !== 'rw';
+        $('togglePadBtn').classList.toggle('hidden', !needsInput);
+        if (!needsInput) {
+          quiz.showPad = false;
+          $('qwertyWrap').classList.add('hidden');
+        } else if (quiz.showPad) {
+          renderQwertyPad();
+          $('qwertyWrap').classList.remove('hidden');
+        }
+      }
+
+      function renderQwertyPad() {
+        const wrap = $('qwertyWrap');
+        if (!wrap || wrap.dataset.ready === '1') return;
+        const rows = [
+          ['q','w','e','r','t','y','u','i','o','p'],
+          ['a','s','d','f','g','h','j','k','l',"'"],
+          ['z','x','c','v','b','n','m','⌫'],
+          ['Space','Clear']
+        ];
+        const pad = document.createElement('div');
+        pad.className = 'qwerty-pad';
+        rows.forEach(r => {
+          const rd = document.createElement('div');
+          rd.className = 'qwerty-row';
+          r.forEach(k => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'q-key' + (k === 'Space' ? ' space' : (k === '⌫' || k === 'Clear' ? ' wide' : ''));
+            btn.textContent = k === 'Space' ? 'Space' : (k === 'Clear' ? 'Clear' : k);
+            btn.addEventListener('click', () => {
+              const inp = $('fbInput');
+              if (!inp || inp.disabled) return;
+              if (k === '⌫') inp.value = inp.value.slice(0, -1);
+              else if (k === 'Clear') inp.value = '';
+              else if (k === 'Space') inp.value += ' ';
+              else inp.value += k;
+              inp.focus();
+            });
+            rd.appendChild(btn);
+          });
+          pad.appendChild(rd);
+        });
+        wrap.innerHTML = '';
+        wrap.appendChild(pad);
+        wrap.dataset.ready = '1';
+      }
+      $('togglePadBtn').addEventListener('click', () => {
+        quiz.showPad = !quiz.showPad;
+        if (quiz.showPad) renderQwertyPad();
+        $('qwertyWrap').classList.toggle('hidden', !quiz.showPad);
+      });
+
+      function renderRwChips() {
+        const tray = $('rwTray'), pool = $('rwPool');
+        if (!tray || !pool) return;
+        tray.innerHTML = '';
+        pool.innerHTML = '';
+        if (!quiz.rwChosen.length) {
+          const ph = document.createElement('span');
+          ph.style.cssText = 'color:var(--muted);font-size:0.88rem;';
+          ph.textContent = '(No words selected yet)';
+          tray.appendChild(ph);
+        }
+        quiz.rwChosen.forEach((item, pos) => {
+          const c = document.createElement('button');
+          c.type = 'button'; c.className = 'word-chip in-tray'; c.textContent = item.text;
+          c.addEventListener('click', () => {
+            if (quiz.answered) return;
+            quiz.rwChosen.splice(pos, 1);
+            renderRwChips();
+          });
+          tray.appendChild(c);
+        });
+        const usedIds = new Set(quiz.rwChosen.map(x => x.id));
+        quiz.rwPool.forEach(item => {
+          const used = usedIds.has(item.id);
+          const c = document.createElement('button');
+          c.type = 'button'; c.className = 'word-chip' + (used ? ' used' : '');
+          c.textContent = item.text; c.disabled = used;
+          c.addEventListener('click', () => {
+            if (quiz.answered || used) return;
+            quiz.rwChosen.push(item);
+            renderRwChips();
+          });
+          pool.appendChild(c);
+        });
+      }
+
+      function checkAnswer() {
+        if (quiz.answered) return;
+        const q = quiz.items[quiz.idx];
+        let userAns = '';
+        let ok = false;
+
+        if (q.options && q.options.length) {
+          if (!quiz.selectedOpt) { showToast('Please select an option first'); return; }
+          userAns = quiz.selectedOpt;
+          ok = norm(userAns) === norm(q.answer);
+        } else if (q.type === 'rw') {
+          if (quiz.rwChosen.length < quiz.rwPool.length) {
+            showToast(`Please place all remaining ${quiz.rwPool.length - quiz.rwChosen.length} word card(s)!`);
+            return;
+          }
+          userAns = quiz.rwChosen.map(x => x.text).join(' ').replace(/\s+([?.!,;:])/g, '$1');
+          ok = norm(userAns) === norm(q.answer);
+        } else if (q.type === 'pr' && q.tokens && q.tokens.length) {
+          if (!quiz.prPicked.length) {
+            showToast('Step 1: Tap the incorrect word first');
+            return;
+          }
+          const inp = $('fbInput');
+          userAns = inp ? inp.value.trim() : '';
+          if (!userAns) { showToast('Step 2: Type the correction'); return; }
+
+          const targetIdxs = (q.wrongIdxs || []).slice().sort((a,b)=>a-b);
+          const pickedSorted = quiz.prPicked.slice().sort((a,b)=>a-b);
+          const samePick = targetIdxs.length === pickedSorted.length && targetIdxs.every((v,i) => v === pickedSorted[i]);
+          const accepted = (q.aliases && q.aliases.length ? q.aliases : [q.answer]);
+          const ansNorm = norm(userAns);
+          const wordMatch = accepted.some(a => norm(a) === ansNorm || expandContractions(a) === expandContractions(userAns));
+
+          if (samePick && !wordMatch && APOSTROPHE_MAP[ansNorm] && accepted.some(a => norm(a) === norm(APOSTROPHE_MAP[ansNorm]))) {
+            const fb = $('feedbackBox');
+            fb.className = 'feedback-box warn';
+            fb.classList.remove('hidden');
+            fb.innerHTML = `<strong>Almost!</strong> Remember the apostrophe <code>'</code>: try <code>${escapeHtml(APOSTROPHE_MAP[ansNorm])}</code>!`;
+            return;
+          }
+          ok = samePick && wordMatch;
+          document.querySelectorAll('#prSentence .pr-tok').forEach(b => {
+            b.disabled = true;
+            const i = Number(b.dataset.idx);
+            if (targetIdxs.includes(i)) b.classList.add('correct-hit');
+            else if (pickedSorted.includes(i)) b.classList.add('wrong-hit');
+          });
+        } else {
+          const inp = $('fbInput');
+          userAns = inp ? inp.value.trim() : '';
+          if (!userAns) { showToast('Please type an answer first'); return; }
+          const accepted = (q.aliases && q.aliases.length ? q.aliases : [q.answer]);
+          const ansNorm = norm(userAns);
+          const exactOk = accepted.some(a => norm(a) === ansNorm || expandContractions(a) === expandContractions(userAns));
+          if (!exactOk && APOSTROPHE_MAP[ansNorm] && accepted.some(a => norm(a) === norm(APOSTROPHE_MAP[ansNorm]))) {
+            const fb = $('feedbackBox');
+            fb.className = 'feedback-box warn';
+            fb.classList.remove('hidden');
+            fb.innerHTML = `<strong>Almost!</strong> Remember the apostrophe <code>'</code>: try <code>${escapeHtml(APOSTROPHE_MAP[ansNorm])}</code>!`;
+            return;
+          }
+          if (exactOk && q.requireCap && /^[a-z]/.test(userAns)) {
+            const fb = $('feedbackBox');
+            fb.className = 'feedback-box warn';
+            fb.classList.remove('hidden');
+            fb.innerHTML = `<strong>Correct word!</strong> Remember to capitalise the first letter and submit again.`;
+            return;
+          }
+          ok = exactOk;
+        }
+
+        quiz.answered = true;
+        if (q.options && q.options.length) {
+          document.querySelectorAll('#answerArea .opt-btn').forEach(b => {
+            b.disabled = true;
+            if (norm(b.textContent) === norm(q.answer)) b.classList.add('correct');
+            else if (b.classList.contains('selected') && !ok) b.classList.add('wrong');
+          });
+        }
+        const fbInput = $('fbInput');
+        if (fbInput) fbInput.disabled = true;
+
+        // Track stats, seenIds, 2/2 mastery mistake bank
+        if (!state.seenIds.includes(q.id)) state.seenIds.push(q.id);
+        if (!state.unitStats[q.unit]) state.unitStats[q.unit] = { ok: 0, total: 0 };
+        state.unitStats[q.unit].total++;
+        if (ok) state.unitStats[q.unit].ok++;
+
+        let streakNote = '';
+        if (ok) {
+          if (state.mistakes[q.id]) {
+            state.mistakes[q.id].streak = (state.mistakes[q.id].streak || 0) + 1;
+            if (state.mistakes[q.id].streak >= 2) {
+              delete state.mistakes[q.id];
+              streakNote = '(2/2 streak reached — cleared from Mistakes!)';
+            } else {
+              streakNote = '(Streak 1/2, 1 more correct to clear!)';
+            }
+          }
+        } else {
+          state.mistakes[q.id] = {
+            q,
+            streak: 0,
+            wrongCount: (state.mistakes[q.id]?.wrongCount || 0) + 1,
+            lastWrong: Date.now()
+          };
+          streakNote = '(Added to Mistakes, Streak 2 to clear)';
+        }
+        saveState();
+        $('mistakeCountBadge').textContent = Object.keys(state.mistakes).length;
+
+        quiz.results.push({ q, userAns, ok });
+        const box = $('feedbackBox');
+        box.className = 'feedback-box ' + (ok ? 'ok' : 'err');
+        box.innerHTML = `<strong>${ok ? 'Correct!' : 'Not quite!'}</strong> ${escapeHtml(streakNote)}<br/>Answer: <strong>${escapeHtml(q.answer)}</strong><br/>${escapeHtml(q.explain || '')}`;
+        box.classList.remove('hidden');
+
+        $('checkBtn').classList.add('hidden');
+        $('nextBtn').classList.remove('hidden');
+        $('nextBtn').textContent = quiz.idx === quiz.items.length - 1 ? 'View Results' : 'Next';
+      }
+
+      $('checkBtn').addEventListener('click', checkAnswer);
+      $('nextBtn').addEventListener('click', () => {
+        if (quiz.idx < quiz.items.length - 1) {
+          quiz.idx++;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      });
+
+      function showResults() {
+        stopTimer(); stopSpeech();
+        $('progressFill').style.width = '100%';
+        $('quizCard').classList.add('hidden');
+        $('resultCard').classList.remove('hidden');
+        const total = quiz.results.length;
+        const okCount = quiz.results.filter(r => r.ok).length;
+        const acc = total ? Math.round((okCount / total) * 100) : 0;
+        const mCount = Object.keys(state.mistakes).length;
+        $('resultStats').innerHTML = `
+          <div class="stat-box"><div class="stat-num">${okCount} / ${total}</div><div class="stat-lbl">Correct</div></div>
+          <div class="stat-box"><div class="stat-num">${acc}%</div><div class="stat-lbl">Accuracy</div></div>
+          <div class="stat-box"><div class="stat-num">${state.useTimer ? formatTime(quiz.elapsedSec) : 'No timer'}</div><div class="stat-lbl">AnswerTime</div></div>
+          <div class="stat-box"><div class="stat-num">${mCount}</div><div class="stat-lbl">Mistakes</div></div>
+        `;
+        $('resultRedoMistakesBtn').classList.toggle('hidden', mCount === 0);
+        const rev = $('resultReview');
+        rev.innerHTML = quiz.results.map((r, i) => `
+          <div class="list-item" style="border-left:4px solid ${r.ok ? 'var(--ok)' : 'var(--err)'};">
+            <div class="list-item-top">
+              <strong>#${i + 1} ${escapeHtml(r.q.unit)} · ${escapeHtml(r.q.tag || '')}</strong>
+              <span style="color:${r.ok ? 'var(--ok)' : 'var(--err)'};font-weight:700;">${r.ok ? '✓ Correct' : '✗ Wrong'}</span>
+            </div>
+            <div class="list-prompt">${escapeHtml(r.q.prompt)}</div>
+            <div class="list-ans">Answer: ${escapeHtml(r.q.answer)} ${r.ok ? '' : ` | Your Answer: ${escapeHtml(r.userAns)}`}</div>
+            <div class="list-exp">${escapeHtml(r.q.explain || '')}</div>
+          </div>
+        `).join('');
+      }
+
+      /* ===== Mistakes Tab ===== */
+      function renderMistakes() {
+        const list = Object.values(state.mistakes).sort((a, b) => (b.lastWrong || 0) - (a.lastWrong || 0));
+        $('mistakeCountBadge').textContent = list.length;
+        $('mistakeStartBtn').disabled = list.length === 0;
+        const container = $('mistakeList');
+        if (!list.length) {
+          container.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);">No mistakes to review — keep it up!</div>';
+          return;
+        }
+        container.innerHTML = list.map(m => `
+          <div class="list-item">
+            <div class="list-item-top">
+              <div>
+                <span class="pill">${escapeHtml(m.q.unit)}</span>
+                <span class="pill" style="margin-left:4px;">${escapeHtml(m.q.tag || TYPE_LABELS[m.q.type] || '')}</span>
+                <span class="pill pill-ex" style="margin-left:4px;">Streak ${m.streak || 0}/2</span>
+              </div>
+              <button class="btn btn-sm" data-rm-id="${escapeHtml(m.q.id)}" type="button">Remove</button>
+            </div>
+            <div class="list-prompt">${escapeHtml(m.q.prompt)}</div>
+            <div class="list-ans">Answer: ${escapeHtml(m.q.answer)}</div>
+            <div class="list-exp">${escapeHtml(m.q.explain || '')}</div>
+          </div>
+        `).join('');
+        container.querySelectorAll('[data-rm-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            delete state.mistakes[btn.dataset.rmId];
+            saveState();
+            renderMistakes();
+            renderSetup();
+            showToast('Removed from Mistakes');
+          });
+        });
+      }
+      $('mistakeClearBtn').addEventListener('click', () => {
+        if (!Object.keys(state.mistakes).length) return;
+        state.mistakes = {};
+        saveState();
+        renderMistakes();
+        renderSetup();
+        showToast('Mistakes cleared');
+      });
+
+      /* ===== Bank Tab ===== */
+      function renderBank() {
+        const kw = norm($('bankSearch').value);
+        const uf = $('bankUnitFilter').value;
+        const sf = $('bankSourceFilter').value;
+        let list = CORE_BANK.concat(EX_BANK);
+        if (uf !== 'all') list = list.filter(q => q.unit === uf);
+        if (sf === 'core') list = list.filter(q => !q.ext);
+        if (sf === 'ex') list = list.filter(q => !!q.ext);
+        if (kw) list = list.filter(q => norm(q.prompt + ' ' + q.answer + ' ' + (q.tag || '') + ' ' + (q.explain || '')).includes(kw));
+        const cap = showAllBank ? list.length : 60;
+        const shown = list.slice(0, cap);
+        $('bankCountLabel').textContent = `${list.length} questions (showing ${shown.length}, + dynamic generator)`;
+        const moreBtn = $('bankMoreBtn');
+        if (list.length > cap) {
+          moreBtn.classList.remove('hidden');
+          moreBtn.textContent = `Show all ${list.length} questions`;
+        } else {
+          moreBtn.classList.add('hidden');
+        }
+        const el = $('bankList');
+        el.innerHTML = shown.map(q => `
+          <div class="list-item">
+            <div class="list-item-top">
+              <div>
+                <span class="pill">${escapeHtml(q.unit)}</span>
+                <span class="pill" style="margin-left:4px;">${escapeHtml(q.tag || TYPE_LABELS[q.type] || '')}</span>
+                <span class="pill" style="margin-left:4px;">${escapeHtml(q.level || 'L2')}</span>
+                ${q.ext ? '<span class="pill pill-ex" style="margin-left:4px;">EX</span>' : ''}
+              </div>
+              <button class="btn btn-sm" data-say="${escapeHtml(q.prompt)}" type="button">Speak</button>
+            </div>
+            <div class="list-prompt">${escapeHtml(q.prompt)}</div>
+            <div class="list-ans">Answer: ${escapeHtml(q.answer)}</div>
+            <div class="list-exp">${escapeHtml(q.explain || '')}</div>
+          </div>
+        `).join('');
+        el.querySelectorAll('[data-say]').forEach(btn => {
+          btn.addEventListener('click', () => speakText(btn.dataset.say));
+        });
+      }
+      $('bankSearch').addEventListener('input', () => { showAllBank = false; renderBank(); });
+      $('bankUnitFilter').addEventListener('change', () => { showAllBank = false; renderBank(); });
+      $('bankSourceFilter').addEventListener('change', () => { showAllBank = false; renderBank(); });
+      $('bankMoreBtn').addEventListener('click', () => { showAllBank = true; renderBank(); });
+
+      function renderRef(kind) {
+        document.querySelectorAll('[data-ref]').forEach(b => b.classList.toggle('active', b.dataset.ref === kind));
+        const body = $('refBody');
+        if (kind === 'verbs') {
+          body.innerHTML = `<table class="ref-table"><thead><tr><th>Base Form</th><th>Past Tense</th><th>Past Participle</th></tr></thead><tbody>${
+            (ENG_REF.IRREGULAR_VERBS || []).map(r => `<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td></tr>`).join('')
+          }</tbody></table>`;
+        } else if (kind === 'pronouns') {
+          body.innerHTML = `<table class="ref-table"><thead><tr><th>Subject</th><th>Object</th><th>Poss. Adj.</th><th>Poss. Pron.</th></tr></thead><tbody>${
+            (ENG_REF.PRONOUN_TABLE || []).map(r => `<tr><td>${escapeHtml(r[0])}</td><td>${escapeHtml(r[1])}</td><td>${escapeHtml(r[2])}</td><td>${escapeHtml(r[3])}</td></tr>`).join('')
+          }</tbody></table>`;
+        } else {
+          body.innerHTML = (ENG_REF.GRAMMAR_CHEATS || []).map(c => `<div class="cheat-card"><h4>${escapeHtml(c.t)}</h4><div>${c.b}</div></div>`).join('');
+        }
+      }
+      $('toggleRefBtn').addEventListener('click', () => {
+        const hidden = $('refPanel').classList.toggle('hidden');
+        if (!hidden) renderRef('verbs');
+      });
+      document.querySelectorAll('[data-ref]').forEach(b => {
+        b.addEventListener('click', () => renderRef(b.dataset.ref));
+      });
+
+      /* ===== A4 Print Worksheet ===== */
+      function buildPrintSheet(items) {
+        const usedPassages = new Set();
+        const today = new Date().toLocaleDateString('zh-Hant');
+        let html = `<div class="print-header"><div><h2 style="margin:0;">English Review Worksheet</h2><div style="font-size:10pt;">Units: ${escapeHtml(state.selectedUnits.join(', '))}｜${items.length} questions</div></div><div style="text-align:right;font-size:10pt;">Name: ____________  Date: ${today}</div></div>`;
+        items.forEach((q, i) => {
+          if (q.passage && ALL_PASSAGES[q.passage] && !usedPassages.has(q.passage)) {
+            usedPassages.add(q.passage);
+            const p = ALL_PASSAGES[q.passage];
+            html += `<div class="print-passage"><strong>${escapeHtml(p.title)}</strong>\n${escapeHtml(p.text)}</div>`;
+          }
+          html += `<div class="print-q"><div><strong>${i + 1}.</strong> [${escapeHtml(q.unit)} · ${escapeHtml(q.tag || '')}] ${escapeHtml(q.prompt)}</div>`;
+          if (q.options && q.options.length) {
+            html += `<div class="print-opts">${q.options.map((o, k) => `<div>${String.fromCharCode(65 + k)}. ${escapeHtml(o)}</div>`).join('')}</div>`;
+          } else if (q.type === 'rw') {
+            html += `<div style="margin-top:4px;font-size:10pt;">Words: ${escapeHtml((q.words || []).join(' / '))}</div><div class="print-line"></div>`;
+          } else {
+            html += `<div class="print-line"></div>`;
+          }
+          html += `</div>`;
+        });
+        html += `<div class="print-page-break"></div><div class="print-header"><h2 style="margin:0;">Answer Key & Notes</h2><div style="font-size:10pt;">${items.length} questions</div></div>`;
+        items.forEach((q, i) => {
+          html += `<div class="print-ans-item"><strong>${i + 1}. ${escapeHtml(q.answer)}</strong><br/><span>${escapeHtml(q.explain || '')}</span></div>`;
+        });
+        $('printSheet').innerHTML = html;
+      }
+      function triggerPrint(items) {
+        if (!items || !items.length) { showToast('Please select units to generate a worksheet'); return; }
+        buildPrintSheet(items);
+        window.print();
+      }
+      $('printBtn').addEventListener('click', () => triggerPrint(buildSessionItems()));
+      $('resultPrintBtn').addEventListener('click', () => triggerPrint(quiz.lastPrintItems));
+
+      /* Init */
+      applyAccentButtons();
+      renderSetup();
+      renderMistakes();
+    })();
+  </script>
+</body>
+</html>
