@@ -537,10 +537,15 @@
         <!-- Scope Row -->
         <div class="scope-row">
           <div class="scope-left">
-            <select id="termSelect" class="ctrl-select" aria-label="學期">
-              <option value="t1" selected>上學期</option>
+            <select id="gradeSelect" class="ctrl-select" aria-label="選擇年級">
+              <option value="P5" selected>五年級</option>
+              <option value="P6" disabled>六年級（待擴充）</option>
             </select>
-            <select id="periodSelect" class="ctrl-select" aria-label="學段">
+            <select id="termSelect" class="ctrl-select" aria-label="選擇學期">
+              <option value="t1" selected>上學期</option>
+              <option value="t2" disabled>下學期（待擴充）</option>
+            </select>
+            <select id="periodSelect" class="ctrl-select" aria-label="選擇學段">
               <option value="all">全部</option>
               <option value="p1">第一段</option>
               <option value="p2">第二段</option>
@@ -551,7 +556,7 @@
             </div>
           </div>
           <div class="scope-right">
-            <button type="button" id="btnExToggle" class="ex-pill active">+ 包含 EX 延伸</button>
+            <button type="button" id="btnExToggle" class="ex-pill active">✓ 已含 EX 延伸</button>
           </div>
         </div>
         <div id="voiceNotice" class="voice-note hidden"></div>
@@ -586,15 +591,15 @@
 
         <div class="toggle-row">
           <label class="inline-ctrl">難度
-            <select id="levelSelect" class="ctrl-select">
+            <select id="levelSelect" class="ctrl-select" aria-label="選擇難度">
               <option value="all">全部</option>
-              <option value="L1">L1 基礎</option>
-              <option value="L2">L2 標準</option>
-              <option value="L3">L3 進階</option>
+              <option value="L1">基礎</option>
+              <option value="L2">適中</option>
+              <option value="L3">挑戰</option>
             </select>
           </label>
           <label class="inline-ctrl">題數
-            <select id="countSelect" class="ctrl-select">
+            <select id="countSelect" class="ctrl-select" aria-label="選擇題數">
               <option value="5">5 題</option>
               <option value="10" selected>10 題</option>
               <option value="15">15 題</option>
@@ -611,7 +616,7 @@
         <div class="footer-row">
           <div class="meta-summary" id="poolMeta">核心 0 · 延伸 0 · 符合條件 0（未練 0）· 錯題 0</div>
           <div class="action-btns">
-            <button type="button" class="btn" id="btnPrintSheet">列印工作紙</button>
+            <button type="button" class="btn" id="btnPrintSheet">列印 A4</button>
             <button type="button" class="btn btn-soft" id="btnQuickMistakes">重做錯題</button>
             <button type="button" class="btn btn-primary" id="btnStart">開始作答</button>
           </div>
@@ -629,7 +634,7 @@
           </div>
           <div class="pill-row">
             <span class="timer-pill hidden" id="timerBadge">00:00</span>
-            <button type="button" class="kid-hint-btn" id="btnHint">💡 提示一步</button>
+            <button type="button" class="kid-hint-btn" id="btnHint">提示</button>
             <button type="button" class="link-btn" id="btnReadPrompt">朗讀題目</button>
             <button type="button" class="btn" style="padding:5px 12px;font-size:0.84rem;" id="btnExitQuiz">返回</button>
           </div>
@@ -671,7 +676,7 @@
     <section id="tab-mistakes" class="hidden">
       <div class="card">
         <div class="sec-head" style="margin-top:0;">
-          <span class="sec-title">錯題本（連續答對 2 次自動移出）</span>
+          <span class="sec-title">錯題本（連對 2 次自動移出）</span>
           <div class="action-btns">
             <button type="button" class="btn btn-primary" style="padding:6px 14px;font-size:0.86rem;" id="btnPracticeMistakes">練習全部錯題</button>
             <button type="button" class="btn" style="padding:6px 12px;font-size:0.86rem;" id="btnClearMistakes">清空錯題本</button>
@@ -1011,7 +1016,9 @@
       document.getElementById('levelSelect').addEventListener('change', updatePoolMeta);
       document.getElementById('btnExToggle').addEventListener('click', () => {
         includeEx = !includeEx;
-        document.getElementById('btnExToggle').classList.toggle('active', includeEx);
+        const exBtn = document.getElementById('btnExToggle');
+        exBtn.classList.toggle('active', includeEx);
+        exBtn.textContent = includeEx ? '✓ 已含 EX 延伸' : '＋ 包含 EX 延伸';
         renderUnitGrid();
       });
       document.getElementById('btnGenToggle').addEventListener('click', () => {
@@ -1171,7 +1178,7 @@
             hBox.classList.remove('hidden');
             window.KidUX.Sound.gentleHint();
           }
-          btnHintEl.textContent = sessionHintStep === 1 ? '🧩 進階思路' : '✓ 已看提示';
+          btnHintEl.textContent = sessionHintStep === 1 ? '進階提示' : '已看提示';
           if (sessionHintStep >= 2) btnHintEl.disabled = true;
         });
       }
@@ -1196,7 +1203,7 @@
 
         const hBox = document.getElementById('qHintBox');
         if (hBox) { hBox.classList.add('hidden'); hBox.innerHTML = ''; }
-        if (btnHintEl) { btnHintEl.disabled = false; btnHintEl.textContent = '💡 提示一步'; }
+        if (btnHintEl) { btnHintEl.disabled = false; btnHintEl.textContent = '提示'; }
 
         const m = state.mistakes[q.id];
         document.getElementById('qStreakMeta').textContent = m ? `錯題複習中（連對 ${m.streak || 0} / 2）` : '';

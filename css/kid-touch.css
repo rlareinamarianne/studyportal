@@ -139,6 +139,14 @@ button,
   border: 1px solid var(--border, #d8dfe6);
   border-radius: 14px;
 }
+.topbar .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.topbar .tab-btn .badge-count {
+  margin-left: 0 !important;
+}
 .home-back-btn {
   display: inline-flex;
   align-items: center;

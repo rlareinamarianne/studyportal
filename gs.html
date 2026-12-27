@@ -910,7 +910,7 @@
           <div class="select-group" id="curriculumBar">
             <select id="selGrade" aria-label="選擇年級"></select>
             <select id="selTerm" aria-label="選擇學期"></select>
-            <select id="selPeriod" aria-label="選擇段別"></select>
+            <select id="selPeriod" aria-label="選擇學段"></select>
           </div>
           <button type="button" class="ex-toggle-btn" id="btnToggleEx" aria-pressed="false">
             <span id="exToggleIcon">＋</span>
@@ -962,9 +962,9 @@
             <span class="muted">難度</span>
             <select id="selDifficulty">
               <option value="ALL">全部</option>
-              <option value="L1">L1 基礎</option>
-              <option value="L2">L2 應用</option>
-              <option value="L3">L3 進階</option>
+              <option value="L1">基礎</option>
+              <option value="L2">適中</option>
+              <option value="L3">挑戰</option>
             </select>
           </label>
           <label class="inline-flex">
@@ -1040,6 +1040,9 @@
             <button class="seg-btn" data-mf="core">校內核心</button>
             <button class="seg-btn" data-mf="ext">EX 延伸</button>
           </div>
+          <select id="mistakeUnitFilter" class="reason-select" aria-label="按單元篩選">
+            <option value="all">全部單元</option>
+          </select>
           <select id="mistakeReasonFilter" class="reason-select" aria-label="按錯因篩選">
             <option value="all">全部錯因</option>
             <option value="careless">粗心看錯</option>
@@ -1420,6 +1423,7 @@
       mode: 'adaptive',
       selectedTypes: new Set(['FB', 'OF', 'CL', 'MS', 'MC', 'OR', 'TF', 'TF_FIX', 'DG', 'IJ', 'IO', 'SA']),
       mistakeFilter: 'all',
+      mistakeUnitFilter: 'all',
       mistakeReasonFilter: 'all',
       singleMode: true,
       currentIdx: 0,
@@ -2122,7 +2126,7 @@
           ? `<div class="kid-hint-box">${escapeHtml(window.KidUX.getProgressiveHint(q, item.hintStep, 'zh'))}</div>`
           : '';
         const hintBtnHtml = !submitted
-          ? `<button type="button" class="kid-hint-btn" data-hint-q="${escapeHtml(q.id)}" ${item.hintStep >= 2 ? 'disabled' : ''}>${item.hintStep === 0 ? '💡 提示一步' : (item.hintStep === 1 ? '🧩 進階思路' : '✓ 已看提示')}</button>`
+          ? `<button type="button" class="kid-hint-btn" data-hint-q="${escapeHtml(q.id)}" ${item.hintStep >= 2 ? 'disabled' : ''}>${item.hintStep === 0 ? '提示' : (item.hintStep === 1 ? '進階提示' : '已看提示')}</button>`
           : '';
 
         const speakPayload = q.prompt.replace(/\{\{([^}]+)\}\}/g, '空格');
@@ -2476,6 +2480,12 @@
     // ==================== Mistakes View ====================
     function renderMistakesView() {
       const container = document.getElementById('mistakeList');
+      const unitFilterEl = document.getElementById('mistakeUnitFilter');
+      if (unitFilterEl) {
+        unitFilterEl.innerHTML = `<option value="all" ${ui.mistakeUnitFilter === 'all' ? 'selected' : ''}>全部單元</option>` +
+          CORE_META.coreUnits.map(u => `<option value="${escapeHtml(u.id)}" ${ui.mistakeUnitFilter === u.id ? 'selected' : ''}>${escapeHtml(u.title)}</option>`).join('') +
+          `<option value="EX" ${ui.mistakeUnitFilter === 'EX' ? 'selected' : ''}>EX 延伸</option>`;
+      }
       if (window.KidUX && window.StudyLearning) {
         window.KidUX.renderMistakeClustersBox(document.getElementById('gsClusterSlot'), {
           subject: 'gs',
@@ -2491,6 +2501,8 @@
         const m = store.mistakes[id];
         if (ui.mistakeFilter === 'core' && q.scope !== 'core') return false;
         if (ui.mistakeFilter === 'ext' && q.scope !== 'ext') return false;
+        if (ui.mistakeUnitFilter === 'EX' && q.scope !== 'ext') return false;
+        if (ui.mistakeUnitFilter !== 'all' && ui.mistakeUnitFilter !== 'EX' && q.unit !== ui.mistakeUnitFilter) return false;
         if (ui.mistakeReasonFilter !== 'all' && (m.reason || '') !== ui.mistakeReasonFilter) return false;
         return true;
       });
@@ -2884,6 +2896,14 @@
       renderMistakesView();
     });
 
+    const unitFilterEl = document.getElementById('mistakeUnitFilter');
+    if (unitFilterEl) {
+      unitFilterEl.addEventListener('change', e => {
+        ui.mistakeUnitFilter = e.target.value;
+        renderMistakesView();
+      });
+    }
+
     const reasonFilterEl = document.getElementById('mistakeReasonFilter');
     if (reasonFilterEl) {
       reasonFilterEl.addEventListener('change', e => {
@@ -2921,6 +2941,8 @@
         const m = store.mistakes[id];
         if (ui.mistakeFilter === 'core' && q.scope !== 'core') return false;
         if (ui.mistakeFilter === 'ext' && q.scope !== 'ext') return false;
+        if (ui.mistakeUnitFilter === 'EX' && q.scope !== 'ext') return false;
+        if (ui.mistakeUnitFilter !== 'all' && ui.mistakeUnitFilter !== 'EX' && q.unit !== ui.mistakeUnitFilter) return false;
         if (ui.mistakeReasonFilter !== 'all' && (m.reason || '') !== ui.mistakeReasonFilter) return false;
         return true;
       });

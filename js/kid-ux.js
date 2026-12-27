@@ -220,7 +220,7 @@
       brand.prepend(backBtn);
     }
 
-    const nav = document.querySelector('.topbar .nav-tabs');
+    const nav = document.querySelector('.topbar .nav-tabs, .topbar .tabs');
     if (nav && !nav.querySelector('.sound-toggle-btn')) {
       const soundBtn = document.createElement('button');
       soundBtn.type = 'button';
@@ -336,6 +336,14 @@
     return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
 
+  function formatDiffLabel(code, lang) {
+    const isEn = lang === 'en';
+    const map = isEn
+      ? { L1: 'Basic', L2: 'Standard', L3: 'Challenge', 'L1–L2': 'Basic–Standard', 'L1–L3': 'Basic–Challenge', 'L2–L3': 'Standard–Challenge' }
+      : { L1: '基礎', L2: '適中', L3: '挑戰', 'L1–L2': '基礎–適中', 'L1–L3': '基礎–挑戰', 'L2–L3': '適中–挑戰' };
+    return map[code] || String(code || '');
+  }
+
   /** 渲染精簡學習路徑推薦條（僅呈現最優先 1–2 條、單行簡短理由） */
   function renderLearningPathBox(container, opts) {
     if (!container || !global.StudyLearning) return null;
@@ -362,7 +370,7 @@
         `<div class="kid-path-info">` +
         `<div class="kid-path-meta"><span>${escHtml(cleanBadge(rec.badge))}</span>` +
         (rec.unitCode ? `<span>· ${escHtml(rec.unitCode)}</span>` : '') +
-        `<span>· ${escHtml(rec.targetDifficulty)}</span></div>` +
+        `<span>· ${escHtml(formatDiffLabel(rec.targetDifficulty, lang))}</span></div>` +
         `<div class="kid-path-reason">${escHtml(safeText(rec.reason))}</div>` +
         `</div>` +
         `<button type="button" class="kid-path-go" data-rec-idx="${idx}">${escHtml(btnText)}</button>` +
@@ -385,7 +393,7 @@
   function renderMistakeClustersBox(container, opts) {
     if (!container || !global.StudyLearning) return null;
     const lang = opts && opts.lang === 'en' ? 'en' : 'zh';
-    const cat = global.StudyLearning.categorizeMistakes(opts.mistakeEntries || [], opts.subject);
+    const cat = global.StudyLearning.categorizeMistakes(opts.mistakeEntries || [], opts.subject, undefined, lang);
     if (!cat.clusters.length) {
       container.innerHTML = '';
       return cat;
@@ -400,11 +408,14 @@
       `<div class="kid-kp-clusters-head">${escHtml(head)}</div>` +
       `<div class="kid-kp-grid">` +
       cat.clusters.slice(0, 6).map((cl, idx) => {
-        const diffSummary = ['L1', 'L2', 'L3'].filter(d => cl.diffs[d] > 0).map(d => `${d}:${cl.diffs[d]}`).join(' ');
+        const diffSummary = ['L1', 'L2', 'L3']
+          .filter(d => cl.diffs[d] > 0)
+          .map(d => `${formatDiffLabel(d, lang)} ${cl.diffs[d]}`)
+          .join(' · ');
         return `<div class="kid-kp-card">` +
-          `<div class="kid-kp-top"><span>${escHtml(cl.knowledgePoint)}</span><span class="kid-kp-pill">${cl.count} 題</span></div>` +
+          `<div class="kid-kp-top"><span>${escHtml(cl.knowledgePoint)}</span><span class="kid-kp-pill">${cl.count}${lang === 'en' ? ' Qs' : ' 題'}</span></div>` +
           `<div class="kid-kp-tags">` +
-          (cl.dueCount > 0 ? `<span class="kid-kp-pill due">到期 ${cl.dueCount}</span>` : '') +
+          (cl.dueCount > 0 ? `<span class="kid-kp-pill due">${lang === 'en' ? 'Due ' : '到期 '}${cl.dueCount}</span>` : '') +
           (diffSummary ? `<span class="kid-kp-pill">${escHtml(diffSummary)}</span>` : '') +
           `</div>` +
           `<div class="kid-kp-advice">${escHtml(safeText(cl.practiceAdvice))}</div>` +

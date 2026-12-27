@@ -438,11 +438,15 @@
       <section class="card" id="setupCard">
         <div class="setup-bar">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <select id="termSelect" aria-label="選擇學期">
-              <option value="S1">第一學期</option>
-              <option value="S2" disabled>第二學期（即將推出）</option>
+            <select id="gradeSelect" aria-label="選擇年級">
+              <option value="P5" selected>五年級</option>
+              <option value="P6" disabled>六年級（待擴充）</option>
             </select>
-            <select id="periodSelect" aria-label="選擇時段">
+            <select id="termSelect" aria-label="選擇學期">
+              <option value="S1">上學期</option>
+              <option value="S2" disabled>下學期（待擴充）</option>
+            </select>
+            <select id="periodSelect" aria-label="選擇學段">
               <option value="all">全部</option>
               <option value="1">第一段</option>
               <option value="2">第二段</option>
@@ -585,7 +589,7 @@
     <section class="card hidden" id="tab-mistakes">
       <div class="stage-top">
         <div>
-          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">錯題本（連續默對 2/2 自動清除）</h2>
+          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">錯題本（連對 2 次自動移出）</h2>
           <span class="meta-strip">記錄每個錯詞的攻克進度（0/2、1/2）。</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">

@@ -452,6 +452,10 @@
         <div id="engPathSlot"></div>
         <div class="setup-bar">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="gradeSelect" aria-label="Select Grade">
+              <option value="P5" selected>Primary 5</option>
+              <option value="P6" disabled>Primary 6 (Coming Soon)</option>
+            </select>
             <select id="termSelect" aria-label="Select Term">
               <option value="S1">1st Term</option>
               <option value="S2" disabled>2nd Term (Coming Soon)</option>
@@ -485,15 +489,23 @@
         <div class="unit-grid" id="unitGrid"></div>
 
         <div class="options-row">
-          <span>Questions</span>
-          <div class="seg-group" id="countGroup">
-            <button class="seg-btn" data-count="5" type="button">5 Qs</button>
-            <button class="seg-btn active" data-count="10" type="button">10 Qs</button>
-            <button class="seg-btn" data-count="15" type="button">15 Qs</button>
-          </div>
+          <label for="levelSelect">Level</label>
+          <select id="levelSelect" aria-label="Select Level">
+            <option value="all">All Levels</option>
+            <option value="L1">Basic</option>
+            <option value="L2">Standard</option>
+            <option value="L3">Challenge</option>
+          </select>
+
+          <label for="countSelect">Questions</label>
+          <select id="countSelect" aria-label="Select Question Count">
+            <option value="5">5 Qs</option>
+            <option value="10" selected>10 Qs</option>
+            <option value="15">15 Qs</option>
+          </select>
 
           <label for="typeSelect">Type</label>
-          <select id="typeSelect">
+          <select id="typeSelect" aria-label="Select Question Type">
             <option value="all">All Types</option>
             <option value="mc">Multiple Choice / Phonics</option>
             <option value="fb">Fill in the Blanks</option>
@@ -501,14 +513,6 @@
             <option value="rw">Reorder Words</option>
             <option value="rd">Reading Comprehension</option>
             <option value="ls">Listening (EX)</option>
-          </select>
-
-          <label for="levelSelect">Level</label>
-          <select id="levelSelect">
-            <option value="all">All Levels</option>
-            <option value="L1">L1 Basic</option>
-            <option value="L2">L2 Standard</option>
-            <option value="L3">L3 Challenge</option>
           </select>
 
           <label class="check-inline"><input type="checkbox" id="timerCheck" checked /> Timer</label>
@@ -576,7 +580,7 @@
 
             <div class="quiz-actions">
               <button class="btn" id="checkBtn" type="button">Submit</button>
-              <button class="kid-hint-btn" id="hintBtn" type="button">💡 Hint</button>
+              <button class="kid-hint-btn" id="hintBtn" type="button">Hint</button>
               <button class="btn btn-sm hidden" id="togglePadBtn" type="button">⌨ Pad</button>
               <button class="btn btn-primary hidden" id="nextBtn" type="button">Next</button>
             </div>
@@ -601,7 +605,7 @@
     <section class="card hidden" id="view-mistakes">
       <div class="setup-bar" style="margin-bottom:10px;">
         <div>
-          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">Mistakes Bank (2 consecutive corrects to clear)</h2>
+          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">Mistakes (2 correct in a row to clear)</h2>
           <span style="font-size:0.84rem;color:var(--muted);">Tracks mastery streak for each question (0/2, 1/2).</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1033,9 +1037,7 @@
         $('unseenCheck').checked = !!state.prioritizeUnseen;
         $('exToggleBtn').classList.toggle('active', !!state.includeEx);
         $('exToggleBtn').textContent = state.includeEx ? '✓ EX Included' : '+ Include EX';
-        document.querySelectorAll('#countGroup .seg-btn').forEach(b => {
-          b.classList.toggle('active', Number(b.dataset.count) === Number(state.count));
-        });
+        if ($('countSelect')) $('countSelect').value = String(state.count || 10);
 
         const grid = $('unitGrid');
         grid.innerHTML = '';
@@ -1091,9 +1093,7 @@
       $('timerCheck').addEventListener('change', (e) => { state.useTimer = e.target.checked; saveState(); });
       $('unseenCheck').addEventListener('change', (e) => { state.prioritizeUnseen = e.target.checked; saveState(); });
       $('exToggleBtn').addEventListener('click', () => { state.includeEx = !state.includeEx; saveState(); renderSetup(); });
-      document.querySelectorAll('#countGroup .seg-btn').forEach(b => {
-        b.addEventListener('click', () => { state.count = Number(b.dataset.count); saveState(); renderSetup(); });
-      });
+      if ($('countSelect')) $('countSelect').addEventListener('change', (e) => { state.count = Number(e.target.value) || 10; saveState(); renderSetup(); });
       $('selectAllBtn').addEventListener('click', () => {
         state.selectedUnits = UNITS.filter(u => state.period === 'all' || String(u.period) === state.period).map(u => u.id);
         saveState(); renderSetup();
@@ -1221,7 +1221,7 @@
         const hBox = $('hintBox');
         if (hBox) { hBox.classList.add('hidden'); hBox.textContent = ''; }
         const hBtn = $('hintBtn');
-        if (hBtn) { hBtn.disabled = false; hBtn.textContent = '💡 Hint'; }
+        if (hBtn) { hBtn.disabled = false; hBtn.textContent = 'Hint'; }
 
         $('qCounter').textContent = `${quiz.idx + 1} / ${quiz.items.length}`;
         $('qUnitTag').textContent = q.unit;
@@ -1612,7 +1612,7 @@
             hBox.classList.remove('hidden');
             window.KidUX.Sound.gentleHint();
           }
-          hintBtnEl.textContent = quiz.hintStep === 1 ? '🧩 More Clue' : '✓ Hint Shown';
+          hintBtnEl.textContent = quiz.hintStep === 1 ? 'More Hint' : 'Hint Shown';
           if (quiz.hintStep >= 2) hintBtnEl.disabled = true;
         });
       }

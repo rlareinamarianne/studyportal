@@ -930,11 +930,15 @@
       <div class="card" style="padding:18px 20px;">
         <div class="setup-bar">
           <div class="select-group">
+            <select id="selGrade" class="gs-select" aria-label="選擇年級">
+              <option value="P5" selected>五年級</option>
+              <option value="P6" disabled>六年級（待擴充）</option>
+            </select>
             <select id="selTerm" class="gs-select" aria-label="選擇學期">
               <option value="S1">上學期</option>
               <option value="S2" disabled>下學期（待擴充）</option>
             </select>
-            <select id="selPeriod" class="gs-select" aria-label="選擇段別">
+            <select id="selPeriod" class="gs-select" aria-label="選擇學段">
               <option value="all">全部</option>
               <option value="1">第一段</option>
               <option value="2">第二段</option>
@@ -985,9 +989,9 @@
           <label class="inline-ctrl-item">難度
             <select id="selDiff" class="gs-select" aria-label="選擇難度">
               <option value="all">全部</option>
-              <option value="L1">L1 基礎</option>
-              <option value="L2">L2 進階</option>
-              <option value="L3">L3 挑戰</option>
+              <option value="L1">基礎</option>
+              <option value="L2">適中</option>
+              <option value="L3">挑戰</option>
             </select>
           </label>
           <label class="inline-ctrl-item">題數
@@ -1024,7 +1028,7 @@
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
               <button type="button" class="tool-btn" id="scratchToggleBtn">✏️ 草稿紙</button>
               <button type="button" class="tool-btn" id="formulaBtn">📘 公式錦囊</button>
-              <button type="button" class="kid-hint-btn" id="hintBtn">💡 提示一步</button>
+              <button type="button" class="kid-hint-btn" id="hintBtn">提示</button>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
               <span class="timer-badge" id="timerBadge">00:00</span>
@@ -1086,7 +1090,7 @@
     <section id="view-mistakes" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <h2 style="margin:0; font-size:17px;">我的錯題本（連對 2 次自動移出）</h2>
+          <h2 style="margin:0; font-size:17px;">錯題本（連對 2 次自動移出）</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-primary" id="practiceMistakesBtn">重練全部錯題</button>
             <button type="button" class="btn-danger" id="clearMistakesBtn">清空錯題本</button>
@@ -1627,7 +1631,7 @@
       const hintBox = document.getElementById('qHintBox');
       if (hintBox) { hintBox.classList.add('hidden'); hintBox.innerHTML = ''; }
       const hintBtn = document.getElementById('hintBtn');
-      if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = '💡 提示一步'; }
+      if (hintBtn) { hintBtn.disabled = false; hintBtn.textContent = '提示'; }
 
       const promptEl = document.getElementById('qPrompt');
       const extraEl = document.getElementById('qExtraArea');
@@ -2140,7 +2144,7 @@
           hintBox.classList.remove('hidden');
           window.KidUX.Sound.gentleHint();
         }
-        hintBtnEl.textContent = qz.hintStep === 1 ? '🧩 進階思路' : '✓ 已看提示';
+        hintBtnEl.textContent = qz.hintStep === 1 ? '進階提示' : '已看提示';
         if (qz.hintStep >= 2) hintBtnEl.disabled = true;
       });
     }

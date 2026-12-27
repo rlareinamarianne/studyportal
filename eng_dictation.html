@@ -446,6 +446,10 @@
       <section class="card" id="setupCard">
         <div class="setup-bar">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="gradeSelect" aria-label="Select Grade">
+              <option value="P5" selected>Primary 5</option>
+              <option value="P6" disabled>Primary 6 (Coming Soon)</option>
+            </select>
             <select id="termSelect" aria-label="Select Term">
               <option value="S1">1st Term</option>
               <option value="S2" disabled>2nd Term (Coming Soon)</option>
@@ -599,7 +603,7 @@
     <section class="card hidden" id="view-mistakes">
       <div class="setup-bar" style="margin-bottom:10px;">
         <div>
-          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">Mistakes Bank (2 consecutive corrects to clear)</h2>
+          <h2 style="margin:0;font-size:1.1rem;color:var(--primary-dark);">Mistakes (2 correct in a row to clear)</h2>
           <span class="meta-strip">Tracks mastery streak for each item (0/2, 1/2).</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
