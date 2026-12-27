@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-platform-v13';
+const CACHE_NAME = 'study-platform-v14';
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   "./eng.html",
   "./gs.html",
   "./math.html",
+  "./putonghua.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -43,7 +44,9 @@ const CORE_ASSETS = [
   "./data/math.js",
   "./data/math_ex_hk.js",
   "./data/math_ex_pep.js",
-  "./data/math_gen.js"
+  "./data/math_gen.js",
+  "./data/pth_oral.js",
+  "./data/pth_written.js"
 ];
 
 self.addEventListener('install', (event) => {
@@ -68,6 +71,25 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+
+  // 普通話本機音檔採按需快取（避免初次安裝預載 3.8MB；range 請求交由瀏覽器原生串流）
+  if (url.pathname.includes('/audio/') && /\.mp3$/i.test(url.pathname)) {
+    if (event.request.headers.get('range')) return;
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) return cached;
+          return fetch(event.request).then((response) => {
+            if (response && response.status === 200) {
+              cache.put(event.request, response.clone());
+            }
+            return response;
+          });
+        })
+      )
+    );
+    return;
+  }
 
   // 靜態資源與題庫資料採 Stale-While-Revalidate（秒開＋背景靜默更新）
   if (

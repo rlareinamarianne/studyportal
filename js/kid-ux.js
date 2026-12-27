@@ -220,7 +220,7 @@
       brand.prepend(backBtn);
     }
 
-    const nav = document.querySelector('.topbar .nav-tabs, .topbar .tabs');
+    const nav = document.querySelector('.topbar .nav-tabs, .topbar .tabs, .topbar .topbar-controls');
     if (nav && !nav.querySelector('.sound-toggle-btn')) {
       const soundBtn = document.createElement('button');
       soundBtn.type = 'button';
