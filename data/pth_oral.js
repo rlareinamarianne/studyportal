@@ -1,7 +1,7 @@
 // 普通話溫習 — 口試資料（8 項：3 個官方 MP3＋5 個自備 audio/*.mp3）
 window.PTH_ORAL_ITEMS = [
         {
-          id: 'o4_vocab', unit: 'U4', unitLabel: '第 4 課', period: 'ALL', kind: 'reading',
+          id: 'o4_vocab', unit: 'U4', unitLabel: '第 4 課', period: 'P2', kind: 'reading',
           badge: '詞語 · p.24',
           title: '第 4 課《燒烤樂》詞語（8 個）',
           audioLabel: '官方錄音',
@@ -17,7 +17,7 @@ window.PTH_ORAL_ITEMS = [
         {
           id: 'o4_rhyme',
           localAudio: 'audio/o4_rhyme.mp3',
-          audioLabel: '標準跟讀', unit: 'U4', unitLabel: '第 4 課', period: 'ALL', kind: 'reading',
+          audioLabel: '標準跟讀', unit: 'U4', unitLabel: '第 4 課', period: 'P2', kind: 'reading',
           badge: '讀準韻母 · p.25',
           title: '第 4 課 二、讀一讀詞語，讀準韻母 ian、üan 和 iang（6 組）',
           fullText: '燕子，院子。嚴肅，元素。前程，全程。牽手，槍手。簡化，講話。錢幣，牆壁。',
@@ -32,7 +32,7 @@ window.PTH_ORAL_ITEMS = [
           note: '前三組對比 ian／üan（撮口圓唇）；後三組對比 ian／iang（前鼻音 vs 後鼻音）。'
         },
         {
-          id: 'o5_vocab', unit: 'U5', unitLabel: '第 5 課', period: 'ALL', kind: 'reading',
+          id: 'o5_vocab', unit: 'U5', unitLabel: '第 5 課', period: 'P2', kind: 'reading',
           badge: '詞語 · p.30',
           title: '第 5 課《幫忙做菜》詞語（6 個）',
           audioLabel: '官方錄音',
@@ -47,7 +47,7 @@ window.PTH_ORAL_ITEMS = [
         {
           id: 'o5_initials',
           localAudio: 'audio/o5_initials.mp3',
-          audioLabel: '標準跟讀', unit: 'U5', unitLabel: '第 5 課', period: 'ALL', kind: 'reading',
+          audioLabel: '標準跟讀', unit: 'U5', unitLabel: '第 5 課', period: 'P2', kind: 'reading',
           badge: '讀一讀例字 · p.31',
           title: '第 5 課 二、讀一讀例字（j q x ／ zh ch sh ／ z c s，6 組 18 字）',
           fullText: '幾、起、洗。寄、氣、細。指、尺、史。智、翅、市。紫、此、死。字、次、四。',
@@ -59,7 +59,7 @@ window.PTH_ORAL_ITEMS = [
           note: 'j q x：舌尖下垂；zh ch sh：舌尖翹起；z c s：舌頭放平。左欄為第三聲，右欄為第四聲。'
         },
         {
-          id: 'o7_vocab', unit: 'U7', unitLabel: '第 7 課', period: 'ALL', kind: 'reading',
+          id: 'o7_vocab', unit: 'U7', unitLabel: '第 7 課', period: 'P2', kind: 'reading',
           badge: '詞語 · p.46',
           title: '第 7 課《遊澳門》詞語（7 個）',
           audioLabel: '官方錄音',
@@ -76,7 +76,7 @@ window.PTH_ORAL_ITEMS = [
         {
           id: 'o7_single',
           localAudio: 'audio/o7_single.mp3',
-          audioLabel: '標準跟讀', unit: 'U7', unitLabel: '第 7 課', period: 'ALL', kind: 'reading',
+          audioLabel: '標準跟讀', unit: 'U7', unitLabel: '第 7 課', period: 'P2', kind: 'reading',
           badge: '學詞語 · p.47 一',
           title: '第 7 課 一、雙字近義詞單用（各取一字，6 組）',
           fullText: '溶化，化。酸軟，酸。理睬，理。兇惡，兇。肥胖，胖。量度，量。',
@@ -93,7 +93,7 @@ window.PTH_ORAL_ITEMS = [
         {
           id: 'o7_talk_full',
           localAudio: 'audio/o7_talk_full.mp3',
-          audioLabel: '標準跟讀', unit: 'U7', unitLabel: '第 7 課', period: 'ALL', kind: 'dialogue',
+          audioLabel: '標準跟讀', unit: 'U7', unitLabel: '第 7 課', period: 'P2', kind: 'dialogue',
           badge: '開口說 · p.49–50',
           title: '第 7 課 p.49–50 開口說全部（攝影用語、兩組情境對話及澳門景點）',
           fullText: '橫着拍、豎着拍、全身、半身、把……全拍下來、往裏靠、往前跨兩步、後退一步、做鬼臉、別駝背、擺V字手勢、把眼鏡摘了、托一托。請問可以幫我拍一張照片兒嗎？可以。請橫着拍，人要全身的。教堂要整座拍下來。一、二、三！你看拍得怎麼樣？照得真好，謝謝你！眨眼了，麻煩你再照一張。不客氣。沒問題！爸爸，咱們以這座塔為背景，來張自拍吧！好。拍不到你，你往裏靠。咱們一起做鬼臉吧！好，一、二、三，笑一個！這張拍虛了。嗯，刪掉，再照一張。大三巴牌坊、媽閣廟、東望洋燈塔、龍環葡韻住宅式博物館。',
@@ -150,7 +150,7 @@ window.PTH_ORAL_ITEMS = [
         {
           id: 'oex_jinlvyi',
           localAudio: 'audio/oex_jinlvyi.mp3',
-          audioLabel: '標準跟讀', unit: 'EX', unitLabel: '課外詩詞', period: 'ALL', kind: 'reading',
+          audioLabel: '標準跟讀', unit: 'EX', unitLabel: '課外詩詞', period: 'P2', kind: 'reading',
           badge: '課外朗讀',
           title: '《金縷衣》佚名',
           fullText: '金縷衣，佚名。勸君莫惜金縷衣，勸君惜取少年時！花開堪折直須折，莫待無花空折枝。',
