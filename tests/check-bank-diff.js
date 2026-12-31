@@ -63,8 +63,46 @@ const dEng = gov.validateDictationBank(dictW.DICTATION_LESSONS, 'eng_dictation')
 totalErrors += dChi.errorCount + dEng.errorCount;
 console.log(`[DICTATION] chi=${dChi.total}(ok=${dChi.ok}), eng=${dEng.total}(ok=${dEng.ok})`);
 
+// 普通話筆試與口試題庫結構驗證
+const pthW = load(['pth_written.js', 'pth_oral.js']);
+const pthUnits = new Map((pthW.PTH_UNITS || []).map(u => [u.id, u]));
+const pthWritten = pthW.PTH_WRITTEN_BANK || [];
+const pthOral = pthW.PTH_ORAL_ITEMS || [];
+const pthErrors = [];
+const pthIds = new Set();
+const pthStems = new Set();
+for (const q of pthWritten) {
+  if (!q.id || pthIds.has(q.id)) pthErrors.push(`${q.id || '(no-id)'}: 重複或缺少 ID`);
+  pthIds.add(q.id);
+  if (!q.stem || !String(q.stem).trim()) pthErrors.push(`${q.id}: 缺少題幹`);
+  if (pthStems.has(q.stem)) pthErrors.push(`${q.id}: 重複題幹`);
+  pthStems.add(q.stem);
+  const u = pthUnits.get(q.unit);
+  if (!u) pthErrors.push(`${q.id}: 未知單元 ${q.unit}`);
+  else if (u.period !== q.period) pthErrors.push(`${q.id}: period(${q.period}) 與單元 ${q.unit}(${u.period}) 不一致`);
+  if (!q.explain || !String(q.explain).trim()) pthErrors.push(`${q.id}: 缺少解析`);
+  if (q.type === 'match') {
+    if (!Array.isArray(q.pairs) || q.pairs.length < 2) pthErrors.push(`${q.id}: 配對題 pairs 異常`);
+    else if (new Set(q.pairs.map(p => p.left)).size !== q.pairs.length) pthErrors.push(`${q.id}: 配對題左欄有重複鍵`);
+  } else {
+    if (!Array.isArray(q.options) || q.options.length < 2 || typeof q.answer !== 'number' || q.answer < 0 || q.answer >= q.options.length) {
+      pthErrors.push(`${q.id}: 選擇題 options 或 answer 索引無效`);
+    }
+  }
+}
+const pthOralIds = new Set();
+for (const o of pthOral) {
+  if (!o.id || pthOralIds.has(o.id)) pthErrors.push(`${o.id || '(no-id)'}: 口試 ID 重複或缺失`);
+  pthOralIds.add(o.id);
+  if (!['P1', 'P2', 'ALL'].includes(o.period)) pthErrors.push(`${o.id}: 無效口試 period ${o.period}`);
+  if (o.localAudio && !fs.existsSync(path.join(ROOT, o.localAudio))) pthErrors.push(`${o.id}: 缺少本機音檔 ${o.localAudio}`);
+}
+totalErrors += pthErrors.length;
+console.log(`[PTH] written=${pthWritten.length} | oral=${pthOral.length} | errors=${pthErrors.length}`);
+if (pthErrors.length) pthErrors.slice(0, 10).forEach(e => console.error('  [ERROR]', e));
+
 if (totalErrors > 0 || totalUnmarkedDups > 0) {
   console.error(`\n[FAILED] 題庫變更檢查未通過：errors=${totalErrors}, unmarkedDups=${totalUnmarkedDups}`);
   process.exit(1);
 }
-console.log('\n[PASS] 全部題庫（1,663 靜態題＋7 默書課次）結構、唯一性、解析、內容安全與超綱標記檢查通過！');
+console.log('\n[PASS] 全部題庫（1,775 靜態題＋8 項口試＋7 默書課次）結構、唯一性、解析、內容安全與超綱標記檢查通過！');

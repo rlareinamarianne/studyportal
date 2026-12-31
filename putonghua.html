@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
   <title>普通話溫習</title>
   <link rel="stylesheet" href="css/kid-touch.css" />
   <style>
@@ -1270,6 +1271,7 @@
 
       // Utility helpers
       const $ = id => document.getElementById(id);
+      const escapeHtml = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
       function showToast(msg) {
         const el = $('toast');
@@ -1498,6 +1500,7 @@
 
       function switchTab(tab) {
         stopSpeech();
+        document.querySelectorAll('#oralList audio').forEach(a => { try { a.pause(); } catch (e) {} });
         activeTab = tab;
         document.querySelectorAll('.tab-btn').forEach(btn => {
           const isActive = btn.dataset.tab === tab;
@@ -1507,6 +1510,11 @@
         $('tab-written').classList.toggle('hidden', tab !== 'written');
         $('tab-oral').classList.toggle('hidden', tab !== 'oral');
         $('tab-mistakes').classList.toggle('hidden', tab !== 'mistakes');
+        if (tab === 'written' && session && session.remainingSec > 0 && !$('quizActiveCard').classList.contains('hidden')) {
+          startQuizTimer();
+        } else {
+          stopTimer();
+        }
         if (tab === 'oral') renderOral();
         if (tab === 'mistakes') renderMistakes();
       }
@@ -1519,6 +1527,21 @@
           [a[i], a[j]] = [a[j], a[i]];
         }
         return a;
+      }
+
+      function startQuizTimer() {
+        stopTimer();
+        if (!session || session.remainingSec <= 0) return;
+        timerHandle = setInterval(() => {
+          if (!session || activeTab !== 'written') { stopTimer(); return; }
+          session.remainingSec -= 1;
+          renderTimer();
+          if (session.remainingSec <= 0) {
+            stopTimer();
+            showToast('作答時間已到');
+            finishQuiz();
+          }
+        }, 1000);
       }
 
       function startQuizWithQuestions(list, label) {
@@ -1541,15 +1564,7 @@
         if (session.remainingSec > 0) {
           $('quizTimer').classList.remove('hidden');
           renderTimer();
-          timerHandle = setInterval(() => {
-            session.remainingSec -= 1;
-            renderTimer();
-            if (session.remainingSec <= 0) {
-              stopTimer();
-              showToast('作答時間已到');
-              finishQuiz();
-            }
-          }, 1000);
+          startQuizTimer();
         } else {
           $('quizTimer').classList.add('hidden');
         }
@@ -1609,9 +1624,9 @@
 
         const unitObj = UNITS.find(u => u.id === q.unit);
         $('qBadges').innerHTML = `
-          <span class="badge">${unitObj ? unitObj.name.split(' · ')[0] : q.unit}</span>
-          <span class="badge lv">${typeLabel(q.type)}</span>
-          <span class="badge lv">${q.level}</span>
+          <span class="badge">${escapeHtml(unitObj ? unitObj.name.split(' · ')[0] : q.unit)}</span>
+          <span class="badge lv">${escapeHtml(typeLabel(q.type))}</span>
+          <span class="badge lv">${escapeHtml(q.level)}</span>
           ${q.ex ? '<span class="badge ex">EX 延伸</span>' : ''}
         `;
         $('qStem').textContent = q.stem;
@@ -1628,8 +1643,8 @@
         if (q.type === 'match') {
           matchState = {
             selectedLeft: null,
-            pairs: {},
-            rightOrder: shuffle(q.pairs.map(p => p.right))
+            pairs: {}, // left -> slotId (supports duplicate right-hand values like u6_15/u6_16)
+            rightOrder: shuffle(q.pairs.map((p, i) => ({ slotId: i, text: p.right })))
           };
           renderMatchBody(q);
           $('submitMatchBtn').classList.remove('hidden');
@@ -1637,25 +1652,27 @@
           const grid = document.createElement('div');
           grid.className = 'options-grid';
           const keys = ['A', 'B', 'C', 'D'];
-          q.options.forEach((opt, idx) => {
+          const shuffledOpts = shuffle(q.options.map((text, origIdx) => ({ text, isCorrect: origIdx === q.answer })));
+          const correctPos = shuffledOpts.findIndex(o => o.isCorrect);
+          shuffledOpts.forEach((optObj, idx) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'opt-btn';
-            btn.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${opt}</span>`;
+            btn.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${escapeHtml(optObj.text)}</span>`;
             btn.addEventListener('click', () => {
               if (session.answered) return;
               session.answered = true;
-              const isOk = idx === q.answer;
+              const isOk = idx === correctPos;
               recordAnswer(q, isOk);
               grid.querySelectorAll('.opt-btn').forEach((b, bi) => {
                 b.disabled = true;
-                if (bi === q.answer) b.classList.add('correct');
+                if (bi === correctPos) b.classList.add('correct');
                 else if (bi === idx && !isOk) b.classList.add('wrong');
               });
               $('qFeedback').innerHTML = `
                 <div class="feedback-box ${isOk ? 'ok' : 'err'}">
                   <strong>${isOk ? '回答正確' : '答案有誤，已加入錯題本'}</strong>
-                  <div>${q.explain}</div>
+                  <div>${escapeHtml(q.explain)}</div>
                 </div>
               `;
               $('quizScoreLive').textContent = `目前答對：${session.correct} 題`;
@@ -1668,6 +1685,11 @@
         }
       }
 
+      function getChosenMatchText(slotId) {
+        const hit = matchState.rightOrder.find(r => r.slotId === slotId);
+        return hit ? hit.text : '';
+      }
+
       function renderMatchBody(q, revealResult) {
         const body = $('qBody');
         body.innerHTML = '';
@@ -1676,24 +1698,25 @@
 
         const leftCol = document.createElement('div');
         leftCol.className = 'match-col';
-        leftCol.innerHTML = '<div class="match-col-title">粵語常用詞</div>';
+        leftCol.innerHTML = '<div class="match-col-title">題目</div>';
 
         const rightCol = document.createElement('div');
         rightCol.className = 'match-col';
-        rightCol.innerHTML = '<div class="match-col-title">普通話規範表達</div>';
+        rightCol.innerHTML = '<div class="match-col-title">對應答案</div>';
 
         q.pairs.forEach((p, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'match-item';
-          const chosen = matchState.pairs[p.left];
+          const hasChosen = Object.prototype.hasOwnProperty.call(matchState.pairs, p.left);
+          const chosenText = hasChosen ? getChosenMatchText(matchState.pairs[p.left]) : '';
           if (!revealResult) {
             if (matchState.selectedLeft === p.left) btn.classList.add('active');
-            else if (chosen) btn.classList.add('paired');
+            else if (hasChosen) btn.classList.add('paired');
           } else {
-            btn.classList.add(chosen === p.right ? 'correct' : 'wrong');
+            btn.classList.add(chosenText === p.right ? 'correct' : 'wrong');
           }
-          btn.innerHTML = `<span>${idx + 1}. ${p.left}</span><span style="font-size:12px; color:var(--text-muted);">${chosen ? '→ ' + chosen : '點選'}</span>`;
+          btn.innerHTML = `<span>${idx + 1}. ${escapeHtml(p.left)}</span><span style="font-size:12px; color:var(--text-muted);">${hasChosen ? '→ ' + escapeHtml(chosenText) : '點選'}</span>`;
           btn.addEventListener('click', () => {
             if (session.answered) return;
             matchState.selectedLeft = p.left;
@@ -1702,13 +1725,13 @@
           leftCol.appendChild(btn);
         });
 
-        matchState.rightOrder.forEach(rText => {
+        matchState.rightOrder.forEach(rObj => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'match-item';
-          const usedBy = Object.keys(matchState.pairs).find(k => matchState.pairs[k] === rText);
+          const usedBy = Object.keys(matchState.pairs).find(k => matchState.pairs[k] === rObj.slotId);
           if (usedBy && !revealResult) btn.classList.add('paired');
-          btn.innerHTML = `<span>${rText}</span><span style="font-size:12px; color:var(--text-muted);">${usedBy ? usedBy : ''}</span>`;
+          btn.innerHTML = `<span>${escapeHtml(rObj.text)}</span><span style="font-size:12px; color:var(--text-muted);">${usedBy ? escapeHtml(usedBy) : ''}</span>`;
           btn.addEventListener('click', () => {
             if (session.answered) return;
             if (!matchState.selectedLeft) {
@@ -1716,9 +1739,9 @@
               return;
             }
             Object.keys(matchState.pairs).forEach(k => {
-              if (matchState.pairs[k] === rText) delete matchState.pairs[k];
+              if (matchState.pairs[k] === rObj.slotId) delete matchState.pairs[k];
             });
-            matchState.pairs[matchState.selectedLeft] = rText;
+            matchState.pairs[matchState.selectedLeft] = rObj.slotId;
             matchState.selectedLeft = null;
             renderMatchBody(q);
           });
@@ -1737,14 +1760,14 @@
           return;
         }
         session.answered = true;
-        const isOk = q.pairs.every(p => matchState.pairs[p.left] === p.right);
+        const isOk = q.pairs.every(p => getChosenMatchText(matchState.pairs[p.left]) === p.right);
         recordAnswer(q, isOk);
         renderMatchBody(q, true);
         $('submitMatchBtn').classList.add('hidden');
         $('qFeedback').innerHTML = `
           <div class="feedback-box ${isOk ? 'ok' : 'err'}">
             <strong>${isOk ? '配對全對' : '部分配對有誤，已加入錯題本'}</strong>
-            <div>${q.explain}</div>
+            <div>${escapeHtml(q.explain)}</div>
           </div>
         `;
         $('quizScoreLive').textContent = `目前答對：${session.correct} 題`;
@@ -1945,13 +1968,13 @@
           el.innerHTML = `
             <div class="mistake-main">
               <div class="q-badges" style="margin-bottom:2px;">
-                <span class="badge">${unitObj ? unitObj.name.split(' · ')[0] : q.unit}</span>
-                <span class="badge lv">${typeLabel(q.type)}</span>
+                <span class="badge">${escapeHtml(unitObj ? unitObj.name.split(' · ')[0] : q.unit)}</span>
+                <span class="badge lv">${escapeHtml(typeLabel(q.type))}</span>
                 <span class="streak-pill">連對 ${m.streak || 0} / 2</span>
               </div>
-              <div class="mistake-q">${q.stem}</div>
-              <div class="mistake-a">正確答案：${ansText}</div>
-              <div class="mistake-exp">${q.explain}</div>
+              <div class="mistake-q">${escapeHtml(q.stem)}</div>
+              <div class="mistake-a">正確答案：${escapeHtml(ansText)}</div>
+              <div class="mistake-exp">${escapeHtml(q.explain)}</div>
             </div>
             <button type="button" class="btn btn-secondary btn-sm remove-m-btn">移出</button>
           `;
@@ -1980,18 +2003,18 @@
           </div>
         `;
         list.forEach((q, idx) => {
-          html += `<div class="print-q"><div><strong>${idx + 1}.</strong> ${q.stem}</div>`;
+          html += `<div class="print-q"><div><strong>${idx + 1}.</strong> ${escapeHtml(q.stem)}</div>`;
           if (q.type === 'match') {
-            html += `<div class="print-opts">` + q.pairs.map((p, i) => `<div>${i + 1}) ${p.left} —— (　　)</div>`).join('') + `</div>`;
-            html += `<div style="margin-top:3px; font-size:10pt;">備選：${q.pairs.map(p => p.right).join('、')}</div>`;
+            html += `<div class="print-opts">` + q.pairs.map((p, i) => `<div>${i + 1}) ${escapeHtml(p.left)} —— (　　)</div>`).join('') + `</div>`;
+            html += `<div style="margin-top:3px; font-size:10pt;">備選：${q.pairs.map(p => escapeHtml(p.right)).join('、')}</div>`;
           } else {
-            html += `<div class="print-opts">` + q.options.map((o, i) => `<div>(${keys[i]}) ${o}</div>`).join('') + `</div>`;
+            html += `<div class="print-opts">` + q.options.map((o, i) => `<div>(${keys[i]}) ${escapeHtml(o)}</div>`).join('') + `</div>`;
           }
           html += `</div>`;
         });
         html += `<div class="print-ans"><strong>參考答案：</strong>` + list.map((q, idx) => {
           const ans = q.type === 'match'
-            ? q.pairs.map(p => `${p.left}→${p.right}`).join('；')
+            ? q.pairs.map(p => `${escapeHtml(p.left)}→${escapeHtml(p.right)}`).join('；')
             : keys[q.answer];
           return `${idx + 1}. ${ans}`;
         }).join('　|　') + `</div>`;
