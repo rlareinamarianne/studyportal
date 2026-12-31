@@ -242,6 +242,24 @@
         if (r.changed) writeJson('math_review_dyn_mistakes_v1', r.value);
       }
 
+      // 4b. 普通話狀態 (pth_review_platform_v3)
+      const pth = readJson('pth_review_platform_v3');
+      if (pth && typeof pth === 'object') {
+        let dirty = false;
+        if (Array.isArray(pth.seenIds)) {
+          const r = migrateIdArray(pth.seenIds, 'pth', customMap);
+          if (r.changed) { pth.seenIds = r.value; dirty = true; }
+        }
+        if (pth.mistakes && typeof pth.mistakes === 'object') {
+          const r = migrateKeyedObject(pth.mistakes, 'pth', customMap, mergeMistakeRecord);
+          if (r.changed) { pth.mistakes = r.value; dirty = true; }
+        }
+        if (dirty) {
+          pth._schemaVersion = SCHEMA_VERSION;
+          writeJson('pth_review_platform_v3', pth);
+        }
+      }
+
       // 5. SM-2 排程儲存 (study_sm2_schedule_v1)
       const sm2 = readJson('study_sm2_schedule_v1');
       if (sm2 && sm2.items && typeof sm2.items === 'object') {

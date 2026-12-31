@@ -116,6 +116,22 @@
         '跨課題延伸：分數乘除（超五上核心）',
         '跨課題延伸：五下精選（體積/因數倍數/位置/可能性）'
       ]
+    },
+    pth: {
+      label: '普通話',
+      coreUnits: ['U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'R1'],
+      extUnits: ['EX'],
+      validTypes: ['pinyin', 'tone', 'vocab', 'match'],
+      knowledgePoints: [
+        'U1 輕聲辨識（看病）',
+        'U2 iao / iu 韻母與聲調（受傷了）',
+        'U3 in / ing 與同音字（我是近視眼）',
+        'U4 ian / üan / iang 韻母辨析（燒烤樂）',
+        'U5 j q x / zh ch sh / z c s 聲母（幫忙做菜）',
+        'U6 易錯聲母 b / p / d / t（海洋公園）',
+        'U7 近義詞單用與規範用字（遊澳門）',
+        'R1 總複習（輕聲、拼音、用字與謎語）'
+      ]
     }
   };
 

@@ -1124,11 +1124,13 @@
         </div>
 
         <div id="qBody"></div>
+        <div id="pthHintBox" class="kid-hint-box hidden" style="margin-top:10px;"></div>
         <div id="qFeedback"></div>
 
         <div class="action-bar" style="margin-top:16px;">
           <span id="quizScoreLive" style="font-size:13px; color:var(--text-muted); font-weight:600;"></span>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="kid-hint-btn" id="pthHintBtn">提示</button>
             <button type="button" class="btn btn-primary hidden" id="submitMatchBtn">核對配對</button>
             <button type="button" class="btn btn-primary hidden" id="nextQBtn">下一題</button>
           </div>
@@ -1218,6 +1220,10 @@
 
   <script src="data/pth_written.js"></script>
   <script src="data/pth_oral.js"></script>
+  <script src="js/local-logger.js"></script>
+  <script src="js/state-migrator.js"></script>
+  <script src="js/content-governance.js"></script>
+  <script src="js/learning-engine.js"></script>
   <script src="js/kid-ux.js"></script>
   <script>
     (function () {
@@ -1589,12 +1595,14 @@
 
       function recordAnswer(q, isCorrect) {
         if (!state.seenIds.includes(q.id)) state.seenIds.push(q.id);
+        let cleared = false;
         if (isCorrect) {
           session.correct += 1;
           if (state.mistakes[q.id]) {
             state.mistakes[q.id].streak = (state.mistakes[q.id].streak || 0) + 1;
             if (state.mistakes[q.id].streak >= 2) {
               delete state.mistakes[q.id];
+              cleared = true;
               showToast('已連續答對 2 次，自錯題本移出');
             }
           }
@@ -1602,9 +1610,27 @@
           const prev = state.mistakes[q.id];
           state.mistakes[q.id] = {
             streak: 0,
-            wrongCount: (prev ? prev.wrongCount : 0) + 1
+            wrongCount: (prev ? prev.wrongCount : 0) + 1,
+            reason: prev ? (prev.reason || '') : ''
           };
         }
+        if (window.StudyLearning && typeof window.StudyLearning.recordAttempt === 'function') {
+          try {
+            window.StudyLearning.recordAttempt({
+              subject: 'pth',
+              id: q.id,
+              unit: q.unit,
+              knowledgePoint: q.knowledgePoint || q.unit,
+              type: q.type,
+              difficulty: q.level || 'L1',
+              correct: isCorrect,
+              isMistakeClear: cleared,
+              hintUsed: (session && session.hintStep > 0) || false
+            });
+          } catch (e) {}
+        }
+        const hBtn = $('pthHintBtn');
+        if (hBtn) hBtn.classList.add('hidden');
         saveState();
         updateMistakeBadge();
         updatePoolStats();
@@ -1617,6 +1643,18 @@
       function renderQuestion() {
         const q = session.questions[session.index];
         session.answered = false;
+        session.hintStep = 0;
+        const hBtn = $('pthHintBtn');
+        const hBox = $('pthHintBox');
+        if (hBtn) {
+          hBtn.classList.remove('hidden');
+          hBtn.disabled = false;
+          hBtn.textContent = '提示';
+        }
+        if (hBox) {
+          hBox.classList.add('hidden');
+          hBox.textContent = '';
+        }
         $('quizCounter').textContent = `第 ${session.index + 1} / ${session.questions.length} 題`;
         $('quizProgress').style.width = `${((session.index) / session.questions.length) * 100}%`;
         $('quizScoreLive').textContent = `目前答對：${session.correct} 題`;
@@ -1957,6 +1995,7 @@
           return;
         }
         list.innerHTML = '';
+        const reasons = (window.KidUX && window.KidUX.getErrorReasons) ? window.KidUX.getErrorReasons('zh') : [{ id: '', label: '未分類錯因' }];
         ids.forEach(id => {
           const q = WRITTEN_BANK.find(x => x.id === id);
           if (!q) return;
@@ -1965,6 +2004,9 @@
           const ansText = q.type === 'match'
             ? q.pairs.map(p => `${p.left}→${p.right}`).join('；')
             : q.options[q.answer];
+          const reasonHtml = `<select class="reason-select" aria-label="標記錯因" style="margin-top:6px;padding:4px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:#fff;">${
+            reasons.map(r => `<option value="${escapeHtml(r.id)}" ${(m.reason || '') === r.id ? 'selected' : ''}>${escapeHtml(r.label)}</option>`).join('')
+          }</select>`;
           const el = document.createElement('div');
           el.className = 'mistake-item';
           el.innerHTML = `
@@ -1977,9 +2019,17 @@
               <div class="mistake-q">${escapeHtml(q.stem)}</div>
               <div class="mistake-a">正確答案：${escapeHtml(ansText)}</div>
               <div class="mistake-exp">${escapeHtml(q.explain)}</div>
+              ${reasonHtml}
             </div>
             <button type="button" class="btn btn-secondary btn-sm remove-m-btn">移出</button>
           `;
+          el.querySelector('.reason-select').addEventListener('change', e => {
+            if (state.mistakes[id]) {
+              state.mistakes[id].reason = e.target.value;
+              saveState();
+              showToast('已更新錯因分類');
+            }
+          });
           el.querySelector('.remove-m-btn').addEventListener('click', () => {
             delete state.mistakes[id];
             saveState();
@@ -2122,6 +2172,23 @@
         if (q && q.speech) speakText(q.speech, 0.6);
       });
 
+      if ($('pthHintBtn')) {
+        $('pthHintBtn').addEventListener('click', () => {
+          if (!session || session.answered) return;
+          const q = session.questions[session.index];
+          session.hintStep = Math.min(2, (session.hintStep || 0) + 1);
+          const txt = (window.KidUX && window.KidUX.getProgressiveHint)
+            ? window.KidUX.getProgressiveHint(q, session.hintStep, 'zh')
+            : (q.explain ? String(q.explain).slice(0, 24) + '…' : '請仔細閱讀題目關鍵字。');
+          const box = $('pthHintBox');
+          if (box) {
+            box.textContent = txt;
+            box.classList.remove('hidden');
+          }
+          $('pthHintBtn').textContent = session.hintStep === 1 ? '進階提示' : '已看提示';
+          if (session.hintStep >= 2) $('pthHintBtn').disabled = true;
+        });
+      }
       $('submitMatchBtn').addEventListener('click', submitMatch);
       $('nextQBtn').addEventListener('click', () => {
         if (!session) return;
