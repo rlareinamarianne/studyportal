@@ -430,15 +430,9 @@
           : SECTIONS.filter(s => s.subject === activeFilter);
 
         let sumMistakes = 0;
-        let readyCount = 0;
         SECTIONS.forEach(s => {
-          if (s.ready) {
-            readyCount++;
-            sumMistakes += readMistakeCount(s);
-          }
+          if (s.ready) sumMistakes += readMistakeCount(s);
         });
-        const dueAll = window.StudyLearning ? window.StudyLearning.getDueReviews() : [];
-        document.getElementById('statusSummary').textContent = `已啟用 ${readyCount} / ${SECTIONS.length} 個版塊` + (dueAll.length > 0 ? ` · 到期複習 ${dueAll.length} 題` : '');
         document.getElementById('totalMistakes').textContent = sumMistakes > 0
           ? `錯題總計：${sumMistakes}`
           : '';

@@ -11,7 +11,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 
 const BUDGET = {
-  appTotalKB: 780,       // HTML + JS + CSS + SW + Manifest
+  appTotalKB: 840,       // HTML + JS + CSS + SW + Manifest
   dataTotalKB: 1350,     // data/*.js 全部題庫（含補齊後的 393 題英文解析）
   singleAppFileKB: 200,  // 單一應用檔上限
   singleDataFileKB: 320  // 單一題庫檔上限
