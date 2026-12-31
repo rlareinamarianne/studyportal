@@ -1054,6 +1054,109 @@
       modelAnswer: '關係：海底地震令海底地形急遽升降變動、擾動海水，就有機會形成海嘯。原因：祖先年代已居住有感情，或因經濟及生活條件難以遷離。',
       errorHint: '需同時說明海嘯成因與市民留居原因。',
       source: '作業 p.116'
+    },
+    {
+      id: 'U2T5-DG1', scope: 'core', grade: 'P5', term: 1, period: 1, unit: 'U2', topic: 'T5', type: 'DG', difficulty: 'L2',
+      svgKey: 'landforms',
+      prompt: '【看圖推論填圖】觀察五種地形圖（A–E），為每種地形配對最準確的地貌特徵：',
+      subhint: '提示：留意「海拔高低」與「四周及中間起伏」的差異！',
+      options: ['四周高、中間低平', '海拔高且山峰陡峭起伏', '地勢低平而開闊', '海拔高但頂部平坦開闊', '氣候乾燥、沙丘廣佈', '終年被深海覆蓋'],
+      labels: [
+        { key: 'A', answer: '四周高、中間低平' },
+        { key: 'B', answer: '海拔高且山峰陡峭起伏' },
+        { key: 'C', answer: '地勢低平而開闊' },
+        { key: 'D', answer: '海拔高但頂部平坦開闊' },
+        { key: 'E', answer: '氣候乾燥、沙丘廣佈' }
+      ],
+      errorHint: 'A 盆地四周高中間低；B 山地高而陡峭；C 平原低平開闊；D 高原海拔高而頂部平坦；E 沙漠乾燥多沙丘。',
+      source: '課題 5（地形特徵判讀）'
+    },
+    {
+      id: 'U2T6-DG1', scope: 'core', grade: 'P5', term: 1, period: 1, unit: 'U2', topic: 'T6', type: 'DG', difficulty: 'L2',
+      svgKey: 'city_landmarks',
+      prompt: '【看圖推論填圖】觀察四個城市地標圖（A–D），配對各城市所屬的行政區定位：',
+      subhint: '提示：區分「直轄市」與珠江口東、西兩岸的兩個「特別行政區」。',
+      options: ['中國首都（直轄市）', '珠江口東岸的特別行政區', '長江入海口的直轄市', '珠江口西岸的特別行政區', '少數民族自治區'],
+      labels: [
+        { key: 'A', answer: '中國首都（直轄市）' },
+        { key: 'B', answer: '珠江口東岸的特別行政區' },
+        { key: 'C', answer: '長江入海口的直轄市' },
+        { key: 'D', answer: '珠江口西岸的特別行政區' }
+      ],
+      errorHint: 'A 北京是首都兼直轄市；B 香港位於珠江口東岸；C 上海位於長江入海口屬直轄市；D 澳門位於珠江口西岸。',
+      source: '課題 6（中國行政區域）'
+    },
+    {
+      id: 'U2T5-IO1', scope: 'core', grade: 'P5', term: 1, period: 1, unit: 'U2', topic: 'T5', type: 'IO', difficulty: 'L2',
+      prompt: '【看圖排序題】按中國地勢「西高東低」令大河東流入海的次序（1 → 4），排列以下四個階段：',
+      cards: [
+        { order: 1, caption: '發源於第一級階梯（青藏高原）', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#EEF6FA"/><path d="M16,80 L54,22 L92,52 L126,18 L164,80 Z" fill="#9BB3C7" stroke="#2A3535" stroke-width="2"/><path d="M44,37 L54,22 L64,37 M114,35 L126,18 L138,35" fill="#fff"/><text x="90" y="91" text-anchor="middle" font-size="11" font-weight="800" fill="#1F6B66">4000m+ 雪山源頭</text></svg>' },
+        { order: 2, caption: '流經第二級階梯（高原與盆地）', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF9EC"/><path d="M14,76 L32,40 L148,40 L166,76 Z" fill="#D4BA88" stroke="#2A3535" stroke-width="2"/><path d="M30,58 Q90,46 150,62" stroke="#3B82F6" stroke-width="4" fill="none"/><text x="90" y="91" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5C38">1000–2000m 階梯</text></svg>' },
+        { order: 3, caption: '流經第三級階梯（東部平原與丘陵）', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#F2F8F5"/><rect x="14" y="54" width="152" height="24" fill="#A6C89B" stroke="#2A3535" stroke-width="1.8"/><path d="M18,66 Q90,56 162,66" stroke="#2563EB" stroke-width="5" fill="none"/><text x="90" y="91" text-anchor="middle" font-size="11" font-weight="800" fill="#2F6B48">500m 以下平原</text></svg>' },
+        { order: 4, caption: '向東浩瀚注入太平洋', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#E6F4FA"/><rect x="14" y="46" width="152" height="34" rx="4" fill="#60A5FA"/><path d="M28,58 Q56,50 84,58 T140,58" stroke="#fff" stroke-width="2.5" fill="none"/><text x="90" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">東入太平洋 →</text></svg>' }
+      ],
+      errorHint: '中國地勢西高東低呈三級階梯：第一級青藏高原 → 第二級高原盆地 → 第三級東部平原 → 東入太平洋。',
+      source: '課題 5（地勢三級階梯）'
+    },
+    {
+      id: 'U3T8-IO1', scope: 'core', grade: 'P5', term: 1, period: 2, unit: 'U3', topic: 'T8', type: 'IO', difficulty: 'L2',
+      prompt: '【看圖排序題】按兩棲類「青蛙」由卵發育成成蛙的先後順序（1 → 4），排列以下四個階段：',
+      cards: [
+        { order: 1, caption: '在水中產下成團的蛙卵', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#E8F6F8"/><circle cx="72" cy="48" r="11" fill="#CBE7EC" stroke="#2A3535"/><circle cx="72" cy="48" r="3.5" fill="#2A3535"/><circle cx="94" cy="44" r="11" fill="#CBE7EC" stroke="#2A3535"/><circle cx="94" cy="44" r="3.5" fill="#2A3535"/><circle cx="86" cy="62" r="11" fill="#CBE7EC" stroke="#2A3535"/><circle cx="86" cy="62" r="3.5" fill="#2A3535"/></svg>' },
+        { order: 2, caption: '孵化出用鰓呼吸、有尾無腿的蝌蚪', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#E8F6F8"/><ellipse cx="76" cy="48" rx="16" ry="11" fill="#4B5563"/><path d="M92,48 Q118,40 136,48 Q118,56 92,48 Z" fill="#6B7280"/><circle cx="68" cy="45" r="2" fill="#fff"/></svg>' },
+        { order: 3, caption: '先長出後肢，再長出前肢', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#ECF8EE"/><ellipse cx="78" cy="48" rx="18" ry="12" fill="#4D7C5B"/><path d="M96,48 L128,48" stroke="#4D7C5B" stroke-width="5" stroke-linecap="round"/><path d="M88,58 L100,72 M68,58 L58,70" stroke="#4D7C5B" stroke-width="3.5" stroke-linecap="round"/></svg>' },
+        { order: 4, caption: '尾巴消失，長成水陸兩棲的成蛙', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#ECF8EE"/><ellipse cx="90" cy="54" rx="24" ry="16" fill="#529460" stroke="#2A3535" stroke-width="1.8"/><circle cx="78" cy="38" r="5" fill="#fff" stroke="#2A3535"/><circle cx="78" cy="38" r="2.2" fill="#2A3535"/><circle cx="102" cy="38" r="5" fill="#fff" stroke="#2A3535"/><circle cx="102" cy="38" r="2.2" fill="#2A3535"/></svg>' }
+      ],
+      errorHint: '青蛙變態發育次序：1. 水中蛙卵 → 2. 無腿蝌蚪（用鰓呼吸） → 3. 先長後肢再長前肢 → 4. 尾巴消失變成蛙（用肺及皮膚輔助呼吸）。',
+      source: '課題 8（動物的繁殖與發育）'
+    },
+    {
+      id: 'U4T11-IO1', scope: 'core', grade: 'P5', term: 1, period: 2, unit: 'U4', topic: 'T11', type: 'IO', difficulty: 'L3',
+      prompt: '【看圖排序題】身處課室或家中遇上強烈地震時，按最安全的應變次序（1 → 4）排列以下四步：',
+      cards: [
+        { order: 1, caption: '立即躲在堅固桌下並護住頭頸', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF7ED"/><line x1="36" y1="36" x2="144" y2="36" stroke="#8B5A2B" stroke-width="6"/><line x1="46" y1="36" x2="46" y2="82" stroke="#8B5A2B" stroke-width="5"/><line x1="134" y1="36" x2="134" y2="82" stroke="#8B5A2B" stroke-width="5"/><circle cx="90" cy="58" r="10" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/></svg>' },
+        { order: 2, caption: '主震停止後關閉火源或電源', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FEF2F2"/><rect x="68" y="24" width="44" height="48" rx="6" fill="#fff" stroke="#2A3535" stroke-width="2"/><text x="90" y="53" text-anchor="middle" font-size="13" font-weight="900" fill="#DC2626">OFF</text></svg>' },
+        { order: 3, caption: '走安全樓梯有序撤離（不搭升降機）', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#ECFDF5"/><path d="M36,76 L66,76 L66,58 L96,58 L96,40 L126,40 L126,24 L146,24" stroke="#15803D" stroke-width="4" fill="none"/></svg>' },
+        { order: 4, caption: '到達室外空曠安全地方集合避險', svg: '<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#EFF6FF"/><line x1="20" y1="78" x2="160" y2="78" stroke="#65A30D" stroke-width="4"/><circle cx="74" cy="48" r="9" fill="#3B82F6"/><circle cx="106" cy="48" r="9" fill="#3B82F6"/></svg>' }
+      ],
+      errorHint: '地震室內應變：1. 搖晃時先躲堅固桌下護頭頸 → 2. 搖晃停後關火源電源防次生火災 → 3. 走樓梯撤離 → 4. 到空曠處避餘震。',
+      source: '課題 11（地震防災應變）'
+    },
+    {
+      id: 'U1T3-IJ1', scope: 'core', grade: 'P5', term: 1, period: 1, unit: 'U1', topic: 'T3', type: 'IJ', difficulty: 'L2',
+      prompt: '【看圖判斷題】以下哪些符合「兩性健康相處與身體界線自我保護」的正確態度？（每圖選 ✓ 或 ✗）',
+      cards: [
+        { caption: '分組合作時互相尊重、分工完成報告', ok: true, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#EEF8F4"/><circle cx="64" cy="38" r="11" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><circle cx="116" cy="38" r="11" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><rect x="52" y="58" width="76" height="22" rx="4" fill="#fff" stroke="#2B8A84" stroke-width="2"/></svg>' },
+        { caption: '公開取笑同學青春期的聲音或體型變化', ok: false, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><circle cx="66" cy="46" r="12" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><text x="118" y="52" text-anchor="middle" font-size="15" font-weight="900" fill="#C84B4B">哈哈!</text></svg>' },
+        { caption: '遇不安的身體接觸時堅決說「不」並求助師長', ok: true, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#EEF8F4"/><circle cx="90" cy="50" r="24" fill="#fff" stroke="#15803D" stroke-width="2.5"/><text x="90" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#15803D">NO!</text></svg>' },
+        { caption: '未經同意隨意掀衣或觸碰他人隱私部位', ok: false, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><circle cx="90" cy="50" r="24" fill="#fff" stroke="#C84B4B" stroke-width="2.5"/><line x1="74" y1="34" x2="106" y2="66" stroke="#C84B4B" stroke-width="3.5"/></svg>' }
+      ],
+      errorHint: '兩性相處應互相尊重、接納青春期自然變化，並守護個人與他人的身體隱私界線。',
+      source: '課題 3（兩性相處與自我保護）'
+    },
+    {
+      id: 'U3T7-IJ1', scope: 'core', grade: 'P5', term: 1, period: 2, unit: 'U3', topic: 'T7', type: 'IJ', difficulty: 'L2',
+      prompt: '【看圖判斷題】以下關於「脊椎動物分類」的判斷，哪些是正確的？（每圖選 ✓ 或 ✗）',
+      cards: [
+        { caption: '海豚用肺呼吸且胎生哺乳，屬於哺乳類', ok: true, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#E6F4FA"/><path d="M36,58 Q86,26 138,54 Q100,66 36,58 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.8"/></svg>' },
+        { caption: '蝙蝠有翼會飛，所以屬於鳥類', ok: false, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#F3E8FF"/><path d="M34,54 Q62,30 90,50 Q118,30 146,54 Q118,64 90,58 Q62,64 34,54 Z" fill="#6B7280" stroke="#2A3535" stroke-width="1.8"/></svg>' },
+        { caption: '企鵝體表有羽毛且卵生恆溫，屬於鳥類', ok: true, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#EFF6FF"/><ellipse cx="90" cy="54" rx="18" ry="26" fill="#1F2937"/><ellipse cx="90" cy="58" rx="11" ry="18" fill="#fff"/></svg>' },
+        { caption: '鱷魚常在水中游動，所以屬於魚類', ok: false, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#ECFDF5"/><rect x="42" y="46" width="96" height="16" rx="6" fill="#4D7C5B" stroke="#2A3535" stroke-width="1.8"/></svg>' }
+      ],
+      errorHint: '常見迷思：蝙蝠胎生哺乳屬「哺乳類」（非鳥類）；鱷魚體表有鱗甲、用肺呼吸且在陸地產卵，屬「爬行類」（非魚類）。',
+      source: '課題 7（脊椎動物分類迷思）'
+    },
+    {
+      id: 'U4T11-IJ1', scope: 'core', grade: 'P5', term: 1, period: 2, unit: 'U4', topic: 'T11', type: 'IJ', difficulty: 'L2',
+      prompt: '【看圖判斷題】遇到地震或海嘯威脅時，以下哪些做法是正確的？（每圖選 ✓ 或 ✗）',
+      cards: [
+        { caption: '海邊感強烈地震或見海水急退，立即往高處跑', ok: true, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#EEF8F4"/><path d="M20,82 L120,30 L160,30 L160,82 Z" fill="#A6C89B" stroke="#2A3535" stroke-width="1.8"/><text x="128" y="24" font-size="11" font-weight="800" fill="#15803D">↑ 往高處</text></svg>' },
+        { caption: '地震發生時搶先乘搭升降機下樓逃生', ok: false, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><rect x="64" y="22" width="52" height="58" fill="#fff" stroke="#C84B4B" stroke-width="2.2"/><line x1="90" y1="22" x2="90" y2="80" stroke="#2A3535"/></svg>' },
+        { caption: '平時與家人準備應急防災包（水、乾糧、電筒）', ok: true, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FFF9EC"/><rect x="62" y="30" width="56" height="46" rx="10" fill="#F59E0B" stroke="#2A3535" stroke-width="1.8"/><line x1="90" y1="44" x2="90" y2="62" stroke="#fff" stroke-width="4"/><line x1="81" y1="53" x2="99" y2="53" stroke="#fff" stroke-width="4"/></svg>' },
+        { caption: '在街上遇地震時躲在大型招牌及玻璃幕牆正下方', ok: false, svg: '<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><rect x="52" y="20" width="76" height="24" fill="#FCA5A5" stroke="#C84B4B" stroke-width="2"/><text x="90" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#991B1B">危險招牌</text></svg>' }
+      ],
+      errorHint: '地震時升降機易斷電受困（✗），大型招牌與玻璃易墜落傷人（✗）；海嘯前兆應即往高處撤離（✓）並平時備妥防災包（✓）。',
+      source: '課題 11（自然災害與防災）'
     }
   ];
 

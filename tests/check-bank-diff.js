@@ -105,4 +105,4 @@ if (totalErrors > 0 || totalUnmarkedDups > 0) {
   console.error(`\n[FAILED] 題庫變更檢查未通過：errors=${totalErrors}, unmarkedDups=${totalUnmarkedDups}`);
   process.exit(1);
 }
-console.log('\n[PASS] 全部題庫（1,775 靜態題＋8 項口試＋7 默書課次）結構、唯一性、解析、內容安全與超綱標記檢查通過！');
+console.log('\n[PASS] 全部題庫（1,827 靜態題＋8 項口試＋7 默書課次）結構、唯一性、解析、內容安全與超綱標記檢查通過！');

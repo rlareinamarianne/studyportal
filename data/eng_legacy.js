@@ -1,5 +1,5 @@
-/* Legacy English Question Bank (merged into Ch 1–6 with passages linked; P0 explanations & localization updated 2026.12.27-p0) */
-window.ENG_LEGACY_VERSION = '2026.12.27-p0';
+/* Legacy English Question Bank (merged into Ch 1–6 with passages linked; P0 explanations & difficulty calibrated) */
+window.ENG_LEGACY_VERSION = "2026.12.27-p0";
 window.ENG_LEGACY_PASSAGES = {
   "newsletter": {
     "title": "Sunshine Primary Newsletter — Manners Week",
@@ -62,14 +62,13 @@ window.ENG_LEGACY_PASSAGES = {
     "text": "Reporter: Have you ever been to Thailand, Daniel?\nDaniel: Yes, I have been there twice! I went to Chiang Mai with my parents last summer. We took a ride in a hot-air balloon and visited an elephant camp. The view from the balloon was breathtaking!\nReporter: What about Japan? Have you visited a fishing village there yet?\nDaniel: No, I have never been to Japan, but Dad has already booked a tour for us next Easter. I can't wait!"
   }
 };
-
 window.ENG_LEGACY_QS = [
   {
     "id": "lg-ch1-mc-queue",
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "There is a long line at the bus stop. We shouldn't ____.",
     "options": [
       "jump the queue",
@@ -120,7 +119,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (Magic e): Which word has the SAME vowel sound as \"polite\"?",
     "options": [
       "line",
@@ -137,7 +136,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "On the LRT train, we should ____ to elderly people.",
     "options": [
       "offer our seats",
@@ -169,7 +168,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "fb",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Marcus plays the piano very ______ (good) .",
     "answer": "well",
     "aliases": [
@@ -184,7 +183,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "fb",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "We should arrive at school ______ (early) every morning.",
     "answer": "early",
     "aliases": [
@@ -214,7 +213,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "fb",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "We shouldn't eat ______ (noisy) in the restaurant.",
     "answer": "noisily",
     "aliases": [
@@ -229,7 +228,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "rw",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "We",
@@ -251,7 +250,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "rw",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "You",
@@ -331,7 +330,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "After eating noodles, we should ____.",
     "options": [
       "clean our lips with a napkin",
@@ -348,7 +347,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "When the train doors open, we should ____ first.",
     "options": [
       "let people get off",
@@ -365,7 +364,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Oliver runs very ____. He won first place in the 100-metre race.",
     "options": [
       "fast",
@@ -382,7 +381,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Grace studies very ____ before every English test.",
     "options": [
       "hard",
@@ -399,7 +398,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (Magic e): Which word has the SAME vowel sound as \"rude\"?",
     "options": [
       "mute",
@@ -416,7 +415,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (Magic e): Which word does NOT have the same vowel sound as \"phone\"?",
     "options": [
       "soft",
@@ -478,7 +477,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "fb",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Hurry up! We shouldn't arrive at school ______ (late) .",
     "answer": "late",
     "aliases": [
@@ -514,7 +513,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "rw",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "You",
@@ -639,7 +638,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I don't want to go to the beach on foot ____ by bicycle.",
     "options": [
       "or",
@@ -657,7 +656,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Which winter activity is spelt CORRECTLY?",
     "options": [
       "ice-skating",
@@ -916,7 +915,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Look at your shirt! You shouldn't dress ____ when you go to school.",
     "options": [
       "untidily",
@@ -978,7 +977,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "rw",
     "tag": "Ch 1: Good manners",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "We",
@@ -1069,7 +1068,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I broke Lucas's ruler by mistake. I should say sorry ____ him.",
     "options": [
       "to",
@@ -1086,7 +1085,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Ryan and Noah are best friends. They always help ____.",
     "options": [
       "each other",
@@ -1120,7 +1119,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Ethan is ____ nervous before the English speech contest.",
     "options": [
       "a bit",
@@ -1137,7 +1136,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (/f/): In which word does \"gh\" make the /f/ sound (like \"phone\")?",
     "options": [
       "laugh",
@@ -1214,7 +1213,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "rw",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Hannah",
@@ -1237,7 +1236,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "rw",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "We",
@@ -1352,7 +1351,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "When Mum is busy, I help ____ my baby brother.",
     "options": [
       "look after",
@@ -1478,7 +1477,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "rw",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Good",
@@ -1500,7 +1499,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "rw",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Sophia",
@@ -1551,7 +1550,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "pr",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Tap the incorrect word in the sentence, then type the correction:",
     "tokens": [
       "Ben,",
@@ -1582,7 +1581,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I can't understand the sum in the Maths test. I am ____.",
     "options": [
       "a little puzzled",
@@ -1599,7 +1598,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Fiona was ____ when she heard about the car accident.",
     "options": [
       "very shocked",
@@ -1616,7 +1615,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Jane only got a B+ in her project. She felt ____.",
     "options": [
       "a bit disappointed",
@@ -1711,7 +1710,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Ben kept kicking my chair during the film. I felt really ____.",
     "options": [
       "annoyed",
@@ -1841,7 +1840,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "rw",
     "tag": "Ch 2: Be a good friend",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "She",
@@ -1893,7 +1892,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Who is the boy ____ the checked shirt and the bow tie?",
     "options": [
       "in",
@@ -1927,7 +1926,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Grace is the girl ____ looking at the colourful butterflies.",
     "options": [
       "who is",
@@ -1944,7 +1943,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "The twin sisters look exactly the same. They are ____.",
     "options": [
       "like peas in a pod",
@@ -1961,7 +1960,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (air / are): Which word has a DIFFERENT vowel sound from \"hair\"?",
     "options": [
       "car",
@@ -2009,7 +2008,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Uncle Ben is the man ______ (who / take) photos near the fountain.",
     "answer": "who is taking",
     "aliases": [
@@ -2024,7 +2023,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Owen and Liam are the boys ______ (who / chat) happily under the tree.",
     "answer": "who are chatting",
     "aliases": [
@@ -2060,7 +2059,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "rw",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "The",
@@ -2140,7 +2139,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "My cousin is the boy ____ the brown sandals and striped T-shirt.",
     "options": [
       "in",
@@ -2157,7 +2156,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "That friendly baker is the man ____ the beard and the big smile.",
     "options": [
       "with",
@@ -2174,7 +2173,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Emma and Claire are the girls ____ sitting on the bench.",
     "options": [
       "who are",
@@ -2191,7 +2190,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Hurry up, Noah! You are walking ____ and we will miss the bus.",
     "options": [
       "as slow as a snail",
@@ -2240,7 +2239,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Who is the girl ______ (in / with) the long ponytail?",
     "answer": "with",
     "aliases": [
@@ -2255,7 +2254,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Mia is the girl ______ (who / wear) a floral dress on the stage.",
     "answer": "who is wearing",
     "aliases": [
@@ -2270,7 +2269,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Those are the boys ______ (who / run) around the playground.",
     "answer": "who are running",
     "aliases": [
@@ -2285,7 +2284,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "rw",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "The",
@@ -2307,7 +2306,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "rw",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Who's",
@@ -2390,7 +2389,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Who's the P.E. teacher ____ the white trainers?",
     "options": [
       "in",
@@ -2407,7 +2406,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Lucy is the girl ____ the freckles and the ponytail.",
     "options": [
       "with",
@@ -2424,7 +2423,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "That boy wears glasses. His name is Jason. → Jason is the boy ____.",
     "options": [
       "who wears glasses",
@@ -2567,7 +2566,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Bella's hair looks like the waves of the sea. She has ____ hair.",
     "options": [
       "curly",
@@ -2601,7 +2600,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Irene is the girl ____ in the playground right now.",
     "options": [
       "who is skipping",
@@ -2633,7 +2632,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "George is the boy ______ (who / fly) a kite on the hill.",
     "answer": "who is flying",
     "aliases": [
@@ -2648,7 +2647,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Ada is the girl ______ (who / build) a sandcastle on the beach.",
     "answer": "who is building",
     "aliases": [
@@ -2663,7 +2662,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Donald is the boy ______ (in / with) the red bow tie.",
     "answer": "in",
     "aliases": [
@@ -2679,7 +2678,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "rw",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Ada",
@@ -2702,7 +2701,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "rw",
     "tag": "Ch 3: Describing people",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Sandy",
@@ -2755,7 +2754,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ goggles are these? — They are mine.",
     "options": [
       "Whose",
@@ -2806,7 +2805,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Marcus and Leo left their rackets here. These rackets are ____.",
     "options": [
       "theirs",
@@ -2823,7 +2822,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Your headphones are black, and mine ____ white.",
     "options": [
       "are",
@@ -2840,7 +2839,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "This is Sophia's hairbrush. It is ______ (she) .",
     "answer": "hers",
     "aliases": [
@@ -2855,7 +2854,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "We bought this tote bag together. It is ______ (we) .",
     "answer": "ours",
     "aliases": [
@@ -2870,7 +2869,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I forgot my mirror. May I borrow ______ (you) ?",
     "answer": "yours",
     "aliases": [
@@ -2994,7 +2993,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Lucas forgot his wristband. Is this blue wristband ____?",
     "options": [
       "his",
@@ -3011,7 +3010,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Mum wears a warm ____ cardigan in winter.",
     "options": [
       "woollen",
@@ -3028,7 +3027,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ the girl holding the silver mirror? — That's Grace.",
     "options": [
       "Who's",
@@ -3062,7 +3061,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Your student card is in your bag, and ____ is on the teacher's desk.",
     "options": [
       "mine",
@@ -3094,7 +3093,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "This is Ethan's sunhat. It is ______ (he) .",
     "answer": "his",
     "aliases": [
@@ -3285,7 +3284,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I think this water bottle is Amber's. ____ is pink and white.",
     "options": [
       "Hers",
@@ -3386,7 +3385,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Guess the item: You look into this glass object to see your face.",
     "options": [
       "a mirror",
@@ -3471,7 +3470,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L1",
     "prompt": "A: Are these earrings yours?   B: Yes, ____.",
     "options": [
       "they're mine",
@@ -3503,7 +3502,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "Ch 4: Lost and found",
-    "level": "L2",
+    "level": "L3",
     "prompt": "You keep your coins and small notes inside this little bag. It is ______ (a + 2 words) .",
     "answer": "a coin purse",
     "aliases": [
@@ -3600,7 +3599,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you printed out the e-ticket ____?",
     "options": [
       "yet",
@@ -3617,7 +3616,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Dad has ____ exchanged some money at the bank.",
     "options": [
       "already",
@@ -3634,7 +3633,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Before going to Thailand, we should ____ about the country online.",
     "options": [
       "search for information",
@@ -3651,7 +3650,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Chloe ____ her suitcase yet. She will do it tonight.",
     "options": [
       "hasn't packed",
@@ -3668,7 +3667,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (oi / oy): Which word has the SAME vowel sound as \"enjoy\"?",
     "options": [
       "coin",
@@ -3685,7 +3684,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L3",
     "prompt": "We ______ (just / finish) our lunch. Let's go sightseeing now!",
     "answer": "have just finished",
     "aliases": [
@@ -3700,7 +3699,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Has Auntie ______ (buy) any souvenirs for us yet?",
     "answer": "bought",
     "aliases": [
@@ -3842,7 +3841,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Hurry! The tour bus has ____ arrived at the hotel entrance.",
     "options": [
       "just",
@@ -3859,7 +3858,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Before boarding the plane, passengers must ____ for safety.",
     "options": [
       "fasten their seat belts",
@@ -3876,7 +3875,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ your parents packed their suitcases yet?",
     "options": [
       "Have",
@@ -3893,7 +3892,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Sophia has already ____ her grandmother a postcard from Osaka.",
     "options": [
       "sent",
@@ -3910,7 +3909,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (oi / oy): Which word does NOT have the /ɔɪ/ sound?",
     "options": [
       "going",
@@ -3927,7 +3926,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Dad ______ (already / book) a local tour for our family.",
     "answer": "has already booked",
     "aliases": [
@@ -3942,7 +3941,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ______ (speak) to any local people in Japan yet?",
     "answer": "spoken",
     "aliases": [
@@ -4085,7 +4084,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "A: Have you packed your suitcase yet?   B: Yes, I ____.",
     "options": [
       "have",
@@ -4102,7 +4101,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "A: Has Dad exchanged any Japanese yen yet?   B: No, he ____.",
     "options": [
       "hasn't",
@@ -4136,7 +4135,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "My sister has already ____ a nice hotel near the beach.",
     "options": [
       "chosen",
@@ -4153,7 +4152,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Oh no! Uncle Ben has ____ to bring his passport to the airport!",
     "options": [
       "forgotten",
@@ -4234,7 +4233,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ______ (find) your missing boarding pass yet?",
     "answer": "found",
     "aliases": [
@@ -4265,7 +4264,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Look at the screen! Our flight ______ (just / land) at the airport.",
     "answer": "has just landed",
     "aliases": [
@@ -4295,7 +4294,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "rw",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Have",
@@ -4459,7 +4458,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Has Kenny ____ up the colourful balloons for the party yet?",
     "options": [
       "blown",
@@ -4476,7 +4475,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Ben has already ____ away the old newspapers.",
     "options": [
       "thrown",
@@ -4493,7 +4492,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ____ the school uniforms yet? — Yes, I've already done it.",
     "options": [
       "ironed",
@@ -4540,7 +4539,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "fb",
     "tag": "Ch 5: Going on a tour",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ______ (feed) the dog yet? — No, I haven't.",
     "answer": "fed",
     "aliases": [
@@ -4667,7 +4666,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ____ been to Japan? — Yes, I have been there twice.",
     "options": [
       "ever",
@@ -4684,7 +4683,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "How many times have you visited Thailand? — ____.",
     "options": [
       "Twice",
@@ -4735,7 +4734,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (ch): In which word does \"ch\" make the /k/ sound (like \"school\")?",
     "options": [
       "character",
@@ -4767,7 +4766,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ever ______ (take) a ride in a hot-air balloon?",
     "answer": "taken",
     "aliases": [
@@ -4797,7 +4796,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L3",
     "prompt": "______ (How ... times) have you been to Korea? — Three times.",
     "answer": "How many times",
     "aliases": [
@@ -4832,7 +4831,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "rw",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "She",
@@ -4942,7 +4941,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "When we visited Thailand, we ate delicious ____.",
     "options": [
       "pineapple fried rice",
@@ -4959,7 +4958,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ever ridden in a hot-air balloon? — Yes, ____.",
     "options": [
       "once",
@@ -5027,7 +5026,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Has Leo ever ______ (ride) a camel in the desert?",
     "answer": "ridden",
     "aliases": [
@@ -5042,7 +5041,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I have never ______ (fly) in a helicopter before.",
     "answer": "flown",
     "aliases": [
@@ -5072,7 +5071,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ever ______ (see) dolphins at an aquarium?",
     "answer": "seen",
     "aliases": [
@@ -5087,7 +5086,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "rw",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "How",
@@ -5206,7 +5205,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Marcus knows Tokyo very well because he ____ there four times.",
     "options": [
       "has been",
@@ -5257,7 +5256,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "In England, many tourists love eating ____ by the seaside.",
     "options": [
       "fish and chips",
@@ -5274,7 +5273,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ever watched a play at a theatre? — No, ____.",
     "options": [
       "never",
@@ -5291,7 +5290,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Phonics (ch): Which word has a DIFFERENT \"ch\" sound from \"Christmas\"?",
     "options": [
       "church",
@@ -5308,7 +5307,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Have you ever ______ (eat) roast turkey at Christmas?",
     "answer": "eaten",
     "aliases": [
@@ -5323,7 +5322,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Noah has never ______ (drink) fresh coconut water before.",
     "answer": "drunk",
     "aliases": [
@@ -5338,7 +5337,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Has Emma ever ______ (swim) in the sea in Okinawa?",
     "answer": "swum",
     "aliases": [
@@ -5368,7 +5367,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Auntie May ______ (be to) Singapore twice, and she loves the gardens there.",
     "answer": "has been to",
     "aliases": [
@@ -5419,7 +5418,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "rw",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "I",
@@ -5530,7 +5529,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "In Japan, Denise ate sushi at a fish market and ____.",
     "options": [
       "rice with deep-fried pork chop",
@@ -5547,7 +5546,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "When Joyce travelled in China, she explored a cave and ate ____.",
     "options": [
       "roast goose",
@@ -5598,7 +5597,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L1",
     "prompt": "How many times have you ____ photos with koalas? — Once.",
     "options": [
       "taken",
@@ -5700,7 +5699,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "rw",
     "tag": "Ch 6: Travel fun",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "How",
@@ -5779,7 +5778,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Marcus usually ____ to school on foot every morning.",
     "options": [
       "walks",
@@ -5796,7 +5795,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Listen! The birds ____ sweetly in the park right now.",
     "options": [
       "are singing",
@@ -5813,7 +5812,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "My family ____ a boat trip on the river three days ago.",
     "options": [
       "went on",
@@ -5830,7 +5829,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I hope we ____ a great time at the theme park next Sunday.",
     "options": [
       "will have",
@@ -5998,7 +5997,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Water ____ at 100 degrees Celsius.",
     "options": [
       "boils",
@@ -6015,7 +6014,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Be quiet! The baby ____ in the bedroom right now.",
     "options": [
       "is sleeping",
@@ -6032,7 +6031,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "This morning, Uncle Ben ____ his keys on the bus.",
     "options": [
       "forgot",
@@ -6049,7 +6048,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "In three days, our school ____ its annual Sports Day.",
     "options": [
       "will hold",
@@ -6083,7 +6082,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "fb",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Every Saturday, Noah ______ (tidy) his room tidily.",
     "answer": "tidies",
     "aliases": [
@@ -6098,7 +6097,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "fb",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Yesterday afternoon, the wind ______ (blow) very strongly.",
     "answer": "blew",
     "aliases": [
@@ -6187,7 +6186,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "pr",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Tap the incorrect word in the sentence, then type the correction:",
     "tokens": [
       "Listen!",
@@ -6215,7 +6214,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Uncle Billy ____ the chickens with corn yesterday.",
     "options": [
       "fed",
@@ -6232,7 +6231,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "I ____ against a giant monster in my dream last night.",
     "options": [
       "fought",
@@ -6249,7 +6248,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "The magic bean ____ into a tall plant last week.",
     "options": [
       "grew",
@@ -6266,7 +6265,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "The sun always ____ in the east.",
     "options": [
       "rises",
@@ -6283,7 +6282,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "The school bell ______ (ring) two minutes ago.",
     "answer": "rang",
     "aliases": [
@@ -6298,7 +6297,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Mum ______ (pay) my lunch fee last week.",
     "answer": "paid",
     "aliases": [
@@ -6314,7 +6313,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "fb",
     "tag": "5-Tense Master Review",
-    "level": "L2",
+    "level": "L1",
     "prompt": "Yesterday Dad ______ (lose) his car key in the car park.",
     "answer": "lost",
     "aliases": [
@@ -6375,7 +6374,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ hair clip is on the floor? — I think it is Mia's.",
     "options": [
       "Whose",
@@ -6392,7 +6391,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ the girl in the floral dress? — She is my classmate, Emma.",
     "options": [
       "Who's",
@@ -6409,7 +6408,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ have you been to Disneyland? — Twice.",
     "options": [
       "How many times",
@@ -6426,7 +6425,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ backpack is yours, the red one or the blue one?",
     "options": [
       "Which",
@@ -6661,7 +6660,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ do you visit your grandparents? — Once a week.",
     "options": [
       "How often",
@@ -6678,7 +6677,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ have you been? — I have been to the library.",
     "options": [
       "Where",
@@ -6695,7 +6694,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L1",
     "prompt": "____ did Uncle David go to Tokyo? — Last December.",
     "options": [
       "When",
@@ -6728,7 +6727,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "fb",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L3",
     "prompt": "______ (How ... times) has Chloe been to Ocean Park? — Four times.",
     "answer": "How many times",
     "aliases": [
@@ -7002,7 +7001,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "rw",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "I",
@@ -7027,7 +7026,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch3",
     "type": "rw",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "Anna",
@@ -7050,7 +7049,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "rw",
     "tag": "Question Words & Proofreading",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Reorder the words to make a correct sentence:",
     "words": [
       "We",
@@ -7110,7 +7109,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch2",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Why did the writer feel upset in the morning?",
     "options": [
       "Because she quarrelled with her best friend Mia",
@@ -7182,7 +7181,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Which item was NOT inside the lost blue tote bag?",
     "options": [
       "A leather coin purse",
@@ -7200,7 +7199,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "In the notice, \"If you find it, please bring it to Room 502\", what does \"it\" refer to?",
     "options": [
       "The blue cotton tote bag",
@@ -7236,7 +7235,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Why did Sophia use \"ate\" (Simple Past) instead of \"have eaten\" for the sushi?",
     "options": [
       "Because she gave a specific past time (\"Yesterday\")",
@@ -7272,7 +7271,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "In the blog, \"My favourite food there is pineapple fried rice\", what does \"there\" refer to?",
     "options": [
       "Thailand",
@@ -7308,7 +7307,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Where can readers find tips on how not to lose their personal items?",
     "options": [
       "Page 9",
@@ -7344,7 +7343,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Which sentence is TRUE about the family's preparation?",
     "options": [
       "They haven't packed their suitcases yet.",
@@ -7380,7 +7379,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "In Grace's message, \"I couldn't find mine!\", what does \"mine\" refer to?",
     "options": [
       "Grace's purple cotton hoodie",
@@ -7452,7 +7451,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch1",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Read this line: \"It was difficult for them to hear me.\" What does \"them\" refer to?",
     "options": [
       "The students on the train",
@@ -7470,7 +7469,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch4",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Why did the librarian say Kitty's backpack was \"as heavy as a baby elephant\"?",
     "options": [
       "To show that the backpack was very heavy",
@@ -7525,7 +7524,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch5",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "On Day 4, why should tourists arrive at the airport two hours early?",
     "options": [
       "To be on time before their flight home",
@@ -7561,7 +7560,7 @@ window.ENG_LEGACY_QS = [
     "unit": "Ch6",
     "type": "mc",
     "tag": "Reading Comprehension",
-    "level": "L2",
+    "level": "L3",
     "prompt": "Which statement is TRUE about Daniel?",
     "options": [
       "He has never been to Japan, but his dad has already booked a tour.",
@@ -7575,348 +7574,3 @@ window.ENG_LEGACY_QS = [
     "passage": "interview"
   }
 ];
-
-window.ENG_REF = {
-  "IRREGULAR_VERBS": [
-    [
-      "be (am/is/are)",
-      "was / were",
-      "been"
-    ],
-    [
-      "blow",
-      "blew",
-      "blown"
-    ],
-    [
-      "break",
-      "broke",
-      "broken"
-    ],
-    [
-      "buy",
-      "bought",
-      "bought"
-    ],
-    [
-      "choose",
-      "chose",
-      "chosen"
-    ],
-    [
-      "come",
-      "came",
-      "come"
-    ],
-    [
-      "cut",
-      "cut",
-      "cut"
-    ],
-    [
-      "do",
-      "did",
-      "done"
-    ],
-    [
-      "draw",
-      "drew",
-      "drawn"
-    ],
-    [
-      "drink",
-      "drank",
-      "drunk"
-    ],
-    [
-      "drive",
-      "drove",
-      "driven"
-    ],
-    [
-      "eat",
-      "ate",
-      "eaten"
-    ],
-    [
-      "fall",
-      "fell",
-      "fallen"
-    ],
-    [
-      "feed",
-      "fed",
-      "fed"
-    ],
-    [
-      "feel",
-      "felt",
-      "felt"
-    ],
-    [
-      "find",
-      "found",
-      "found"
-    ],
-    [
-      "fly",
-      "flew",
-      "flown"
-    ],
-    [
-      "forget",
-      "forgot",
-      "forgotten"
-    ],
-    [
-      "get",
-      "got",
-      "got"
-    ],
-    [
-      "give",
-      "gave",
-      "given"
-    ],
-    [
-      "go",
-      "went",
-      "gone / been"
-    ],
-    [
-      "hang",
-      "hung",
-      "hung"
-    ],
-    [
-      "have",
-      "had",
-      "had"
-    ],
-    [
-      "know",
-      "knew",
-      "known"
-    ],
-    [
-      "make",
-      "made",
-      "made"
-    ],
-    [
-      "meet",
-      "met",
-      "met"
-    ],
-    [
-      "put",
-      "put",
-      "put"
-    ],
-    [
-      "read",
-      "read",
-      "read"
-    ],
-    [
-      "ride",
-      "rode",
-      "ridden"
-    ],
-    [
-      "ring",
-      "rang",
-      "rung"
-    ],
-    [
-      "run",
-      "ran",
-      "run"
-    ],
-    [
-      "say",
-      "said",
-      "said"
-    ],
-    [
-      "see",
-      "saw",
-      "seen"
-    ],
-    [
-      "send",
-      "sent",
-      "sent"
-    ],
-    [
-      "sing",
-      "sang",
-      "sung"
-    ],
-    [
-      "sit",
-      "sat",
-      "sat"
-    ],
-    [
-      "speak",
-      "spoke",
-      "spoken"
-    ],
-    [
-      "sweep",
-      "swept",
-      "swept"
-    ],
-    [
-      "swim",
-      "swam",
-      "swum"
-    ],
-    [
-      "take",
-      "took",
-      "taken"
-    ],
-    [
-      "tell",
-      "told",
-      "told"
-    ],
-    [
-      "think",
-      "thought",
-      "thought"
-    ],
-    [
-      "throw",
-      "threw",
-      "thrown"
-    ],
-    [
-      "wake",
-      "woke",
-      "woken"
-    ],
-    [
-      "wear",
-      "wore",
-      "worn"
-    ],
-    [
-      "win",
-      "won",
-      "won"
-    ],
-    [
-      "write",
-      "wrote",
-      "written"
-    ],
-    [
-      "fight",
-      "fought",
-      "fought"
-    ],
-    [
-      "grow",
-      "grew",
-      "grown"
-    ],
-    [
-      "light",
-      "lit",
-      "lit"
-    ],
-    [
-      "lose",
-      "lost",
-      "lost"
-    ],
-    [
-      "pay",
-      "paid",
-      "paid"
-    ],
-    [
-      "rise",
-      "rose",
-      "risen"
-    ],
-    [
-      "(Regular) tidy / wrap",
-      "tidied / wrapped",
-      "tidied / wrapped"
-    ]
-  ],
-  "PRONOUN_TABLE": [
-    [
-      "I",
-      "me",
-      "my",
-      "mine"
-    ],
-    [
-      "We",
-      "us",
-      "our",
-      "ours"
-    ],
-    [
-      "You",
-      "you",
-      "your",
-      "yours"
-    ],
-    [
-      "They",
-      "them",
-      "their",
-      "theirs"
-    ],
-    [
-      "He",
-      "him",
-      "his",
-      "his"
-    ],
-    [
-      "She",
-      "her",
-      "her",
-      "hers"
-    ],
-    [
-      "It",
-      "it",
-      "its",
-      "—"
-    ]
-  ],
-  "GRAMMAR_CHEATS": [
-    {
-      "t": "Ch 1: should / shouldn't + Base Verb & Adverbs of Manner",
-      "b": "• Always use a base verb after should / shouldn't (no -s/-ing/to).<br>• Adverbs modify verbs: +ly (politely), -y → -ily (tidily, noisily), -le → -ly (gently), irregular: good → well; same form: early, late, fast, hard."
-    },
-    {
-      "t": "Ch 2: Prepositions, each other / one another & Adverbs of Degree",
-      "b": "• + to: nice / mean / say sorry / lie / listen / talk to<br>• + with: share / quarrel / argue / discuss / get on / help ... with<br>• + of: jealous / proud / afraid / take care / make fun of<br>• + at / after / on: laugh / shout at, look after, play tricks on<br>• 2 people → each other; 3+ people → one another.<br>• so / very / really / a bit / a little + adjective (e.g. a bit nervous)."
-    },
-    {
-      "t": "Ch 3: in vs with & Relative Pronoun who",
-      "b": "• in + clothes / shoes / gloves / bow tie (in the vest / sandals / mittens).<br>• with + body features / glasses / accessories / items carried (with the curly hair / glasses / backpack).<br>• who + is / are + V-ing (never repeat he/she: the girl who is singing)."
-    },
-    {
-      "t": "Ch 4: Possessive Pronouns & Whose (Singular / Plural)",
-      "b": "• mine, yours, his, hers, ours, theirs (NO noun after them, NO apostrophe).<br>• Singular: Whose mirror is this? It's hers. | Plural (earrings/goggles/headphones): Whose earrings are these? They're theirs.<br>• belong(s) to + object pronoun (me / him / her / us / them)."
-    },
-    {
-      "t": "Ch 5: Present Perfect & already / just / yet",
-      "b": "• Form: has (he/she/it) / have (I/you/we/they) + past participle (p.p.).<br>• already / just in positive sentences (between has/have and p.p.; already can also be at the end).<br>• yet at the end of questions and negative sentences."
-    },
-    {
-      "t": "Ch 6: ever / never & Present Perfect vs Simple Past",
-      "b": "• ever in questions; never (do not use haven't with never).<br>• Frequency: once, twice, three times (not one time / two times).<br>• have been to (visited & returned) vs have gone to (still there).<br>• No specific past time → Present Perfect; specific past time (yesterday, last year, ago) → Simple Past!"
-    }
-  ]
-};

@@ -1,4 +1,4 @@
-// 普通話溫習 — 筆試資料（第 1–7 課＋總複習，共 112 題；含 P0 標準化 metadata）
+// 普通話溫習 — 筆試資料（第 1–7 課＋總複習，共 126 題；含 P0 標準化 metadata）
 window.PTH_UNITS = [
   {
     "id": "U1",
@@ -3725,6 +3725,483 @@ window.PTH_WRITTEN_BANK = [
       "P2",
       "vocab",
       "L2",
+      "EX"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u1_09",
+    "unit": "U1",
+    "period": "P1",
+    "type": "tone",
+    "level": "L2",
+    "ex": false,
+    "speech": "這家澳門老字號做的杏仁餅十分地道。",
+    "stem": "在「這家澳門老字號做的杏仁餅十分地道」中，「地道」表示正宗、純正，正確讀音應為：",
+    "options": [
+      "dì dào（「道」讀第四聲）",
+      "dí dào（「地」讀第二聲）",
+      "dì dao（「道」讀輕聲）",
+      "de dào（「地」讀輕聲）"
+    ],
+    "answer": 2,
+    "explain": "「地道」讀輕聲 dì dao 時意思是「正宗、真正」；若讀第四聲 dì dào 則指「地下通道」，輕聲能區別詞義。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U1",
+    "knowledgePoint": "U1 輕聲辨識（看病）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 25,
+    "tags": [
+      "U1",
+      "P1",
+      "tone",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u1_10",
+    "unit": "U1",
+    "period": "P1",
+    "type": "tone",
+    "level": "L3",
+    "ex": false,
+    "speech": "爸爸，咱們去看看妹妹吧。",
+    "stem": "下列哪一個句子中，【】內的字全部都要讀輕聲？",
+    "options": [
+      "醫【生】給了我們很重【要】的意【見】。",
+      "今天天【氣】晴【朗】，大【家】去郊遊。",
+      "圖書【館】裏有許多漂【亮】的畫【冊】。",
+      "爸【爸】，咱【們】去看【看】妹【妹】【吧】。"
+    ],
+    "answer": 3,
+    "explain": "疊音親屬稱謂第二字（爸、妹）、代詞後綴（們）、重疊動詞第二字（看）及句末語氣詞（吧）全部讀輕聲。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U1",
+    "knowledgePoint": "U1 輕聲辨識（看病）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 25,
+    "tags": [
+      "U1",
+      "P1",
+      "tone",
+      "L3",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u2_10",
+    "unit": "U2",
+    "period": "P1",
+    "type": "pinyin",
+    "level": "L2",
+    "ex": false,
+    "stem": "根據普通話韻母「iu（iou 省寫）」與「iao」的標調規則，下列哪一組拼音的聲調位置【完全正確】？",
+    "options": [
+      "xīu xi（休息）、pí qíu（皮球）",
+      "xiū xi（休息）、liǔ shù（柳樹）",
+      "xīao niǎo（小鳥）、yōu xìu（優秀）",
+      "niú nǎi（牛奶）、tīao wǔ（跳舞）"
+    ],
+    "answer": 1,
+    "explain": "「i、u 並列標在後」，故「休、球、柳、秀」的聲調都標在 u 上（xiū、qiú、liǔ、xiù）；而 iao 有 a 必須標在 a 上（xiǎo、tiào）。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U2",
+    "knowledgePoint": "U2 iao / iu 韻母與聲調（受傷了）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 25,
+    "tags": [
+      "U2",
+      "P1",
+      "pinyin",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u3_13",
+    "unit": "U3",
+    "period": "P1",
+    "type": "pinyin",
+    "level": "L3",
+    "ex": false,
+    "speech": "戴上新眼鏡後，他看黑板上的拼音安靜又專心。",
+    "stem": "「戴上新眼【鏡】後，他看黑板上的拼【音】格外用【心】。」句中三個加括號字的韻母依次是：",
+    "options": [
+      "in → ing → in",
+      "in → in → ing",
+      "ing → in → in",
+      "ing → ing → in"
+    ],
+    "answer": 2,
+    "explain": "「鏡（jìng）」是後鼻音 ing；「音（yīn）」和「心（xīn）」都是前鼻音 in，切勿受粵語影響把「鏡、音」混淆。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U3",
+    "knowledgePoint": "U3 in / ing 與同音字（我是近視眼）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 25,
+    "tags": [
+      "U3",
+      "P1",
+      "pinyin",
+      "L3",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u4_19",
+    "unit": "U4",
+    "period": "P2",
+    "type": "pinyin",
+    "level": "L2",
+    "ex": false,
+    "speech": "院子裏飄來一陣烤肉香，大家連忙上前幫忙。",
+    "stem": "「【院】子裏飄來一陣烤肉【香】，大家連忙上【前】幫忙。」三個括號字的韻母依次是：",
+    "options": [
+      "ian → iang → üan",
+      "üan → ian → iang",
+      "iang → üan → ian",
+      "üan → iang → ian"
+    ],
+    "answer": 3,
+    "explain": "「院（yuàn）」整體認讀音節含 üan（圓唇）；「香（xiāng）」是後鼻音 iang；「前（qián）」是前鼻音 ian。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U4",
+    "knowledgePoint": "U4 ian / üan / iang 韻母辨析（燒烤樂）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 25,
+    "tags": [
+      "U4",
+      "P2",
+      "pinyin",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u4_20",
+    "unit": "U4",
+    "period": "P2",
+    "type": "vocab",
+    "level": "L2",
+    "ex": false,
+    "stem": "把粵語口語「唔該幫我搣開塊麵包，再扭開個水樽蓋」改寫成規範普通話，最恰當的是：",
+    "options": [
+      "麻煩幫我撕破麵包，再轉開水樽蓋。",
+      "請幫我切開麵包，再掀開水瓶蓋。",
+      "麻煩幫我掰開麵包，再擰開水瓶蓋。",
+      "唔該幫我拉開麵包，再扭開水壺蓋。"
+    ],
+    "answer": 2,
+    "explain": "雙手把食物分開在普通話用「掰（bāi）開」；旋轉打開瓶蓋在普通話用「擰（nǐng）開」，「水樽」應作「水瓶」。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U4",
+    "knowledgePoint": "U4 ian / üan / iang 韻母辨析（燒烤樂）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 25,
+    "tags": [
+      "U4",
+      "P2",
+      "vocab",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u5_21",
+    "unit": "U5",
+    "period": "P2",
+    "type": "pinyin",
+    "level": "L3",
+    "ex": false,
+    "speech": "知識、支持、紙張",
+    "stem": "下列哪一組詞語中，每個字的聲母【全部都是翹舌音（zh / ch / sh）】？",
+    "options": [
+      "知識（zhī shi）、支持（zhī chí）、紙張（zhǐ zhāng）",
+      "自己（zì jǐ）、尺子（chǐ zi）、市場（shì chǎng）",
+      "思想（sī xiǎng）、廚師（chú shī）、洗碗（xǐ wǎn）",
+      "早餐（zǎo cān）、燒烤（shāo kǎo）、休息（xiū xi）"
+    ],
+    "answer": 0,
+    "explain": "A 組「知、識、支、持、紙、張」全屬翹舌音 zh/ch/sh；B 混入平舌音「自、子（z）」；C 混入「思（s）、想、洗（x）」；D 混入「早（z）、餐（c）、休、息（x）」。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U5",
+    "knowledgePoint": "U5 j q x / zh ch sh / z c s 聲母（幫忙做菜）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 25,
+    "tags": [
+      "U5",
+      "P2",
+      "pinyin",
+      "L3",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u5_22",
+    "unit": "U5",
+    "period": "P2",
+    "type": "vocab",
+    "level": "L2",
+    "ex": false,
+    "stem": "弟弟聞到栗子燜雞的香味，用粵語說：「呢味餸好香，搞到我好為食！」改為地道普通話應說：",
+    "options": [
+      "這味餸真香，搞得我好貪吃！",
+      "這道菜真香，把我都看饞了！",
+      "這個菜好香，令我很口渴了！",
+      "這碟餸太香，弄得我好肚餓！"
+    ],
+    "answer": 1,
+    "explain": "粵語「呢味餸」普通話說「這道菜」；看見美食嘴饞想吃（為食），課本規範用字為「饞（chán）」。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U5",
+    "knowledgePoint": "U5 j q x / zh ch sh / z c s 聲母（幫忙做菜）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 25,
+    "tags": [
+      "U5",
+      "P2",
+      "vocab",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u6_17",
+    "unit": "U6",
+    "period": "P2",
+    "type": "pinyin",
+    "level": "L3",
+    "ex": false,
+    "speech": "山坡、肥胖、踏步、特別",
+    "stem": "粵語與普通話的送氣音常有差異。下列哪一組字在普通話中【全部讀送氣聲母（p 或 t）】？",
+    "options": [
+      "海豹、山坡、踏步、盾牌",
+      "肥胖、編寫、舵手、特別",
+      "山坡、肥胖、踏步、特別",
+      "海豹、編寫、舵手、盾牌"
+    ],
+    "answer": 2,
+    "explain": "「坡（pō）、胖（pàng）」聲母為送氣音 p；「踏（tà）、特（tè）」聲母為送氣音 t。至於「豹、編（b）」與「舵、盾（d）」皆為不送氣音。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U6",
+    "knowledgePoint": "U6 易錯聲母 b / p / d / t（海洋公園）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 25,
+    "tags": [
+      "U6",
+      "P2",
+      "pinyin",
+      "L3",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u6_18",
+    "unit": "U6",
+    "period": "P2",
+    "type": "vocab",
+    "level": "L3",
+    "ex": false,
+    "stem": "把粵語「我哋搭纜車上山睇海豚，排隊時千祈唔好打尖」改為規範普通話，最準確的是：",
+    "options": [
+      "咱們搭纜車上山望海豚，排隊時千祈不要打尖。",
+      "我們坐纜車上山看海豚，排隊時千萬別尖叫。",
+      "我們拉纜車上山瞅海豚，排隊時一定別推人。",
+      "我們坐纜車上山看海豚，排隊時千萬別插隊。"
+    ],
+    "answer": 3,
+    "explain": "粵語對譯：「我哋→我們／咱們」、「搭→坐／乘」、「睇→看」、「千祈唔好→千萬別」、「打尖→插隊」。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U6",
+    "knowledgePoint": "U6 易錯聲母 b / p / d / t（海洋公園）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 25,
+    "tags": [
+      "U6",
+      "P2",
+      "vocab",
+      "L3",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u7_16",
+    "unit": "U7",
+    "period": "P2",
+    "type": "vocab",
+    "level": "L2",
+    "ex": false,
+    "stem": "結合第 7 課「雙字近義詞單用」規律，普通話口語說「太陽很大，冰淇淋快＿＿了；走路走太久，小腿有點＿＿」，空格依次應填：",
+    "options": [
+      "溶 ／ 軟",
+      "化 ／ 酸",
+      "融 ／ 累",
+      "水 ／ 痛"
+    ],
+    "answer": 1,
+    "explain": "課本 p.47 近義詞單用：「溶化」單用取「化」（快化了）；「酸軟」單用取「酸」（小腿有點酸）。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U7",
+    "knowledgePoint": "U7 近義詞單用與規範用字（遊澳門）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 25,
+    "tags": [
+      "U7",
+      "P2",
+      "vocab",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "u7_17",
+    "unit": "U7",
+    "period": "P2",
+    "type": "vocab",
+    "level": "L3",
+    "ex": false,
+    "speech": "這張照片兒拍虛了，麻煩你幫我刪掉，再照一張。",
+    "stem": "在大三巴牌坊拍照時，想把粵語「呢張相影矇咗，唔該幫我刪咗佢再影過一張」轉成地道普通話，應該說：",
+    "options": [
+      "這張照片兒拍虛了，麻煩你幫我刪掉，再照一張。",
+      "這幅相片影矇了，唔該你幫我擦掉，再影一張。",
+      "這張相片拍暗了，請你幫我丟掉，再拍多一幅。",
+      "這張照片兒照壞了，勞駕幫我關掉，再看一張。"
+    ],
+    "answer": 0,
+    "explain": "課本 p.49–50 攝影地道用語：「影相→拍照／照相」、「相片→照片兒」、「影矇咗（對焦不清）→拍虛了」、「刪咗佢→刪掉」。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "U7",
+    "knowledgePoint": "U7 近義詞單用與規範用字（遊澳門）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 25,
+    "tags": [
+      "U7",
+      "P2",
+      "vocab",
+      "L3",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "r1_15",
+    "unit": "R1",
+    "period": "P2",
+    "type": "match",
+    "level": "L2",
+    "ex": false,
+    "stem": "【粵普生活口語配對】請將左側的粵語日常說法與右側地道的普通話表達配對：",
+    "pairs": [
+      {
+        "left": "扭開水樽蓋",
+        "right": "擰開水瓶蓋"
+      },
+      {
+        "left": "影相影矇咗",
+        "right": "拍照拍虛了"
+      },
+      {
+        "left": "排隊唔好打尖",
+        "right": "排隊別插隊"
+      },
+      {
+        "left": "雪糕快溶喇",
+        "right": "冰淇淋快化了"
+      }
+    ],
+    "explain": "掌握高頻粵普差異詞：扭開→擰開、影矇咗→拍虛了、打尖→插隊、雪糕溶→冰淇淋化。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "R1",
+    "knowledgePoint": "R1 總複習（輕聲、拼音、用字與謎語）",
+    "cognitiveLevel": "understand",
+    "difficulty": "L2",
+    "estSeconds": 45,
+    "tags": [
+      "R1",
+      "P2",
+      "match",
+      "L2",
+      "core"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "r1_16",
+    "unit": "R1",
+    "period": "P2",
+    "type": "match",
+    "level": "L3",
+    "ex": true,
+    "stem": "【易混讀音挑戰配對】請將下列容易混淆的詞語與正確普通話拼音配對：",
+    "pairs": [
+      {
+        "left": "地道（形容正宗）",
+        "right": "dì dao"
+      },
+      {
+        "left": "地道（地下通道）",
+        "right": "dì dào"
+      },
+      {
+        "left": "簡化（前鼻音）",
+        "right": "jiǎn huà"
+      },
+      {
+        "left": "講話（後鼻音）",
+        "right": "jiǎng huà"
+      }
+    ],
+    "explain": "輕聲能區別「地道」詞義（dì dao 正宗 vs dì dào 地下通道）；「簡（jiǎn）」與「講（jiǎng）」則分別為 ian 與 iang。",
+    "subject": "pth",
+    "grade": "P5A",
+    "unitCode": "R1",
+    "knowledgePoint": "R1 總複習（輕聲、拼音、用字與謎語）",
+    "cognitiveLevel": "apply",
+    "difficulty": "L3",
+    "estSeconds": 45,
+    "tags": [
+      "R1",
+      "P2",
+      "match",
+      "L3",
       "EX"
     ],
     "version": "1.0.0"
