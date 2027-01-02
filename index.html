@@ -261,14 +261,18 @@
         <h1>溫習平台</h1>
       </div>
       <nav class="portal-tabs" role="tablist" aria-label="首頁分頁">
-        <button type="button" role="tab" id="tabModules" class="tab-btn active" data-ptab="modules" aria-selected="true" aria-controls="panel-modules">溫習模組</button>
-        <button type="button" role="tab" id="tabCountdown" class="tab-btn" data-ptab="countdown" aria-selected="false" aria-controls="panel-countdown">測驗倒數<span class="portal-tab-badge hidden" id="cdTabBadge">0</span></button>
+        <button type="button" role="tab" id="tabCountdown" class="tab-btn active" data-ptab="countdown" aria-selected="true" aria-controls="panel-countdown">測驗倒數<span class="portal-tab-badge hidden" id="cdTabBadge">0</span></button>
+        <button type="button" role="tab" id="tabModules" class="tab-btn" data-ptab="modules" aria-selected="false" aria-controls="panel-modules">溫習模組</button>
       </nav>
     </div>
   </header>
 
   <main class="shell">
-    <section id="panel-modules" role="tabpanel" aria-labelledby="tabModules">
+    <section id="panel-countdown" role="tabpanel" aria-labelledby="tabCountdown">
+      <section id="examCountdownSlot" class="exam-cd-bar" aria-label="近期測驗與考試倒數"></section>
+    </section>
+
+    <section id="panel-modules" role="tabpanel" aria-labelledby="tabModules" class="hidden">
       <div class="filter-row">
         <div class="filter-pills" id="filterPills" role="tablist" aria-label="篩選科目"></div>
         <div class="total-mistakes" id="totalMistakes">本機紀錄：讀取中…</div>
@@ -277,10 +281,6 @@
       <div class="grid" id="portalGrid"></div>
       <div id="milestoneBar" class="kid-milestone-bar" aria-label="成長里程碑"></div>
       <div id="versionStrip" style="margin-top:12px;font-size:0.78rem;color:#64748b;" aria-label="題庫版本資訊"></div>
-    </section>
-
-    <section id="panel-countdown" role="tabpanel" aria-labelledby="tabCountdown" class="hidden">
-      <section id="examCountdownSlot" class="exam-cd-bar" aria-label="近期測驗與考試倒數"></section>
     </section>
   </main>
 
@@ -472,7 +472,7 @@
       const CAL_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
 
       function switchPortalTab(tabId, updateHash) {
-        const target = tabId === 'countdown' ? 'countdown' : 'modules';
+        const target = tabId === 'modules' ? 'modules' : 'countdown';
         const modPanel = document.getElementById('panel-modules');
         const cdPanel = document.getElementById('panel-countdown');
         if (modPanel) modPanel.classList.toggle('hidden', target !== 'modules');
@@ -483,7 +483,7 @@
           btn.setAttribute('aria-selected', act ? 'true' : 'false');
         });
         if (updateHash && window.history && typeof window.history.replaceState === 'function') {
-          try { window.history.replaceState(null, '', target === 'countdown' ? '#countdown' : '#modules'); } catch (e) {}
+          try { window.history.replaceState(null, '', target === 'modules' ? '#modules' : '#countdown'); } catch (e) {}
         }
       }
 
@@ -498,58 +498,104 @@
           if (allUpcoming.length > 0) {
             tabBadge.textContent = String(allUpcoming.length);
             tabBadge.classList.remove('hidden');
-            tabBadge.classList.toggle('is-urgent', allUpcoming[0].countdown.diff <= 2);
+            tabBadge.classList.toggle('is-urgent', allUpcoming[0].countdown.diff <= 3);
           } else {
             tabBadge.classList.add('hidden');
             tabBadge.classList.remove('is-urgent');
           }
         }
 
-        const countTag = allUpcoming.length
-          ? `<span class="exam-cd-count-tag">${allUpcoming.length} 場</span>`
-          : '';
+        const urgentList = allUpcoming.filter(x => x.countdown.diff <= 3);
+        const soonList = allUpcoming.filter(x => x.countdown.diff >= 4 && x.countdown.diff <= 7);
+        const calmList = allUpcoming.filter(x => x.countdown.diff > 7);
+
+        const countTag = urgentList.length
+          ? `<span class="exam-cd-count-tag is-urgent">${urgentList.length} 場臨近 · 共 ${allUpcoming.length} 場</span>`
+          : (allUpcoming.length ? `<span class="exam-cd-count-tag">${allUpcoming.length} 場</span>` : '');
+
+        const renderCalBadge = (c) => {
+          const calMain = c.diff === 0
+            ? `<div class="exam-cd-cal-main is-word">今天</div><div class="exam-cd-cal-sub">加油</div>`
+            : (c.diff === 1
+              ? `<div class="exam-cd-cal-main is-word">明天</div><div class="exam-cd-cal-sub">倒數 1 天</div>`
+              : `<div class="exam-cd-cal-main">${c.diff}<span class="exam-cd-cal-unit">天</span></div><div class="exam-cd-cal-sub">剩餘</div>`);
+          return `<div class="exam-cd-cal" aria-hidden="true">
+            <div class="exam-cd-cal-head">${escapeHtml(c.monthLabel)}</div>
+            <div class="exam-cd-cal-body">${calMain}</div>
+          </div>`;
+        };
+
+        const renderSpotCard = (item) => {
+          const c = item.countdown;
+          const sec = item.section || CD.SECTION_MAP.general;
+          const styleAttr = `--cd-color:${sec.color || '#34404a'};--cd-light:${sec.light || '#eaecef'};`;
+          const statusLbl = c.diff === 0 ? '今日考試' : (c.diff === 1 ? '明天上場' : `臨近倒數 · ${c.diff} 天`);
+          const scopeHtml = item.scope
+            ? `<div class="exam-cd-spot-scope">範圍：${escapeHtml(item.scope)}</div>`
+            : '';
+          const ctaHtml = sec.file
+            ? `<a class="exam-cd-spot-btn" href="${escapeHtml(sec.file)}" data-file="${escapeHtml(sec.file)}" data-title="${escapeHtml(sec.label)}">立即溫習 →</a>`
+            : '';
+          return `<div class="exam-cd-spot" style="${styleAttr}">
+            ${renderCalBadge(c)}
+            <div class="exam-cd-info">
+              <div class="exam-cd-row1">
+                <span class="exam-cd-spot-status">${statusLbl}</span>
+                <span class="exam-cd-type">${escapeHtml(item.type)}</span>
+                <span class="exam-cd-name">${escapeHtml(item.displayTitle)}</span>
+              </div>
+              <div class="exam-cd-date">${escapeHtml(c.dateWithWeekday)} · <span class="exam-cd-encourage">${escapeHtml(c.encourage)}</span></div>
+              ${scopeHtml}
+            </div>
+            ${ctaHtml}
+          </div>`;
+        };
+
+        const renderStdCard = (item, tier) => {
+          const c = item.countdown;
+          const sec = item.section || CD.SECTION_MAP.general;
+          const styleAttr = `--cd-color:${sec.color || '#34404a'};--cd-light:${sec.light || '#eaecef'};`;
+          const tierTag = tier === 'soon' ? '<span class="exam-cd-tier-tag">本週</span>' : '';
+          const scopeHtml = item.scope
+            ? `<div class="exam-cd-scope" title="${escapeHtml(item.scope)}">範圍：${escapeHtml(item.scope)}</div>`
+            : '';
+          const goHtml = sec.file ? '<span class="exam-cd-go">前往溫習 →</span>' : '';
+          const inner = `
+            ${renderCalBadge(c)}
+            <div class="exam-cd-info">
+              <div class="exam-cd-row1">
+                <span class="exam-cd-name">${escapeHtml(item.displayTitle)}</span>
+                <span class="exam-cd-type">${escapeHtml(item.type)}</span>
+                ${tierTag}
+              </div>
+              <div class="exam-cd-date">${escapeHtml(c.dateWithWeekday)}</div>
+              <div class="exam-cd-encourage">${escapeHtml(c.encourage)}</div>
+              ${scopeHtml}
+              <div class="exam-cd-prog-row">
+                <div class="exam-cd-prog-track"><div class="exam-cd-prog-fill" style="width:${c.progressPct}%"></div></div>
+                ${goHtml}
+              </div>
+            </div>`;
+          const cls = `exam-cd-card is-${tier}`;
+          if (sec.file) {
+            return `<a class="${cls}" style="${styleAttr}" href="${escapeHtml(sec.file)}" data-file="${escapeHtml(sec.file)}" data-title="${escapeHtml(sec.label)}">${inner}</a>`;
+          }
+          return `<div class="${cls}" style="${styleAttr}">${inner}</div>`;
+        };
 
         let bodyHtml = '';
         if (allUpcoming.length) {
-          const cardsHtml = allUpcoming.map(item => {
-            const c = item.countdown;
-            const sec = item.section || CD.SECTION_MAP.general;
-            const styleAttr = `--cd-color:${sec.color || '#34404a'};--cd-light:${sec.light || '#eaecef'};`;
-            const urgentCls = c.diff <= 1 ? ' is-urgent' : '';
-            const calMain = c.diff === 0
-              ? `<div class="exam-cd-cal-main is-word">今天</div><div class="exam-cd-cal-sub">加油</div>`
-              : (c.diff === 1
-                ? `<div class="exam-cd-cal-main is-word">明天</div><div class="exam-cd-cal-sub">倒數 1 天</div>`
-                : `<div class="exam-cd-cal-main">${c.diff}<span class="exam-cd-cal-unit">天</span></div><div class="exam-cd-cal-sub">剩餘</div>`);
-            const scopeHtml = item.scope
-              ? `<div class="exam-cd-scope" title="${escapeHtml(item.scope)}">範圍：${escapeHtml(item.scope)}</div>`
-              : '';
-            const goHtml = sec.file ? '<span class="exam-cd-go">前往溫習 →</span>' : '';
-            const inner = `
-              <div class="exam-cd-cal" aria-hidden="true">
-                <div class="exam-cd-cal-head">${escapeHtml(c.monthLabel)}</div>
-                <div class="exam-cd-cal-body">${calMain}</div>
-              </div>
-              <div class="exam-cd-info">
-                <div class="exam-cd-row1">
-                  <span class="exam-cd-name">${escapeHtml(item.displayTitle)}</span>
-                  <span class="exam-cd-type">${escapeHtml(item.type)}</span>
-                </div>
-                <div class="exam-cd-date">${escapeHtml(c.dateWithWeekday)}</div>
-                <div class="exam-cd-encourage">${escapeHtml(c.encourage)}</div>
-                ${scopeHtml}
-                <div class="exam-cd-prog-row">
-                  <div class="exam-cd-prog-track"><div class="exam-cd-prog-fill" style="width:${c.progressPct}%"></div></div>
-                  ${goHtml}
-                </div>
-              </div>`;
-            if (sec.file) {
-              return `<a class="exam-cd-card${urgentCls}" style="${styleAttr}" href="${escapeHtml(sec.file)}" data-file="${escapeHtml(sec.file)}" data-title="${escapeHtml(sec.label)}">${inner}</a>`;
-            }
-            return `<div class="exam-cd-card${urgentCls}" style="${styleAttr}">${inner}</div>`;
-          }).join('');
-
-          bodyHtml = `<div class="exam-cd-grid">${cardsHtml}</div>`;
+          const parts = [];
+          if (urgentList.length) {
+            parts.push(`<div class="exam-cd-spot-list">${urgentList.map(renderSpotCard).join('')}</div>`);
+          }
+          if (soonList.length) {
+            parts.push(`<div class="exam-cd-group-head is-soon">本週備戰（${soonList.length} 場）</div><div class="exam-cd-grid">${soonList.map(x => renderStdCard(x, 'soon')).join('')}</div>`);
+          }
+          if (calmList.length) {
+            parts.push(`<div class="exam-cd-group-head">較後規劃（${calmList.length} 場）</div><div class="exam-cd-grid">${calmList.map(x => renderStdCard(x, 'calm')).join('')}</div>`);
+          }
+          bodyHtml = parts.join('');
         } else {
           bodyHtml = `<div class="exam-cd-empty-card">
             <div class="exam-cd-empty-left">
@@ -855,15 +901,21 @@
           const wrongPill = (s.ready && m > 0) ? `<span class="mini-pill has-wrong">錯題 ${m}</span>` : '';
           const duePill = (s.ready && dueSubj > 0) ? `<span class="mini-pill" style="background:var(--subj-light);color:var(--subj-color);">到期 ${dueSubj}</span>` : '';
           const nearestCd = (s.ready && CD) ? CD.getNearestForSection(s.id) : null;
-          const cdPill = nearestCd
-            ? `<span class="mini-pill cd-${nearestCd.countdown.urgency}" title="${escapeHtml(nearestCd.displayTitle)}（${escapeHtml(nearestCd.date)}）">${escapeHtml(CD.formatMiniLabel(nearestCd))}</span>`
+          const isUrgentCd = Boolean(nearestCd && nearestCd.countdown.diff <= 3);
+          const cdTitle = nearestCd ? `${escapeHtml(nearestCd.displayTitle)}（${escapeHtml(nearestCd.date)}）` : '';
+          const cdLabel = nearestCd ? escapeHtml(CD.formatMiniLabel(nearestCd)) : '';
+          const headBadge = isUrgentCd
+            ? `<span class="card-urgent-badge" title="${cdTitle}">${cdLabel}</span>`
+            : badge;
+          const cdPill = (nearestCd && !isUrgentCd)
+            ? `<span class="mini-pill cd-${nearestCd.countdown.urgency}" title="${cdTitle}">${cdLabel}</span>`
             : '';
           const countPill = s.ready ? `<span class="mini-pill">${s.countLabel}</span>` : '';
           const btnHtml = s.ready
             ? `<a class="open-btn" href="${s.file}" data-file="${s.file}" data-title="${s.title}">進入 →</a>`
             : `<span class="open-btn disabled">尚未建立</span>`;
 
-          return `<article class="portal-card${s.ready ? '' : ' coming-soon'}" style="${styleAttr}">
+          return `<article class="portal-card${s.ready ? '' : ' coming-soon'}${isUrgentCd ? ' has-urgent-exam' : ''}" style="${styleAttr}">
             <div class="card-accent-bar"></div>
             <div class="card-body">
               <div class="card-head" style="align-items:center;">
@@ -871,7 +923,7 @@
                   <div class="subj-icon">${s.icon}</div>
                   <h2 class="card-title">${s.title}</h2>
                 </div>
-                ${badge}
+                ${headBadge}
               </div>
               <div class="card-footer">
                 <div class="meta-tags">
@@ -906,14 +958,13 @@
         btn.addEventListener('click', () => switchPortalTab(btn.dataset.ptab, true));
       });
       window.addEventListener('hashchange', () => {
-        if (location.hash === '#countdown') switchPortalTab('countdown', false);
-        else if (location.hash === '#modules') switchPortalTab('modules', false);
+        switchPortalTab(location.hash === '#modules' ? 'modules' : 'countdown', false);
       });
 
       renderFilters();
       renderCountdownBar();
       renderGrid();
-      if (location.hash === '#countdown') switchPortalTab('countdown', false);
+      switchPortalTab(location.hash === '#modules' ? 'modules' : 'countdown', false);
     })();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {

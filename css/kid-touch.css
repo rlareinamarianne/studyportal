@@ -762,6 +762,10 @@ textarea:focus-visible,
   background: var(--bg-soft, #eaecef);
   color: var(--muted, #5e6a75);
 }
+.exam-cd-count-tag.is-urgent {
+  background: #efd4d1;
+  color: #8c2d25;
+}
 .exam-cd-actions {
   display: inline-flex;
   align-items: center;
@@ -990,32 +994,134 @@ a.exam-cd-card:hover {
   color: var(--cd-color, #34404a);
   white-space: nowrap;
 }
-.exam-cd-more-bar {
+/* 三級分層：極近焦點橫幅卡（<=3天）、本週備戰（4-7天）、較後規劃（>7天） */
+.exam-cd-spot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exam-cd-spot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid #edf0f3;
-  font-size: 0.82rem;
-  color: var(--muted, #5e6a75);
-}
-.exam-cd-more-btn {
-  min-height: 44px;
-  padding: 0 10px;
-  border: none;
-  background: transparent;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 12px !important;
+  border: 1px solid #d9a49c;
+  border-left: 6px solid var(--cd-color, #34404a);
+  background: #fcf6f4;
   color: var(--text, #1f262c);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  border-radius: 8px !important;
-  touch-action: manipulation;
+  animation: cdUrgentGlow 3.2s ease-in-out infinite;
 }
-.exam-cd-more-btn:hover {
-  background: var(--bg-soft, #eaecef);
+.exam-cd-spot .exam-cd-cal {
+  width: 76px;
+}
+.exam-cd-spot .exam-cd-cal-head {
+  font-size: 0.78rem;
+  padding: 5px 6px;
+}
+.exam-cd-spot .exam-cd-cal-main {
+  font-size: 1.6rem;
+}
+.exam-cd-spot .exam-cd-cal-main.is-word {
+  font-size: 1.18rem;
+}
+.exam-cd-spot .exam-cd-name {
+  font-size: 1.04rem;
+}
+.exam-cd-spot-status {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #efd4d1;
+  color: #8c2d25;
+  white-space: nowrap;
+}
+.exam-cd-spot-scope {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e9d2ce;
+  border-left: 3px solid var(--cd-color, #34404a);
+  color: #2d3741;
+  margin-top: 3px;
+}
+.exam-cd-spot-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px !important;
+  background: var(--cd-color, #34404a);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease;
+}
+.exam-cd-spot-btn:hover {
+  opacity: 0.9;
+}
+.exam-cd-group-head {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--muted, #5e6a75);
+  margin: 14px 0 8px;
+  letter-spacing: 0.02em;
+}
+.exam-cd-group-head:first-child {
+  margin-top: 0;
+}
+.exam-cd-group-head.is-soon {
+  color: #7c5216;
+}
+.exam-cd-card.is-soon {
+  background: #fdfaf3;
+  border-color: #e4cfa8;
+}
+.exam-cd-card.is-calm {
+  background: #f8f9fb;
+  border-color: #dce2e8;
+}
+.exam-cd-tier-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #f1e2c5;
+  color: #7c5216;
+  white-space: nowrap;
+}
+.portal-card.has-urgent-exam {
+  border-color: #d9a49c;
+}
+.portal-card.has-urgent-exam .card-accent-bar {
+  height: 7px;
+}
+.card-urgent-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #efd4d1;
+  color: #8c2d25;
+  border: 1px solid #dfb8b4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .exam-cd-spot {
+    flex-wrap: wrap;
+  }
+  .exam-cd-spot-btn {
+    width: 100%;
+    margin-top: 4px;
+  }
 }
 
 /* 空狀態柔和虛線引導卡 */
@@ -1043,7 +1149,7 @@ a.exam-cd-card:hover {
   gap: 8px;
 }
 
-/* 三級低飽和護眼提醒色（>7天 柔和中性灰｜3-7天 溫和暖色｜0-2天 清晰強調色） */
+/* 三級低飽和護眼提醒色（>7天 柔和中性灰｜4-7天 溫和暖色｜0-3天 清晰強調色） */
 .cd-calm {
   background: #f1f4f7;
   border-color: #d6dde5;

@@ -97,7 +97,7 @@
     if (diff > 1) {
       return {
         valid: true, diff, statusText: `還有 ${diff} 天`,
-        urgency: diff > 7 ? 'calm' : (diff >= 3 ? 'soon' : 'urgent'),
+        urgency: diff > 7 ? 'calm' : (diff >= 4 ? 'soon' : 'urgent'),
         state: 'upcoming', monthLabel, dateWithWeekday, encourage, progressPct
       };
     }

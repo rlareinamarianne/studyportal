@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-platform-v25';
+const CACHE_NAME = 'study-platform-v26';
 const CORE_ASSETS = [
   "./",
   "./index.html",
