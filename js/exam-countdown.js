@@ -22,15 +22,17 @@
   const PARENT_PIN = '1234';
 
   const SECTIONS = [
-    { id: 'chi_review', label: '中文科溫習', baseName: '中文科', file: 'chinese.html' },
-    { id: 'chi_dictation', label: '中文科默書', baseName: '中文科默書', file: 'chi_dictation.html' },
-    { id: 'eng_review', label: 'English Review', baseName: '英文科', file: 'eng.html' },
-    { id: 'eng_dictation', label: 'English Dictation', baseName: '英文默書', file: 'eng_dictation.html' },
-    { id: 'math_review', label: '數學科溫習', baseName: '數學科', file: 'math.html' },
-    { id: 'gs_review', label: '常識科溫習', baseName: '常識科', file: 'gs.html' },
-    { id: 'pth_review', label: '普通話溫習', baseName: '普通話', file: 'putonghua.html' },
-    { id: 'general', label: '全科／其他', baseName: '全科', file: '' }
+    { id: 'chi_review', label: '中文科溫習', baseName: '中文科', file: 'chinese.html', color: '#565272', light: '#e7e6ef' },
+    { id: 'chi_dictation', label: '中文科默書', baseName: '中文科默書', file: 'chi_dictation.html', color: '#565272', light: '#e7e6ef' },
+    { id: 'eng_review', label: 'English Review', baseName: '英文科', file: 'eng.html', color: '#2b5f6e', light: '#dfedf0' },
+    { id: 'eng_dictation', label: 'English Dictation', baseName: '英文默書', file: 'eng_dictation.html', color: '#2b5f6e', light: '#dfedf0' },
+    { id: 'math_review', label: '數學科溫習', baseName: '數學科', file: 'math.html', color: '#335c81', light: '#e0ecf5' },
+    { id: 'gs_review', label: '常識科溫習', baseName: '常識科', file: 'gs.html', color: '#456850', light: '#dce8db' },
+    { id: 'pth_review', label: '普通話溫習', baseName: '普通話', file: 'putonghua.html', color: '#626b54', light: '#e7eae1' },
+    { id: 'general', label: '全科／其他', baseName: '全科', file: '', color: '#34404a', light: '#eaecef' }
   ];
+
+  const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
 
   const SECTION_MAP = Object.create(null);
   const FILE_MAP = Object.create(null);
@@ -64,32 +66,57 @@
     return `${y}-${m}-${day}`;
   }
 
+  function getEncourageText(diff) {
+    if (diff < 0) return '此日程已結束';
+    if (diff === 0) return '今日上場，發揮平日水準';
+    if (diff === 1) return '明天上場，今晚早點休息';
+    if (diff <= 3) return '最後衝刺，重點複習錯題';
+    if (diff <= 7) return '進入備戰期，每天練一點';
+    return '時間充裕，按步穩健溫習';
+  }
+
   /** 以裝置本地午夜 00:00 對齊計算日曆天數差 */
   function calcCountdown(dateStr, nowDate) {
     const target = parseLocalDate(dateStr);
     if (!target) {
-      return { valid: false, diff: NaN, statusText: '日期無效', urgency: 'expired', state: 'invalid' };
+      return {
+        valid: false, diff: NaN, statusText: '日期無效', urgency: 'expired', state: 'invalid',
+        monthLabel: '', dateWithWeekday: '', encourage: '', progressPct: 0
+      };
     }
     const ref = nowDate instanceof Date ? nowDate : new Date();
     const todayMidnight = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate());
     const diff = Math.round((target.getTime() - todayMidnight.getTime()) / 86400000);
+    const monthLabel = `${target.getMonth() + 1}月`;
+    const dateWithWeekday = `${target.getMonth() + 1}/${target.getDate()}（${WEEKDAYS[target.getDay()]}）`;
+    const encourage = getEncourageText(diff);
+    const progressPct = diff < 0
+      ? 100
+      : Math.max(10, Math.min(100, Math.round(((14 - Math.min(diff, 14)) / 14) * 100)));
 
     if (diff > 1) {
       return {
-        valid: true,
-        diff,
-        statusText: `還有 ${diff} 天`,
+        valid: true, diff, statusText: `還有 ${diff} 天`,
         urgency: diff > 7 ? 'calm' : (diff >= 3 ? 'soon' : 'urgent'),
-        state: 'upcoming'
+        state: 'upcoming', monthLabel, dateWithWeekday, encourage, progressPct
       };
     }
     if (diff === 1) {
-      return { valid: true, diff: 1, statusText: '明天', urgency: 'urgent', state: 'tomorrow' };
+      return {
+        valid: true, diff: 1, statusText: '明天', urgency: 'urgent', state: 'tomorrow',
+        monthLabel, dateWithWeekday, encourage, progressPct
+      };
     }
     if (diff === 0) {
-      return { valid: true, diff: 0, statusText: '今天', urgency: 'urgent', state: 'today' };
+      return {
+        valid: true, diff: 0, statusText: '今天', urgency: 'urgent', state: 'today',
+        monthLabel, dateWithWeekday, encourage, progressPct
+      };
     }
-    return { valid: true, diff, statusText: '已結束', urgency: 'expired', state: 'expired' };
+    return {
+      valid: true, diff, statusText: '已結束', urgency: 'expired', state: 'expired',
+      monthLabel, dateWithWeekday, encourage, progressPct
+    };
   }
 
   function sanitizeItem(raw) {
@@ -99,8 +126,9 @@
     const date = String(raw.date || '').trim();
     if (!parseLocalDate(date)) return null;
     const title = String(raw.title || '').trim().slice(0, 40);
+    const scope = String(raw.scope == null ? '' : raw.scope).trim().slice(0, 120);
     const id = String(raw.id || '').trim() || `cd_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-    return { id, sectionId, type, title, date };
+    return { id, sectionId, type, title, date, scope };
   }
 
   function load() {

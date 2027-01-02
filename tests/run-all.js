@@ -270,32 +270,55 @@ test('regression:no showConfirm crash, no plaintext PIN leak, no Chinese in eng_
   assert(!/[\u4e00-\u9fff]/.test(engGenCode), 'Chinese text found in eng_gen.js runtime output');
 });
 
-test('feature:StudyCountdown local midnight diff, CRUD, sorting, clearExpired & PIN', () => {
+test('feature:StudyCountdown local midnight diff, scope, helpers, CRUD, clearExpired & PIN', () => {
   const cd = require(path.join(ROOT, 'js', 'exam-countdown.js'));
-  const ref = new Date(2027, 0, 10, 23, 55, 0); // 2027-01-10 23:55 local
-  assert.strictEqual(cd.calcCountdown('2027-01-10', ref).statusText, '今天');
-  assert.strictEqual(cd.calcCountdown('2027-01-11', ref).statusText, '明天');
-  assert.strictEqual(cd.calcCountdown('2027-01-15', ref).statusText, '還有 5 天');
-  assert.strictEqual(cd.calcCountdown('2027-01-15', ref).urgency, 'soon');
-  assert.strictEqual(cd.calcCountdown('2027-01-20', ref).urgency, 'calm');
-  assert.strictEqual(cd.calcCountdown('2027-01-12', ref).urgency, 'urgent');
-  assert.strictEqual(cd.calcCountdown('2027-01-09', ref).statusText, '已結束');
+  const ref = new Date(2027, 0, 10, 23, 55, 0); // 2027-01-10 (日) 23:55 local
+  const c0 = cd.calcCountdown('2027-01-10', ref);
+  const c1 = cd.calcCountdown('2027-01-11', ref);
+  const c3 = cd.calcCountdown('2027-01-13', ref);
+  const c5 = cd.calcCountdown('2027-01-15', ref);
+  const c10 = cd.calcCountdown('2027-01-20', ref);
+  const cPast = cd.calcCountdown('2027-01-09', ref);
+  assert.strictEqual(c0.statusText, '今天');
+  assert.strictEqual(c0.encourage, '今日上場，發揮平日水準');
+  assert.strictEqual(c0.progressPct, 100);
+  assert.strictEqual(c1.statusText, '明天');
+  assert.strictEqual(c1.encourage, '明天上場，今晚早點休息');
+  assert.strictEqual(c1.monthLabel, '1月');
+  assert.strictEqual(c1.dateWithWeekday, '1/11（一）');
+  assert.strictEqual(c3.encourage, '最後衝刺，重點複習錯題');
+  assert.strictEqual(c5.statusText, '還有 5 天');
+  assert.strictEqual(c5.urgency, 'soon');
+  assert.strictEqual(c5.encourage, '進入備戰期，每天練一點');
+  assert.strictEqual(c5.progressPct, 64);
+  assert.strictEqual(c10.urgency, 'calm');
+  assert.strictEqual(c10.encourage, '時間充裕，按步穩健溫習');
+  assert.strictEqual(cd.calcCountdown('2027-01-30', ref).progressPct, 10);
+  assert.strictEqual(cPast.statusText, '已結束');
   assert.strictEqual(cd.formatDisplayTitle({ sectionId: 'chi_dictation', type: '默書', title: '' }), '中文科默書');
   assert.strictEqual(cd.formatDisplayTitle({ sectionId: 'math_review', type: '測驗', title: '' }), '數學科測驗');
   assert.strictEqual(cd.verifyPin('1234'), true);
   assert.strictEqual(cd.verifyPin('0000'), false);
+  // Backward compatibility: legacy record without scope defaults to ''
+  cd.save([{ id: 'legacy1', sectionId: 'gs_review', type: '測驗', title: '舊紀錄', date: '2027-01-16' }]);
+  assert.strictEqual(cd.load()[0].scope, '');
   cd.save([]);
-  const a = cd.add({ sectionId: 'math_review', type: '測驗', title: '', date: '2027-01-15' });
-  const b = cd.add({ sectionId: 'math_review', type: '考試', title: '數學大考', date: '2027-01-11' });
+  const longScope = '  ' + '範'.repeat(150) + '  ';
+  const a = cd.add({ sectionId: 'math_review', type: '測驗', title: '', date: '2027-01-15', scope: longScope });
+  assert.strictEqual(a.scope.length, 120);
+  const b = cd.add({ sectionId: 'math_review', type: '考試', title: '數學大考', date: '2027-01-11', scope: 'U1–U6 核心題' });
   const c = cd.add({ sectionId: 'chi_review', type: '默書', title: '', date: '2027-01-08' });
   assert(a && b && c);
   const nearest = cd.getNearestForSection('math_review', ref);
   assert.strictEqual(nearest.id, b.id);
+  assert.strictEqual(nearest.scope, 'U1–U6 核心題');
   assert.strictEqual(cd.formatMiniLabel(nearest, ref), '明天考試');
   assert.strictEqual(cd.clearExpired(ref), 1);
   assert.strictEqual(cd.load().length, 2);
-  cd.update(a.id, { title: '單元二測驗' });
-  assert.strictEqual(cd.load().find(x => x.id === a.id).title, '單元二測驗');
+  cd.update(a.id, { title: '單元二測驗', scope: 'U2 小數乘除' });
+  const updatedA = cd.load().find(x => x.id === a.id);
+  assert.strictEqual(updatedA.title, '單元二測驗');
+  assert.strictEqual(updatedA.scope, 'U2 小數乘除');
   assert.strictEqual(cd.remove(b.id), true);
   cd.save([]);
 });

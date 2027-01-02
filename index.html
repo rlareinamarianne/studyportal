@@ -432,48 +432,99 @@
         }[ch]));
       }
 
+      const CAL_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+      let showAllCountdowns = false;
+
       function renderCountdownBar() {
         const slot = document.getElementById('examCountdownSlot');
         const CD = window.StudyCountdown;
         if (!slot || !CD) return;
         const allUpcoming = CD.getUpcoming();
-        const topItems = allUpcoming.slice(0, 3);
+        const visibleItems = showAllCountdowns ? allUpcoming : allUpcoming.slice(0, 3);
         const collapsed = CD.isCollapsed();
         slot.classList.toggle('is-collapsed', collapsed);
 
         const countTag = allUpcoming.length
-          ? `<span class="exam-cd-count-tag">共 ${allUpcoming.length} 場</span>`
+          ? `<span class="exam-cd-count-tag">${allUpcoming.length} 場</span>`
           : '';
         const toggleLabel = collapsed ? '展開' : '收合';
-        const manageLabel = allUpcoming.length ? '管理日程' : '新增日程';
 
         let bodyHtml = '';
-        if (topItems.length) {
-          bodyHtml = `<div class="exam-cd-list">${topItems.map(item => {
-            const title = escapeHtml(item.displayTitle);
-            const status = escapeHtml(item.countdown.statusText);
-            const dateStr = escapeHtml(item.date.slice(5).replace('-', '/'));
-            const cls = `exam-cd-chip cd-${item.countdown.urgency}`;
-            const inner = `<span class="exam-cd-chip-days">${status}</span><span>${title}</span><span class="exam-cd-chip-date">${dateStr}</span>`;
-            if (item.section && item.section.file) {
-              return `<a class="${cls}" href="${escapeHtml(item.section.file)}" data-file="${escapeHtml(item.section.file)}" data-title="${escapeHtml(item.section.label)}">${inner}</a>`;
+        if (visibleItems.length) {
+          const cardsHtml = visibleItems.map(item => {
+            const c = item.countdown;
+            const sec = item.section || CD.SECTION_MAP.general;
+            const styleAttr = `--cd-color:${sec.color || '#34404a'};--cd-light:${sec.light || '#eaecef'};`;
+            const urgentCls = c.diff <= 1 ? ' is-urgent' : '';
+            const calMain = c.diff === 0
+              ? `<div class="exam-cd-cal-main is-word">今天</div><div class="exam-cd-cal-sub">加油</div>`
+              : (c.diff === 1
+                ? `<div class="exam-cd-cal-main is-word">明天</div><div class="exam-cd-cal-sub">倒數 1 天</div>`
+                : `<div class="exam-cd-cal-main">${c.diff}<span class="exam-cd-cal-unit">天</span></div><div class="exam-cd-cal-sub">剩餘</div>`);
+            const scopeHtml = item.scope
+              ? `<div class="exam-cd-scope" title="${escapeHtml(item.scope)}">範圍：${escapeHtml(item.scope)}</div>`
+              : '';
+            const goHtml = sec.file ? '<span class="exam-cd-go">前往溫習 →</span>' : '';
+            const inner = `
+              <div class="exam-cd-cal" aria-hidden="true">
+                <div class="exam-cd-cal-head">${escapeHtml(c.monthLabel)}</div>
+                <div class="exam-cd-cal-body">${calMain}</div>
+              </div>
+              <div class="exam-cd-info">
+                <div class="exam-cd-row1">
+                  <span class="exam-cd-name">${escapeHtml(item.displayTitle)}</span>
+                  <span class="exam-cd-type">${escapeHtml(item.type)}</span>
+                </div>
+                <div class="exam-cd-date">${escapeHtml(c.dateWithWeekday)}</div>
+                <div class="exam-cd-encourage">${escapeHtml(c.encourage)}</div>
+                ${scopeHtml}
+                <div class="exam-cd-prog-row">
+                  <div class="exam-cd-prog-track"><div class="exam-cd-prog-fill" style="width:${c.progressPct}%"></div></div>
+                  ${goHtml}
+                </div>
+              </div>`;
+            if (sec.file) {
+              return `<a class="exam-cd-card${urgentCls}" style="${styleAttr}" href="${escapeHtml(sec.file)}" data-file="${escapeHtml(sec.file)}" data-title="${escapeHtml(sec.label)}">${inner}</a>`;
             }
-            return `<div class="${cls}">${inner}</div>`;
-          }).join('')}</div>`;
+            return `<div class="exam-cd-card${urgentCls}" style="${styleAttr}">${inner}</div>`;
+          }).join('');
+
+          const hiddenCnt = allUpcoming.length - 3;
+          const moreBar = hiddenCnt > 0
+            ? `<div class="exam-cd-more-bar">
+                <span>${showAllCountdowns ? `已顯示全部 ${allUpcoming.length} 場日程` : `尚有 ${hiddenCnt} 場較後日程`}</span>
+                <button type="button" class="exam-cd-more-btn" id="cdMoreBtn">${showAllCountdowns ? '僅顯示最近 3 場' : '展開全部日程'}</button>
+              </div>`
+            : '';
+          bodyHtml = `<div class="exam-cd-grid">${cardsHtml}</div>${moreBar}`;
         } else {
-          bodyHtml = `<div class="exam-cd-empty">
-            <span>尚未設定近期測驗或考試日程，設定後會於各科目卡片自動顯示倒數。</span>
+          bodyHtml = `<div class="exam-cd-empty-card">
+            <div class="exam-cd-empty-left">
+              <span class="exam-cd-icon" style="width:34px;height:34px;">${CAL_SVG}</span>
+              <span>先記下下一次默書或測驗日期，讓溫習更有節奏</span>
+            </div>
+            <div class="exam-cd-quick-btns">
+              <button type="button" class="exam-cd-btn" data-quick-type="默書">＋ 新增默書</button>
+              <button type="button" class="exam-cd-btn" data-quick-type="測驗">＋ 新增測驗</button>
+              <button type="button" class="exam-cd-btn" data-quick-type="考試">＋ 新增考試</button>
+            </div>
           </div>`;
         }
 
         slot.innerHTML = `<div class="exam-cd-head">
-            <div class="exam-cd-title-wrap">
-              <span>近期測驗／考試倒數</span>
-              ${countTag}
+            <div class="exam-cd-head-left">
+              <span class="exam-cd-icon">${CAL_SVG}</span>
+              <div>
+                <div class="exam-cd-title-wrap">
+                  <span>近期測驗／考試倒數</span>
+                  ${countTag}
+                </div>
+                <div class="exam-cd-sub">點擊任一撕頁日曆卡即可前往對應科目練習</div>
+              </div>
             </div>
             <div class="exam-cd-actions">
               <button type="button" class="exam-cd-btn" id="cdToggleBtn" aria-expanded="${collapsed ? 'false' : 'true'}">${toggleLabel}</button>
-              <button type="button" class="exam-cd-btn primary" id="cdManageBtn">${manageLabel}</button>
+              <button type="button" class="exam-cd-btn primary" id="cdManageBtn">管理日程</button>
             </div>
           </div>
           <div class="exam-cd-body">${bodyHtml}</div>`;
@@ -486,16 +537,25 @@
           });
         }
         const mBtn = document.getElementById('cdManageBtn');
-        if (mBtn) {
-          mBtn.addEventListener('click', () => openCountdownModal());
+        if (mBtn) mBtn.addEventListener('click', () => openCountdownModal());
+        const moreBtn = document.getElementById('cdMoreBtn');
+        if (moreBtn) {
+          moreBtn.addEventListener('click', () => {
+            showAllCountdowns = !showAllCountdowns;
+            renderCountdownBar();
+          });
         }
+        slot.querySelectorAll('button[data-quick-type]').forEach(btn => {
+          btn.addEventListener('click', () => openCountdownModal(btn.dataset.quickType));
+        });
       }
 
-      function openCountdownModal() {
+      function openCountdownModal(presetType) {
         const CD = window.StudyCountdown;
         if (!CD) return;
         const prevFocus = document.activeElement;
         let editingId = '';
+        let initialType = CD.TYPES.includes(presetType) ? presetType : '';
 
         const backdrop = document.createElement('div');
         backdrop.className = 'kid-modal-backdrop';
@@ -553,14 +613,16 @@
               <div id="cdPinErr" class="exam-cd-pin-err" role="alert" style="display:none;"></div>
             </div>`;
           } else {
+            const activeType = editTarget ? editTarget.type : (initialType || CD.TYPES[0]);
             const secOpts = CD.SECTIONS.map(s =>
               `<option value="${escapeHtml(s.id)}"${editTarget && editTarget.sectionId === s.id ? ' selected' : ''}>${escapeHtml(s.label)}</option>`
             ).join('');
             const typeOpts = CD.TYPES.map(t =>
-              `<option value="${escapeHtml(t)}"${editTarget && editTarget.type === t ? ' selected' : ''}>${escapeHtml(t)}</option>`
+              `<option value="${escapeHtml(t)}"${activeType === t ? ' selected' : ''}>${escapeHtml(t)}</option>`
             ).join('');
             const defaultDate = editTarget ? editTarget.date : CD.formatDateYMD(new Date(Date.now() + 86400000));
             const titleVal = editTarget ? escapeHtml(editTarget.title) : '';
+            const scopeVal = editTarget ? escapeHtml(editTarget.scope || '') : '';
 
             topHtml = `<form id="cdForm" class="exam-cd-form" novalidate>
               <div class="exam-cd-field">
@@ -579,6 +641,10 @@
                 <label for="cdTitleInput">補充名稱（選填）</label>
                 <input type="text" id="cdTitleInput" maxlength="40" value="${titleVal}" placeholder="例如：第二段中文默書" />
               </div>
+              <div class="exam-cd-field full">
+                <label for="fScope">測驗／考試範圍（選填）</label>
+                <textarea id="fScope" rows="2" maxlength="120" placeholder="例如：U4–U6 核心題、第二段默書 1–3">${scopeVal}</textarea>
+              </div>
               <div class="exam-cd-form-foot">
                 ${editTarget ? '<button type="button" class="exam-cd-btn" id="cdCancelEditBtn">取消編輯</button>' : ''}
                 <button type="submit" class="exam-cd-btn primary">${editTarget ? '儲存修改' : '新增日程'}</button>
@@ -593,6 +659,9 @@
           const listHtml = allItems.length
             ? `<div class="exam-cd-mgr-list">${allItems.map(item => {
                 const badgeCls = `mini-pill cd-${item.countdown.urgency}`;
+                const scopePreview = item.scope
+                  ? `<div class="exam-cd-mgr-scope">範圍：${escapeHtml(item.scope)}</div>`
+                  : '';
                 const btns = unlocked
                   ? `<div class="exam-cd-mgr-btns">
                       <button type="button" class="exam-cd-btn" data-edit="${escapeHtml(item.id)}">編輯</button>
@@ -608,6 +677,7 @@
                       <span>${escapeHtml(item.section.label)}</span>
                       <span class="${badgeCls}">${escapeHtml(item.countdown.statusText)}</span>
                     </div>
+                    ${scopePreview}
                   </div>
                   ${btns}
                 </div>`;
@@ -648,7 +718,8 @@
                 sectionId: body.querySelector('#cdSecSel').value,
                 type: body.querySelector('#cdTypeSel').value,
                 date: body.querySelector('#cdDateInput').value,
-                title: body.querySelector('#cdTitleInput').value
+                title: body.querySelector('#cdTitleInput').value,
+                scope: body.querySelector('#fScope').value
               };
               if (!payload.date) {
                 showToast('請選擇測驗或考試日期');
@@ -660,6 +731,7 @@
                 showToast('已更新日程');
               } else {
                 CD.add(payload);
+                initialType = '';
                 showToast('已新增日程');
               }
               renderCountdownBar();

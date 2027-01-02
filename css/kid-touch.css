@@ -708,34 +708,56 @@ textarea:focus-visible,
   }
 }
 
-/* ==================== 7. 測驗／考試日數倒數元件 ==================== */
+/* ==================== 7. 測驗／考試日數倒數元件（迷你撕頁日曆） ==================== */
 .exam-cd-bar {
   background: var(--card, #ffffff);
   border: 1px solid var(--border, #dde2e7);
-  border-radius: 12px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
   box-shadow: 0 2px 10px rgba(31, 38, 44, 0.04);
 }
 .exam-cd-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
+.exam-cd-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.exam-cd-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-soft, #eaecef);
+  color: var(--primary, #34404a);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
 .exam-cd-title-wrap {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.96rem;
+  font-weight: 800;
   color: var(--text, #1f262c);
+  line-height: 1.3;
+}
+.exam-cd-sub {
+  font-size: 0.79rem;
+  color: var(--muted, #5e6a75);
+  margin-top: 2px;
 }
 .exam-cd-count-tag {
   font-size: 0.76rem;
   font-weight: 700;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 6px;
   background: var(--bg-soft, #eaecef);
   color: var(--muted, #5e6a75);
@@ -743,24 +765,24 @@ textarea:focus-visible,
 .exam-cd-actions {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .exam-cd-btn {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 14px;
   border: 1px solid var(--border, #cbd5e1);
   background: var(--card, #ffffff);
   color: var(--text, #1f262c);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   touch-action: manipulation;
-  transition: background 0.14s ease, border-color 0.14s ease;
+  transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
 }
 .exam-cd-btn:hover {
   background: var(--bg-soft, #eaecef);
@@ -783,53 +805,242 @@ textarea:focus-visible,
   background: #f7e8e6;
 }
 .exam-cd-body {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .exam-cd-bar.is-collapsed .exam-cd-body {
   display: none;
 }
-.exam-cd-list {
+
+/* 迷你撕頁日曆卡片網格 */
+.exam-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
+  gap: 12px;
+}
+.exam-cd-card {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.exam-cd-chip {
-  min-height: 44px;
-  padding: 6px 12px;
-  border-radius: 8px !important;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px !important;
   border: 1px solid var(--border, #d8dfe6);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  background: #ffffff;
+  color: var(--text, #1f262c);
   text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 600;
-  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
-a.exam-cd-chip:hover {
-  transform: translateY(-1px);
-  border-color: var(--primary, #34404a);
+a.exam-cd-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cd-color, #34404a);
+  box-shadow: 0 6px 16px rgba(31, 38, 44, 0.08);
 }
-.exam-cd-chip-days {
+@keyframes cdUrgentGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(147, 51, 42, 0.06); }
+  50% { box-shadow: 0 0 0 4px rgba(147, 51, 42, 0.12); }
+}
+.exam-cd-card.is-urgent {
+  border-color: var(--cd-color, #93332a);
+  animation: cdUrgentGlow 3.2s ease-in-out infinite;
+}
+
+/* 左側迷你撕頁日曆徽章（64px） */
+.exam-cd-cal {
+  width: 64px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid #d5dde5;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  align-self: center;
+  box-shadow: 0 3px 0 -1px #ffffff, 0 4px 0 0 #d5dde5, 0 6px 10px rgba(31, 38, 44, 0.06);
+}
+.exam-cd-cal-head {
+  position: relative;
+  background: var(--cd-color, #34404a);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 4px 6px 5px;
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.48);
+  letter-spacing: 0.02em;
+}
+.exam-cd-cal-head::before,
+.exam-cd-cal-head::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  transform: translateY(-50%);
+}
+.exam-cd-cal-head::before { left: 7px; }
+.exam-cd-cal-head::after { right: 7px; }
+.exam-cd-cal-body {
+  padding: 7px 4px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.exam-cd-cal-main {
+  font-size: 1.38rem;
   font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  white-space: nowrap;
-}
-.exam-cd-chip-date {
-  font-size: 0.76rem;
-  opacity: 0.8;
+  color: var(--cd-color, #1f262c);
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.exam-cd-empty {
+.exam-cd-cal-main.is-word {
+  font-size: 1.06rem;
+  padding-top: 2px;
+}
+.exam-cd-cal-unit {
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-left: 1px;
+}
+.exam-cd-cal-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted, #5e6a75);
+}
+
+/* 右側資訊區 */
+.exam-cd-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exam-cd-row1 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.exam-cd-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text, #1f262c);
+  line-height: 1.3;
+}
+.exam-cd-type {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--cd-light, #eaecef);
+  color: var(--cd-color, #34404a);
+  white-space: nowrap;
+}
+.exam-cd-date {
+  font-size: 0.8rem;
+  color: var(--muted, #5e6a75);
+  font-variant-numeric: tabular-nums;
+}
+.exam-cd-encourage {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cd-color, #34404a);
+  line-height: 1.35;
+}
+.exam-cd-scope {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f5f7f9;
+  border-left: 3px solid var(--cd-color, #34404a);
+  color: #3f4b56;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.exam-cd-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.exam-cd-prog-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: #e6ebf0;
+  overflow: hidden;
+}
+.exam-cd-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cd-color, #34404a);
+}
+.exam-cd-go {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cd-color, #34404a);
+  white-space: nowrap;
+}
+.exam-cd-more-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 0.86rem;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #edf0f3;
+  font-size: 0.82rem;
   color: var(--muted, #5e6a75);
+}
+.exam-cd-more-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: var(--text, #1f262c);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px !important;
+  touch-action: manipulation;
+}
+.exam-cd-more-btn:hover {
+  background: var(--bg-soft, #eaecef);
+}
+
+/* 空狀態柔和虛線引導卡 */
+.exam-cd-empty-card {
+  border: 1.5px dashed #cbd4de;
+  border-radius: 12px;
+  background: #f9fafb;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.exam-cd-empty-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--muted, #5e6a75);
+}
+.exam-cd-quick-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* 三級低飽和護眼提醒色（>7天 柔和中性灰｜3-7天 溫和暖色｜0-2天 清晰強調色） */
@@ -838,7 +1049,6 @@ a.exam-cd-chip:hover {
   border-color: #d6dde5;
   color: #3f4b56;
 }
-.cd-calm .exam-cd-chip-days,
 .mini-pill.cd-calm,
 .exam-cd-topbar-pill.cd-calm {
   background: #e5ebf1;
@@ -849,7 +1059,6 @@ a.exam-cd-chip:hover {
   border-color: #e4cfa8;
   color: #7c5216;
 }
-.cd-soon .exam-cd-chip-days,
 .mini-pill.cd-soon,
 .exam-cd-topbar-pill.cd-soon {
   background: #f1e2c5;
@@ -860,7 +1069,6 @@ a.exam-cd-chip:hover {
   border-color: #dfb8b4;
   color: #93332a;
 }
-.cd-urgent .exam-cd-chip-days,
 .mini-pill.cd-urgent,
 .exam-cd-topbar-pill.cd-urgent {
   background: #efd4d1;
@@ -952,13 +1160,25 @@ a.exam-cd-chip:hover {
   color: var(--muted, #475569);
 }
 .exam-cd-field input,
-.exam-cd-field select {
+.exam-cd-field select,
+.exam-cd-field textarea {
   min-height: 44px;
-  padding: 6px 10px;
+  padding: 8px 10px;
   border: 1px solid var(--border, #cbd5e1);
   background: #ffffff;
   color: var(--text, #1f262c);
   width: 100%;
+  font-family: inherit;
+}
+.exam-cd-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.exam-cd-mgr-scope {
+  font-size: 0.78rem;
+  color: #475569;
+  margin-top: 2px;
+  line-height: 1.4;
 }
 .exam-cd-form-foot {
   grid-column: 1 / -1;
