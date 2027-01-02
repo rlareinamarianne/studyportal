@@ -102,11 +102,8 @@
       coreUnits: ['U1', 'U2', 'U3', 'U4', 'U5', 'U6'],
       extUnits: [
         'EX-HK-U1', 'EX-HK-U2', 'EX-HK-U3', 'EX-HK-U4', 'EX-HK-U5', 'EX-HK-U6',
-        'EX-HK-FRMUL', 'EX-LL-CORE',
-        'EX-PEP-U2', 'EX-PEP-U3', 'EX-PEP-U4', 'EX-PEP-U5', 'EX-PEP-U6', 'EX-PEP-G5B',
-        'P5B-U1', 'P5B-U2', 'P5B-U3', 'P5B-U4', 'P5B-U5', 'P5B-U6',
-        'P6A-U1', 'P6A-U2', 'P6A-U3', 'P6A-U4', 'P6A-U5', 'P6A-U6',
-        'P6B-U1', 'P6B-U2', 'P6B-U3', 'P6B-U4', 'P6B-U5'
+        'EX-HK-FRMUL', 'EX-HK-PRESET', 'EX-LL-CORE',
+        'EX-PEP-U2', 'EX-PEP-U3', 'EX-PEP-U4', 'EX-PEP-U5', 'EX-PEP-U6', 'EX-PEP-G5B'
       ],
       validTypes: ['FR', 'CAL', 'RND', 'CMP', 'ALG', 'EQ', 'AVG', 'GEO', 'WP', 'MC', 'TF', 'DEC'],
       knowledgePoints: [
@@ -117,12 +114,7 @@
         'U5 平均數計算與反求應用',
         'U6 多邊形周長與面積',
         '跨課題延伸：分數乘除（超五上核心）',
-        '跨課題延伸：五下精選（體積/因數倍數/位置/可能性）',
-        '五下：分數乘法與分數除法',
-        '五下：立體圖形、體積與圓的認識',
-        '六上：小數分數互化、百分數與容量體積',
-        '六上：對稱概念',
-        '六下：百分數應用、速率、圓周圓面積與角和度'
+        '跨課題延伸：五下精選（體積/因數倍數/位置/可能性）'
       ]
     },
     pth: {
@@ -325,16 +317,6 @@
   function mapMathKnowledgePoint(q) {
     const unit = String(q.unit || '');
     const rel = String(q.relatedUnit || '');
-    if (unit === 'P5B-U1' || unit === 'P5B-U2') return '五下：分數乘法與分數除法';
-    if (unit === 'P5B-U4' || unit === 'P5B-U6') return '五下：立體圖形、體積與圓的認識';
-    if (unit === 'P5B-U3') return 'U2 小數乘除與積商近似值';
-    if (unit === 'P5B-U5') return 'U4 簡易方程與列方程解應用題';
-    if (unit === 'P6A-U1') return 'U2 小數乘除與積商近似值';
-    if (unit === 'P6A-U3') return 'U5 平均數計算與反求應用';
-    if (unit === 'P6A-U2' || unit === 'P6A-U4' || unit === 'P6A-U5') return '六上：小數分數互化、百分數與容量體積';
-    if (unit === 'P6A-U6') return '六上：對稱概念';
-    if (unit === 'P6B-U2') return 'U4 簡易方程與列方程解應用題';
-    if (unit === 'P6B-U1' || unit === 'P6B-U3' || unit === 'P6B-U4' || unit === 'P6B-U5') return '六下：百分數應用、速率、圓周圓面積與角和度';
     if (unit === 'EX-HK-FRMUL') return '跨課題延伸：分數乘除（超五上核心）';
     if (unit === 'EX-PEP-G5B') {
       if (/^PEP-XT-/.test(String(q.id || ''))) return '跨課題延伸：五下精選（體積/因數倍數/位置/可能性）';

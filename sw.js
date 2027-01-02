@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-platform-v21';
+const CACHE_NAME = 'study-platform-v22';
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -46,9 +46,6 @@ const CORE_ASSETS = [
   "./data/math_ex_pep.js",
   "./data/math_gen.js",
   "./data/math_hk_p5a.js",
-  "./data/math_p5b.js",
-  "./data/math_p6a.js",
-  "./data/math_p6b.js",
   "./data/math_presets.js",
   "./data/pth_oral.js",
   "./data/pth_written.js"

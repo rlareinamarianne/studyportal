@@ -986,11 +986,11 @@
           <div class="select-group">
             <select id="selGrade" class="gs-select" aria-label="選擇年級">
               <option value="P5" selected>五年級</option>
-              <option value="P6">六年級</option>
+              <option value="P6" disabled>六年級（待擴充）</option>
             </select>
             <select id="selTerm" class="gs-select" aria-label="選擇學期">
               <option value="S1" selected>上學期</option>
-              <option value="S2">下學期</option>
+              <option value="S2" disabled>下學期（待擴充）</option>
             </select>
             <select id="selPeriod" class="gs-select" aria-label="選擇學段">
               <option value="all">全部</option>
@@ -1208,9 +1208,6 @@
   <script src="data/math_ex_hk.js"></script>
   <script src="data/math_hk_p5a.js"></script>
   <script src="data/math_ex_pep.js"></script>
-  <script src="data/math_p5b.js"></script>
-  <script src="data/math_p6a.js"></script>
-  <script src="data/math_p6b.js"></script>
   <script src="data/math_presets.js"></script>
   <script src="data/math_gen.js"></script>
   <script>
@@ -1223,39 +1220,25 @@
     const STREAKS_KEY = 'math_review_streaks_v1';
     const UNIT_STATS_KEY = 'math_review_unit_stats_v1';
     const MISTAKE_REASONS_KEY = 'math_review_reasons_v1';
-    const GRADE_TERM_KEY = 'math_review_grade_term_v1';
     const meta = window.MATH_META;
     const coreBank = window.MATH_BANK || [];
     const hkModules = window.MATH_EX_HK_MODULES || [];
     const hkBank = (window.MATH_EX_HK_BANK || []).concat(window.MATH_HK_P5A_BANK || []);
     const pepModules = window.MATH_EX_PEP_MODULES || [];
     const pepBank = window.MATH_EX_PEP_BANK || [];
-    const p5bMeta = window.MATH_P5B_META || { coreUnits: [] };
-    const p5bBank = window.MATH_P5B_BANK || [];
-    const p6aMeta = window.MATH_P6A_META || { coreUnits: [] };
-    const p6aBank = window.MATH_P6A_BANK || [];
-    const p6bMeta = window.MATH_P6B_META || { coreUnits: [] };
-    const p6bBank = window.MATH_P6B_BANK || [];
     const presetPapers = window.MATH_PRESETS || [];
     const presetAllItems = presetPapers.reduce((acc, p) => acc.concat(p.items || []), []);
 
     const allExtModules = hkModules.concat(pepModules);
     const allExtBank = hkBank.concat(pepBank);
     const p5aFullBank = coreBank.concat(allExtBank);
-    const allGradeBanks = p5aFullBank.concat(p5bBank, p6aBank, p6bBank);
+    const allGradeBanks = p5aFullBank;
     const fullBank = allGradeBanks.concat(presetAllItems);
 
     const GRADE_TERM_PACKS = {
-      P5_S1: { label: '五年級上學期（澳門《新思維》U1–U6）', units: (meta && meta.coreUnits) || [], core: coreBank, hasEx: true, hasDyn: true },
-      P5_S2: { label: '五年級下學期（香港版參考）', units: p5bMeta.coreUnits || [], core: p5bBank, hasEx: false, hasDyn: false },
-      P6_S1: { label: '六年級上學期（香港版參考）', units: p6aMeta.coreUnits || [], core: p6aBank, hasEx: false, hasDyn: false },
-      P6_S2: { label: '六年級下學期（香港版參考）', units: p6bMeta.coreUnits || [], core: p6bBank, hasEx: false, hasDyn: false }
+      P5_S1: { label: '五年級上學期（澳門《新思維》U1–U6）', units: (meta && meta.coreUnits) || [], core: coreBank, hasEx: true, hasDyn: true }
     };
-    const ALL_CORE_UNITS = []
-      .concat(GRADE_TERM_PACKS.P5_S1.units)
-      .concat(GRADE_TERM_PACKS.P5_S2.units)
-      .concat(GRADE_TERM_PACKS.P6_S1.units)
-      .concat(GRADE_TERM_PACKS.P6_S2.units);
+    const ALL_CORE_UNITS = GRADE_TERM_PACKS.P5_S1.units.slice();
 
     if (window.StudyGovernance && allGradeBanks.length) {
       window.StudyGovernance.normalizeBank(allGradeBanks, 'math', { mutate: true });
@@ -1275,23 +1258,11 @@
       return;
     }
 
-    function loadSavedGradeTerm() {
-      try {
-        const raw = localStorage.getItem(GRADE_TERM_KEY);
-        const obj = raw ? JSON.parse(raw) : null;
-        if (obj && (obj.grade === 'P5' || obj.grade === 'P6') && (obj.term === 'S1' || obj.term === 'S2')) {
-          return obj;
-        }
-      } catch (e) {}
-      return { grade: 'P5', term: 'S1' };
-    }
-    const savedGT = loadSavedGradeTerm();
-
     // ==================== STATE ====================
     const state = {
       view: 'setup',
-      grade: savedGT.grade, // 'P5' | 'P6'
-      term: savedGT.term,   // 'S1' | 'S2'
+      grade: 'P5',
+      term: 'S1',
       period: 'all', // '1' | '2' | 'all'
       presetFilter: 'all',
       selectedUnits: new Set(),
@@ -1321,10 +1292,7 @@
     };
 
     function getActivePack() {
-      return GRADE_TERM_PACKS[`${state.grade}_${state.term}`] || GRADE_TERM_PACKS.P5_S1;
-    }
-    function saveGradeTerm() {
-      try { localStorage.setItem(GRADE_TERM_KEY, JSON.stringify({ grade: state.grade, term: state.term })); } catch (e) {}
+      return GRADE_TERM_PACKS.P5_S1;
     }
 
     function loadJsonObj(key) {
@@ -2158,8 +2126,6 @@
         { num: coreBank.length, lbl: '五上核心（L1–L24）' },
         { num: hkOnly, lbl: '五上香港版延伸' },
         { num: pepCnt + llOnly, lbl: '五上內地／樂思' },
-        { num: p5bBank.length, lbl: '五年級下學期' },
-        { num: p6aBank.length + p6bBank.length, lbl: '六年級上／下學期' },
         { num: presetAllItems.length, lbl: `模擬試卷（${presetPapers.length} 份）` }
       ].map(s => `<div class="stat-box"><div class="stat-num">${s.num}</div><div class="stat-lbl">${s.lbl}</div></div>`).join('');
 
@@ -2182,23 +2148,6 @@
         </div>`;
       }).join('');
 
-      const upperRows = [
-        { tag: '五下', units: p5bMeta.coreUnits || [], bank: p5bBank },
-        { tag: '六上', units: p6aMeta.coreUnits || [], bank: p6aBank },
-        { tag: '六下', units: p6bMeta.coreUnits || [], bank: p6bBank }
-      ].map(sec => sec.units.map(u => {
-        const cnt = sec.bank.filter(q => q.unit === u.id).length;
-        return `<div class="list-item">
-          <div class="list-item-body">
-            <div style="font-weight:700; color:var(--primary-dark);">${sec.tag}｜${escapeHtml(u.title)}</div>
-            <div class="list-item-hint">第 ${u.period} 段｜${escapeHtml((u.topics && u.topics[0] && u.topics[0].title) || '')}</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <span class="tag hk">${sec.tag} ${cnt} 題</span>
-          </div>
-        </div>`;
-      }).join('')).join('');
-
       const modRows = allExtModules.filter(m => m.crossTopic).map(m => {
         const cnt = allExtBank.filter(q => q.unit === m.id).length;
         const cls = m.sourceType === 'pep' ? 'pep' : 'hk';
@@ -2214,7 +2163,7 @@
         </div>`;
       }).join('');
 
-      document.getElementById('overviewUnits').innerHTML = unitRows + upperRows + modRows;
+      document.getElementById('overviewUnits').innerHTML = unitRows + modRows;
     }
 
     // ==================== NAVIGATION & EVENTS ====================
@@ -2598,22 +2547,6 @@
     }
 
     // GS-style Setup Controls
-    const selGradeEl = document.getElementById('selGrade');
-    if (selGradeEl) selGradeEl.addEventListener('change', e => {
-      state.grade = e.target.value;
-      state.period = 'all';
-      state.selectedUnits.clear();
-      saveGradeTerm();
-      renderSetup();
-    });
-    const selTermEl = document.getElementById('selTerm');
-    if (selTermEl) selTermEl.addEventListener('change', e => {
-      state.term = e.target.value;
-      state.period = 'all';
-      state.selectedUnits.clear();
-      saveGradeTerm();
-      renderSetup();
-    });
     const presetFilterGroupEl = document.getElementById('presetFilterGroup');
     if (presetFilterGroupEl) {
       presetFilterGroupEl.querySelectorAll('button[data-pfilter]').forEach(btn => {
