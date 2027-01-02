@@ -6,6 +6,7 @@
 input[type="text"],
 input[type="search"],
 input[type="password"],
+input[type="date"],
 select,
 textarea {
   font-size: 16px !important;
@@ -707,6 +708,321 @@ textarea:focus-visible,
   }
 }
 
+/* ==================== 7. 測驗／考試日數倒數元件 ==================== */
+.exam-cd-bar {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--border, #dde2e7);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(31, 38, 44, 0.04);
+}
+.exam-cd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exam-cd-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text, #1f262c);
+}
+.exam-cd-count-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-soft, #eaecef);
+  color: var(--muted, #5e6a75);
+}
+.exam-cd-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.exam-cd-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--card, #ffffff);
+  color: var(--text, #1f262c);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border-radius: 8px !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  touch-action: manipulation;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.exam-cd-btn:hover {
+  background: var(--bg-soft, #eaecef);
+  border-color: var(--primary, #34404a);
+}
+.exam-cd-btn.primary {
+  background: var(--primary, #34404a);
+  border-color: var(--primary, #34404a);
+  color: #ffffff;
+}
+.exam-cd-btn.primary:hover {
+  opacity: 0.92;
+}
+.exam-cd-btn.danger {
+  color: #9e362c;
+  border-color: #dfbab6;
+  background: #fdf6f5;
+}
+.exam-cd-btn.danger:hover {
+  background: #f7e8e6;
+}
+.exam-cd-body {
+  margin-top: 10px;
+}
+.exam-cd-bar.is-collapsed .exam-cd-body {
+  display: none;
+}
+.exam-cd-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exam-cd-chip {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px !important;
+  border: 1px solid var(--border, #d8dfe6);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+}
+a.exam-cd-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary, #34404a);
+}
+.exam-cd-chip-days {
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.exam-cd-chip-date {
+  font-size: 0.76rem;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.exam-cd-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--muted, #5e6a75);
+}
+
+/* 三級低飽和護眼提醒色（>7天 柔和中性灰｜3-7天 溫和暖色｜0-2天 清晰強調色） */
+.cd-calm {
+  background: #f1f4f7;
+  border-color: #d6dde5;
+  color: #3f4b56;
+}
+.cd-calm .exam-cd-chip-days,
+.mini-pill.cd-calm,
+.exam-cd-topbar-pill.cd-calm {
+  background: #e5ebf1;
+  color: #3f4b56;
+}
+.cd-soon {
+  background: #f9f3e7;
+  border-color: #e4cfa8;
+  color: #7c5216;
+}
+.cd-soon .exam-cd-chip-days,
+.mini-pill.cd-soon,
+.exam-cd-topbar-pill.cd-soon {
+  background: #f1e2c5;
+  color: #7c5216;
+}
+.cd-urgent {
+  background: #f8ecea;
+  border-color: #dfb8b4;
+  color: #93332a;
+}
+.cd-urgent .exam-cd-chip-days,
+.mini-pill.cd-urgent,
+.exam-cd-topbar-pill.cd-urgent {
+  background: #efd4d1;
+  color: #8c2d25;
+}
+.cd-expired {
+  background: #f4f5f6;
+  border-color: #dfe3e8;
+  color: #6c7782;
+  opacity: 0.82;
+}
+
+.exam-cd-topbar-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.exam-cd-topbar-pill.cd-calm { border-color: #d6dde5; }
+.exam-cd-topbar-pill.cd-soon { border-color: #e4cfa8; }
+.exam-cd-topbar-pill.cd-urgent { border-color: #dfb8b4; }
+
+/* 日程管理彈窗 */
+.exam-cd-modal-card {
+  max-width: 540px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.exam-cd-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.exam-cd-pin-box {
+  background: #f6f8fa;
+  border: 1px solid var(--border, #dde2e7);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.exam-cd-pin-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.exam-cd-pin-input {
+  width: 150px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: #ffffff;
+  color: var(--text, #1f262c);
+}
+.exam-cd-pin-err {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #93332a;
+}
+.exam-cd-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border, #dde2e7);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.exam-cd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exam-cd-field.full {
+  grid-column: 1 / -1;
+}
+.exam-cd-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted, #475569);
+}
+.exam-cd-field input,
+.exam-cd-field select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: #ffffff;
+  color: var(--text, #1f262c);
+  width: 100%;
+}
+.exam-cd-form-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+.exam-cd-mgr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--muted, #475569);
+}
+.exam-cd-mgr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.exam-cd-mgr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border, #dde2e7);
+  background: #ffffff;
+}
+.exam-cd-mgr-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.exam-cd-mgr-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text, #1f262c);
+}
+.exam-cd-mgr-meta {
+  font-size: 0.8rem;
+  color: var(--muted, #5e6a75);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.exam-cd-mgr-btns {
+  display: inline-flex;
+  gap: 6px;
+}
+@media (max-width: 560px) {
+  .exam-cd-form {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media print {
   .skip-link,
   .home-back-btn,
@@ -717,7 +1033,9 @@ textarea:focus-visible,
   .kid-modal-backdrop,
   .kid-path-box,
   .kid-kp-clusters,
-  .kid-milestone-bar {
+  .kid-milestone-bar,
+  .exam-cd-bar,
+  .exam-cd-topbar-pill {
     display: none !important;
   }
 }

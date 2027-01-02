@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-platform-v22';
+const CACHE_NAME = 'study-platform-v23';
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -20,6 +20,7 @@ const CORE_ASSETS = [
   "./js/content-governance.js",
   "./js/learning-engine.js",
   "./js/kid-ux.js",
+  "./js/exam-countdown.js",
   "./data/chi.js",
   "./data/chi_ex.js",
   "./data/chi_legacy.js",

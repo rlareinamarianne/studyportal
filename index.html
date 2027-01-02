@@ -239,6 +239,8 @@
       <div class="total-mistakes" id="totalMistakes">本機紀錄：讀取中…</div>
     </div>
 
+    <section id="examCountdownSlot" class="exam-cd-bar" aria-label="近期測驗與考試倒數"></section>
+
     <div class="grid" id="portalGrid"></div>
     <div id="milestoneBar" class="kid-milestone-bar" aria-label="成長里程碑"></div>
     <div id="versionStrip" style="margin-top:12px;font-size:0.78rem;color:#64748b;" aria-label="題庫版本資訊"></div>
@@ -251,6 +253,7 @@
   <script src="js/state-migrator.js"></script>
   <script src="js/content-governance.js"></script>
   <script src="js/learning-engine.js"></script>
+  <script src="js/exam-countdown.js"></script>
   <script>
     (function () {
       const SECTIONS = [
@@ -423,6 +426,287 @@
         });
       }
 
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function renderCountdownBar() {
+        const slot = document.getElementById('examCountdownSlot');
+        const CD = window.StudyCountdown;
+        if (!slot || !CD) return;
+        const allUpcoming = CD.getUpcoming();
+        const topItems = allUpcoming.slice(0, 3);
+        const collapsed = CD.isCollapsed();
+        slot.classList.toggle('is-collapsed', collapsed);
+
+        const countTag = allUpcoming.length
+          ? `<span class="exam-cd-count-tag">共 ${allUpcoming.length} 場</span>`
+          : '';
+        const toggleLabel = collapsed ? '展開' : '收合';
+        const manageLabel = allUpcoming.length ? '管理日程' : '新增日程';
+
+        let bodyHtml = '';
+        if (topItems.length) {
+          bodyHtml = `<div class="exam-cd-list">${topItems.map(item => {
+            const title = escapeHtml(item.displayTitle);
+            const status = escapeHtml(item.countdown.statusText);
+            const dateStr = escapeHtml(item.date.slice(5).replace('-', '/'));
+            const cls = `exam-cd-chip cd-${item.countdown.urgency}`;
+            const inner = `<span class="exam-cd-chip-days">${status}</span><span>${title}</span><span class="exam-cd-chip-date">${dateStr}</span>`;
+            if (item.section && item.section.file) {
+              return `<a class="${cls}" href="${escapeHtml(item.section.file)}" data-file="${escapeHtml(item.section.file)}" data-title="${escapeHtml(item.section.label)}">${inner}</a>`;
+            }
+            return `<div class="${cls}">${inner}</div>`;
+          }).join('')}</div>`;
+        } else {
+          bodyHtml = `<div class="exam-cd-empty">
+            <span>尚未設定近期測驗或考試日程，設定後會於各科目卡片自動顯示倒數。</span>
+          </div>`;
+        }
+
+        slot.innerHTML = `<div class="exam-cd-head">
+            <div class="exam-cd-title-wrap">
+              <span>近期測驗／考試倒數</span>
+              ${countTag}
+            </div>
+            <div class="exam-cd-actions">
+              <button type="button" class="exam-cd-btn" id="cdToggleBtn" aria-expanded="${collapsed ? 'false' : 'true'}">${toggleLabel}</button>
+              <button type="button" class="exam-cd-btn primary" id="cdManageBtn">${manageLabel}</button>
+            </div>
+          </div>
+          <div class="exam-cd-body">${bodyHtml}</div>`;
+
+        const tBtn = document.getElementById('cdToggleBtn');
+        if (tBtn) {
+          tBtn.addEventListener('click', () => {
+            CD.setCollapsed(!CD.isCollapsed());
+            renderCountdownBar();
+          });
+        }
+        const mBtn = document.getElementById('cdManageBtn');
+        if (mBtn) {
+          mBtn.addEventListener('click', () => openCountdownModal());
+        }
+      }
+
+      function openCountdownModal() {
+        const CD = window.StudyCountdown;
+        if (!CD) return;
+        const prevFocus = document.activeElement;
+        let editingId = '';
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'kid-modal-backdrop';
+        backdrop.innerHTML = `<div class="kid-modal-card exam-cd-modal-card" role="dialog" aria-modal="true" aria-labelledby="cdModalTitle">
+          <div class="exam-cd-modal-head">
+            <h3 class="kid-modal-title" id="cdModalTitle" style="margin:0;">管理測驗／考試日程</h3>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="exam-cd-btn" id="cdLockBtn" style="display:none;">鎖定編輯</button>
+              <button type="button" class="exam-cd-btn" id="cdCloseBtn">關閉</button>
+            </div>
+          </div>
+          <div id="cdModalBody"></div>
+        </div>`;
+
+        const close = () => {
+          document.removeEventListener('keydown', onKey);
+          backdrop.remove();
+          if (prevFocus && typeof prevFocus.focus === 'function') {
+            try { prevFocus.focus(); } catch (e) {}
+          }
+        };
+        const onKey = (e) => { if (e.key === 'Escape') close(); };
+        document.addEventListener('keydown', onKey);
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) close();
+        });
+        backdrop.querySelector('#cdCloseBtn').addEventListener('click', close);
+
+        function renderModalContent() {
+          const unlocked = CD.isUnlocked();
+          const lockBtn = backdrop.querySelector('#cdLockBtn');
+          if (lockBtn) {
+            lockBtn.style.display = unlocked ? 'inline-flex' : 'none';
+            lockBtn.onclick = () => {
+              CD.lock();
+              editingId = '';
+              showToast('已鎖定日程編輯');
+              renderModalContent();
+            };
+          }
+
+          const allItems = CD.getAllSorted();
+          const expiredCount = allItems.filter(x => x.countdown.diff < 0).length;
+          const editTarget = editingId ? allItems.find(x => x.id === editingId) : null;
+
+          let topHtml = '';
+          if (!unlocked) {
+            topHtml = `<div class="exam-cd-pin-box">
+              <div style="font-size:0.88rem; font-weight:700; color:#1f262c;">家長鎖定保護</div>
+              <div style="font-size:0.82rem; color:#5e6a75; margin-top:2px;">請輸入家長 PIN 碼解鎖新增、編輯與刪除日程功能。</div>
+              <div class="exam-cd-pin-row">
+                <input type="password" inputmode="numeric" maxlength="8" id="cdPinInput" class="exam-cd-pin-input" placeholder="輸入家長 PIN" aria-label="家長 PIN 碼" />
+                <button type="button" class="exam-cd-btn primary" id="cdPinUnlockBtn">解鎖編輯</button>
+              </div>
+              <div id="cdPinErr" class="exam-cd-pin-err" role="alert" style="display:none;"></div>
+            </div>`;
+          } else {
+            const secOpts = CD.SECTIONS.map(s =>
+              `<option value="${escapeHtml(s.id)}"${editTarget && editTarget.sectionId === s.id ? ' selected' : ''}>${escapeHtml(s.label)}</option>`
+            ).join('');
+            const typeOpts = CD.TYPES.map(t =>
+              `<option value="${escapeHtml(t)}"${editTarget && editTarget.type === t ? ' selected' : ''}>${escapeHtml(t)}</option>`
+            ).join('');
+            const defaultDate = editTarget ? editTarget.date : CD.formatDateYMD(new Date(Date.now() + 86400000));
+            const titleVal = editTarget ? escapeHtml(editTarget.title) : '';
+
+            topHtml = `<form id="cdForm" class="exam-cd-form" novalidate>
+              <div class="exam-cd-field">
+                <label for="cdSecSel">科目版塊</label>
+                <select id="cdSecSel">${secOpts}</select>
+              </div>
+              <div class="exam-cd-field">
+                <label for="cdTypeSel">類型</label>
+                <select id="cdTypeSel">${typeOpts}</select>
+              </div>
+              <div class="exam-cd-field">
+                <label for="cdDateInput">日期</label>
+                <input type="date" id="cdDateInput" value="${escapeHtml(defaultDate)}" required />
+              </div>
+              <div class="exam-cd-field">
+                <label for="cdTitleInput">補充名稱（選填）</label>
+                <input type="text" id="cdTitleInput" maxlength="40" value="${titleVal}" placeholder="例如：第二段中文默書" />
+              </div>
+              <div class="exam-cd-form-foot">
+                ${editTarget ? '<button type="button" class="exam-cd-btn" id="cdCancelEditBtn">取消編輯</button>' : ''}
+                <button type="submit" class="exam-cd-btn primary">${editTarget ? '儲存修改' : '新增日程'}</button>
+              </div>
+            </form>`;
+          }
+
+          const clearBtnHtml = (unlocked && expiredCount > 0)
+            ? `<button type="button" class="exam-cd-btn danger" id="cdClearExpBtn">清除已過期（${expiredCount}）</button>`
+            : '';
+
+          const listHtml = allItems.length
+            ? `<div class="exam-cd-mgr-list">${allItems.map(item => {
+                const badgeCls = `mini-pill cd-${item.countdown.urgency}`;
+                const btns = unlocked
+                  ? `<div class="exam-cd-mgr-btns">
+                      <button type="button" class="exam-cd-btn" data-edit="${escapeHtml(item.id)}">編輯</button>
+                      <button type="button" class="exam-cd-btn danger" data-del="${escapeHtml(item.id)}">刪除</button>
+                    </div>`
+                  : '';
+                return `<div class="exam-cd-mgr-row${item.countdown.diff < 0 ? ' cd-expired' : ''}">
+                  <div class="exam-cd-mgr-info">
+                    <div class="exam-cd-mgr-name">${escapeHtml(item.displayTitle)}</div>
+                    <div class="exam-cd-mgr-meta">
+                      <span>${escapeHtml(item.date)}</span>
+                      <span>·</span>
+                      <span>${escapeHtml(item.section.label)}</span>
+                      <span class="${badgeCls}">${escapeHtml(item.countdown.statusText)}</span>
+                    </div>
+                  </div>
+                  ${btns}
+                </div>`;
+              }).join('')}</div>`
+            : `<div style="font-size:0.86rem; color:#5e6a75; padding:10px 2px;">目前尚無任何測驗或考試日程。</div>`;
+
+          const body = backdrop.querySelector('#cdModalBody');
+          body.innerHTML = `${topHtml}
+            <div class="exam-cd-mgr-head">
+              <span>現有日程（${allItems.length}）</span>
+              ${clearBtnHtml}
+            </div>
+            ${listHtml}`;
+
+          if (!unlocked) {
+            const pinInput = body.querySelector('#cdPinInput');
+            const pinBtn = body.querySelector('#cdPinUnlockBtn');
+            const pinErr = body.querySelector('#cdPinErr');
+            const tryUnlock = () => {
+              if (CD.unlock(pinInput.value)) {
+                showToast('已解鎖日程編輯');
+                renderModalContent();
+              } else {
+                pinErr.textContent = 'PIN 碼不正確，請重新輸入。';
+                pinErr.style.display = 'block';
+                pinInput.value = '';
+                pinInput.focus();
+              }
+            };
+            pinBtn.addEventListener('click', tryUnlock);
+            pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); } });
+            setTimeout(() => pinInput.focus(), 20);
+          } else {
+            const form = body.querySelector('#cdForm');
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const payload = {
+                sectionId: body.querySelector('#cdSecSel').value,
+                type: body.querySelector('#cdTypeSel').value,
+                date: body.querySelector('#cdDateInput').value,
+                title: body.querySelector('#cdTitleInput').value
+              };
+              if (!payload.date) {
+                showToast('請選擇測驗或考試日期');
+                return;
+              }
+              if (editingId) {
+                CD.update(editingId, payload);
+                editingId = '';
+                showToast('已更新日程');
+              } else {
+                CD.add(payload);
+                showToast('已新增日程');
+              }
+              renderCountdownBar();
+              renderGrid();
+              renderModalContent();
+            });
+            const cancelBtn = body.querySelector('#cdCancelEditBtn');
+            if (cancelBtn) {
+              cancelBtn.addEventListener('click', () => {
+                editingId = '';
+                renderModalContent();
+              });
+            }
+            const clearExpBtn = body.querySelector('#cdClearExpBtn');
+            if (clearExpBtn) {
+              clearExpBtn.addEventListener('click', () => {
+                const n = CD.clearExpired();
+                showToast(`已清除 ${n} 筆已過期日程`);
+                renderCountdownBar();
+                renderGrid();
+                renderModalContent();
+              });
+            }
+            body.querySelectorAll('button[data-edit]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                editingId = btn.dataset.edit;
+                renderModalContent();
+              });
+            });
+            body.querySelectorAll('button[data-del]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const id = btn.dataset.del;
+                CD.remove(id);
+                if (editingId === id) editingId = '';
+                showToast('已刪除日程');
+                renderCountdownBar();
+                renderGrid();
+                renderModalContent();
+              });
+            });
+          }
+        }
+
+        document.body.appendChild(backdrop);
+        renderModalContent();
+      }
+
       function renderGrid() {
         const grid = document.getElementById('portalGrid');
         const list = activeFilter === 'all'
@@ -450,6 +734,7 @@
           vStrip.textContent = `版本 ${latest.version}`;
         }
 
+        const CD = window.StudyCountdown;
         grid.innerHTML = list.map(s => {
           const m = readMistakeCount(s);
           const dueSubj = (window.StudyLearning && !s.id.includes('dictation'))
@@ -459,6 +744,10 @@
           const badge = s.ready ? '' : `<span class="state-badge pending">即將推出</span>`;
           const wrongPill = (s.ready && m > 0) ? `<span class="mini-pill has-wrong">錯題 ${m}</span>` : '';
           const duePill = (s.ready && dueSubj > 0) ? `<span class="mini-pill" style="background:var(--subj-light);color:var(--subj-color);">到期 ${dueSubj}</span>` : '';
+          const nearestCd = (s.ready && CD) ? CD.getNearestForSection(s.id) : null;
+          const cdPill = nearestCd
+            ? `<span class="mini-pill cd-${nearestCd.countdown.urgency}" title="${escapeHtml(nearestCd.displayTitle)}（${escapeHtml(nearestCd.date)}）">${escapeHtml(CD.formatMiniLabel(nearestCd))}</span>`
+            : '';
           const countPill = s.ready ? `<span class="mini-pill">${s.countLabel}</span>` : '';
           const btnHtml = s.ready
             ? `<a class="open-btn" href="${s.file}" data-file="${s.file}" data-title="${s.title}">進入 →</a>`
@@ -479,6 +768,7 @@
                   ${countPill}
                   ${wrongPill}
                   ${duePill}
+                  ${cdPill}
                 </div>
                 ${btnHtml}
               </div>
@@ -503,6 +793,7 @@
       }
 
       renderFilters();
+      renderCountdownBar();
       renderGrid();
     })();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

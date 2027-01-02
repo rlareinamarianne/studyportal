@@ -220,6 +220,68 @@
       brand.prepend(backBtn);
     }
 
+    if (brand && !brand.querySelector('.exam-cd-topbar-pill')) {
+      try {
+        const FILE_TO_SECTION = {
+          'chinese.html': 'chi_review',
+          'chi_dictation.html': 'chi_dictation',
+          'eng.html': 'eng_review',
+          'eng_dictation.html': 'eng_dictation',
+          'math.html': 'math_review',
+          'gs.html': 'gs_review',
+          'putonghua.html': 'pth_review'
+        };
+        const path = String((global.location && global.location.pathname) || '').split(/[?#]/)[0];
+        const file = path.slice(path.lastIndexOf('/') + 1).toLowerCase();
+        const secId = FILE_TO_SECTION[file];
+        if (secId) {
+          let label = '';
+          let urgency = 'calm';
+          let tooltip = '';
+          if (global.StudyCountdown && typeof global.StudyCountdown.getNearestForSection === 'function') {
+            const nearest = global.StudyCountdown.getNearestForSection(secId);
+            if (nearest) {
+              label = global.StudyCountdown.formatMiniLabel(nearest);
+              urgency = nearest.countdown.urgency;
+              tooltip = `${nearest.displayTitle}（${nearest.date}）`;
+            }
+          } else {
+            const raw = localStorage.getItem('study_exam_countdown_v1');
+            const list = raw ? JSON.parse(raw) : [];
+            if (Array.isArray(list) && list.length) {
+              const now = new Date();
+              const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+              let best = null;
+              for (let i = 0; i < list.length; i++) {
+                const it = list[i];
+                if (!it || it.sectionId !== secId || !it.date) continue;
+                const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(it.date).trim());
+                if (!m) continue;
+                const tMs = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
+                const diff = Math.round((tMs - todayMs) / 86400000);
+                if (diff >= 0 && (!best || diff < best.diff)) {
+                  best = { it, diff };
+                }
+              }
+              if (best) {
+                const tp = best.it.type || '日程';
+                label = best.diff === 0 ? `今日${tp}` : (best.diff === 1 ? `明天${tp}` : `${tp} ${best.diff} 天`);
+                urgency = best.diff > 7 ? 'calm' : (best.diff >= 3 ? 'soon' : 'urgent');
+                tooltip = `${(best.it.title || tp)}（${best.it.date}）`;
+              }
+            }
+          }
+          if (label) {
+            const pill = document.createElement('span');
+            pill.className = `exam-cd-topbar-pill cd-${urgency}`;
+            pill.textContent = label;
+            if (tooltip) pill.title = tooltip;
+            brand.appendChild(pill);
+          }
+        }
+      } catch (e) {}
+    }
+
     const nav = document.querySelector('.topbar .nav-tabs, .topbar .tabs, .topbar .topbar-controls');
     if (nav && !nav.querySelector('.sound-toggle-btn')) {
       const soundBtn = document.createElement('button');
