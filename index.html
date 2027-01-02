@@ -217,6 +217,37 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    .hidden { display: none !important; }
+    .portal-tabs {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .portal-tabs .tab-btn {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      padding: 6px 14px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .portal-tabs .tab-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .portal-tabs .tab-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    .portal-tab-badge {
+      font-size: 0.74rem; font-weight: 800; line-height: 1;
+      padding: 3px 7px; border-radius: 6px;
+      background: var(--bg-soft); color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .portal-tabs .tab-btn.active .portal-tab-badge {
+      background: rgba(255, 255, 255, 0.22); color: #fff;
+    }
+    .portal-tab-badge.is-urgent {
+      background: #efd4d1; color: #8c2d25;
+    }
+    .portal-tabs .tab-btn.active .portal-tab-badge.is-urgent {
+      background: #f5d5d2; color: #7e251e;
+    }
+
     @media (max-width: 720px) {
       .grid { grid-template-columns: 1fr; }
     }
@@ -229,22 +260,28 @@
         <div class="brand-icon">學</div>
         <h1>溫習平台</h1>
       </div>
-      <div class="status-summary" id="statusSummary" style="display:none;" aria-hidden="true"></div>
+      <nav class="portal-tabs" role="tablist" aria-label="首頁分頁">
+        <button type="button" role="tab" id="tabModules" class="tab-btn active" data-ptab="modules" aria-selected="true" aria-controls="panel-modules">溫習模組</button>
+        <button type="button" role="tab" id="tabCountdown" class="tab-btn" data-ptab="countdown" aria-selected="false" aria-controls="panel-countdown">測驗倒數<span class="portal-tab-badge hidden" id="cdTabBadge">0</span></button>
+      </nav>
     </div>
   </header>
 
   <main class="shell">
-    <div class="filter-row">
-      <div class="filter-pills" id="filterPills" role="tablist" aria-label="篩選科目"></div>
-      <div class="total-mistakes" id="totalMistakes">本機紀錄：讀取中…</div>
-    </div>
+    <section id="panel-modules" role="tabpanel" aria-labelledby="tabModules">
+      <div class="filter-row">
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="篩選科目"></div>
+        <div class="total-mistakes" id="totalMistakes">本機紀錄：讀取中…</div>
+      </div>
 
-    <section id="examCountdownSlot" class="exam-cd-bar" aria-label="近期測驗與考試倒數"></section>
+      <div class="grid" id="portalGrid"></div>
+      <div id="milestoneBar" class="kid-milestone-bar" aria-label="成長里程碑"></div>
+      <div id="versionStrip" style="margin-top:12px;font-size:0.78rem;color:#64748b;" aria-label="題庫版本資訊"></div>
+    </section>
 
-    <div class="grid" id="portalGrid"></div>
-    <div id="milestoneBar" class="kid-milestone-bar" aria-label="成長里程碑"></div>
-    <div id="versionStrip" style="margin-top:12px;font-size:0.78rem;color:#64748b;" aria-label="題庫版本資訊"></div>
-
+    <section id="panel-countdown" role="tabpanel" aria-labelledby="tabCountdown" class="hidden">
+      <section id="examCountdownSlot" class="exam-cd-bar" aria-label="近期測驗與考試倒數"></section>
+    </section>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -433,25 +470,48 @@
       }
 
       const CAL_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
-      let showAllCountdowns = false;
+
+      function switchPortalTab(tabId, updateHash) {
+        const target = tabId === 'countdown' ? 'countdown' : 'modules';
+        const modPanel = document.getElementById('panel-modules');
+        const cdPanel = document.getElementById('panel-countdown');
+        if (modPanel) modPanel.classList.toggle('hidden', target !== 'modules');
+        if (cdPanel) cdPanel.classList.toggle('hidden', target !== 'countdown');
+        document.querySelectorAll('.portal-tabs .tab-btn').forEach(btn => {
+          const act = btn.dataset.ptab === target;
+          btn.classList.toggle('active', act);
+          btn.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+        if (updateHash && window.history && typeof window.history.replaceState === 'function') {
+          try { window.history.replaceState(null, '', target === 'countdown' ? '#countdown' : '#modules'); } catch (e) {}
+        }
+      }
 
       function renderCountdownBar() {
         const slot = document.getElementById('examCountdownSlot');
         const CD = window.StudyCountdown;
         if (!slot || !CD) return;
         const allUpcoming = CD.getUpcoming();
-        const visibleItems = showAllCountdowns ? allUpcoming : allUpcoming.slice(0, 3);
-        const collapsed = CD.isCollapsed();
-        slot.classList.toggle('is-collapsed', collapsed);
+
+        const tabBadge = document.getElementById('cdTabBadge');
+        if (tabBadge) {
+          if (allUpcoming.length > 0) {
+            tabBadge.textContent = String(allUpcoming.length);
+            tabBadge.classList.remove('hidden');
+            tabBadge.classList.toggle('is-urgent', allUpcoming[0].countdown.diff <= 2);
+          } else {
+            tabBadge.classList.add('hidden');
+            tabBadge.classList.remove('is-urgent');
+          }
+        }
 
         const countTag = allUpcoming.length
           ? `<span class="exam-cd-count-tag">${allUpcoming.length} 場</span>`
           : '';
-        const toggleLabel = collapsed ? '展開' : '收合';
 
         let bodyHtml = '';
-        if (visibleItems.length) {
-          const cardsHtml = visibleItems.map(item => {
+        if (allUpcoming.length) {
+          const cardsHtml = allUpcoming.map(item => {
             const c = item.countdown;
             const sec = item.section || CD.SECTION_MAP.general;
             const styleAttr = `--cd-color:${sec.color || '#34404a'};--cd-light:${sec.light || '#eaecef'};`;
@@ -489,14 +549,7 @@
             return `<div class="exam-cd-card${urgentCls}" style="${styleAttr}">${inner}</div>`;
           }).join('');
 
-          const hiddenCnt = allUpcoming.length - 3;
-          const moreBar = hiddenCnt > 0
-            ? `<div class="exam-cd-more-bar">
-                <span>${showAllCountdowns ? `已顯示全部 ${allUpcoming.length} 場日程` : `尚有 ${hiddenCnt} 場較後日程`}</span>
-                <button type="button" class="exam-cd-more-btn" id="cdMoreBtn">${showAllCountdowns ? '僅顯示最近 3 場' : '展開全部日程'}</button>
-              </div>`
-            : '';
-          bodyHtml = `<div class="exam-cd-grid">${cardsHtml}</div>${moreBar}`;
+          bodyHtml = `<div class="exam-cd-grid">${cardsHtml}</div>`;
         } else {
           bodyHtml = `<div class="exam-cd-empty-card">
             <div class="exam-cd-empty-left">
@@ -523,28 +576,13 @@
               </div>
             </div>
             <div class="exam-cd-actions">
-              <button type="button" class="exam-cd-btn" id="cdToggleBtn" aria-expanded="${collapsed ? 'false' : 'true'}">${toggleLabel}</button>
               <button type="button" class="exam-cd-btn primary" id="cdManageBtn">管理日程</button>
             </div>
           </div>
           <div class="exam-cd-body">${bodyHtml}</div>`;
 
-        const tBtn = document.getElementById('cdToggleBtn');
-        if (tBtn) {
-          tBtn.addEventListener('click', () => {
-            CD.setCollapsed(!CD.isCollapsed());
-            renderCountdownBar();
-          });
-        }
         const mBtn = document.getElementById('cdManageBtn');
         if (mBtn) mBtn.addEventListener('click', () => openCountdownModal());
-        const moreBtn = document.getElementById('cdMoreBtn');
-        if (moreBtn) {
-          moreBtn.addEventListener('click', () => {
-            showAllCountdowns = !showAllCountdowns;
-            renderCountdownBar();
-          });
-        }
         slot.querySelectorAll('button[data-quick-type]').forEach(btn => {
           btn.addEventListener('click', () => openCountdownModal(btn.dataset.quickType));
         });
@@ -864,9 +902,18 @@
         });
       }
 
+      document.querySelectorAll('.portal-tabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchPortalTab(btn.dataset.ptab, true));
+      });
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#countdown') switchPortalTab('countdown', false);
+        else if (location.hash === '#modules') switchPortalTab('modules', false);
+      });
+
       renderFilters();
       renderCountdownBar();
       renderGrid();
+      if (location.hash === '#countdown') switchPortalTab('countdown', false);
     })();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
