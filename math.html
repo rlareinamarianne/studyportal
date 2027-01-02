@@ -1009,7 +1009,7 @@
           <div class="filter-row" style="margin-bottom:0;">
             <div class="filter-label">跨課題</div>
             <div class="pill-group">
-              <button type="button" class="pill active" id="crossTopicBtn">含跨課題延伸（crossTopic）</button>
+              <button type="button" class="pill" id="crossTopicBtn">含跨課題延伸（超五上核心，預設關閉）</button>
             </div>
           </div>
         </div>
@@ -1246,10 +1246,10 @@
     const fullBank = allGradeBanks.concat(presetAllItems);
 
     const GRADE_TERM_PACKS = {
-      P5_S1: { label: '五年級上學期', units: (meta && meta.coreUnits) || [], core: coreBank, hasEx: true, hasDyn: true },
-      P5_S2: { label: '五年級下學期', units: p5bMeta.coreUnits || [], core: p5bBank, hasEx: false, hasDyn: false },
-      P6_S1: { label: '六年級上學期', units: p6aMeta.coreUnits || [], core: p6aBank, hasEx: false, hasDyn: false },
-      P6_S2: { label: '六年級下學期', units: p6bMeta.coreUnits || [], core: p6bBank, hasEx: false, hasDyn: false }
+      P5_S1: { label: '五年級上學期（澳門《新思維》U1–U6）', units: (meta && meta.coreUnits) || [], core: coreBank, hasEx: true, hasDyn: true },
+      P5_S2: { label: '五年級下學期（香港版參考）', units: p5bMeta.coreUnits || [], core: p5bBank, hasEx: false, hasDyn: false },
+      P6_S1: { label: '六年級上學期（香港版參考）', units: p6aMeta.coreUnits || [], core: p6aBank, hasEx: false, hasDyn: false },
+      P6_S2: { label: '六年級下學期（香港版參考）', units: p6bMeta.coreUnits || [], core: p6bBank, hasEx: false, hasDyn: false }
     };
     const ALL_CORE_UNITS = []
       .concat(GRADE_TERM_PACKS.P5_S1.units)
@@ -1297,7 +1297,7 @@
       selectedUnits: new Set(),
       includeEx: false,
       sourceFilter: 'all', // 'all' | 'hk' | 'pep' | 'lloyds'
-      includeCrossTopic: true,
+      includeCrossTopic: false,
       enableDynamic: true,
       prioritizeUnseen: true,
       diff: 'all', // 'all' | 'L1' | 'L2' | 'L3'
