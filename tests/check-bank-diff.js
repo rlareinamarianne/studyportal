@@ -24,14 +24,14 @@ function load(files) {
 const chiW = load(['chi.js','chi_ex.js','chi_legacy.js','chi_p2.js','chi_qa.js','chi_tests_full.js','chi_z1_e1_full.js','chi_vocab_p1.js','chi_vocab_p2.js']);
 const engW = load(['eng.js','eng_ex.js','eng_legacy.js']);
 const gsW  = load(['gs.js','gs_ex.js','gs_legacy.js','gs_assets.js']);
-const mathW= load(['math.js','math_ex_hk.js','math_ex_pep.js']);
+const mathW= load(['math.js','math_ex_hk.js','math_ex_pep.js','math_hk_p5a.js','math_p5b.js','math_p6a.js','math_p6b.js','math_presets.js']);
 const dictW= load(['chi_dictation.js','eng_dictation.js']);
 
 const banks = {
   chi: [].concat(chiW.CHI_CORE_QUESTIONS, chiW.CHI_EX_QUESTIONS, chiW.CHI_LEGACY_QUESTIONS, chiW.CHI_P2_CORE_QUESTIONS, chiW.CHI_P2_EX_QUESTIONS, chiW.CHI_QA_CORE_QUESTIONS, chiW.CHI_TESTS_FULL_QUESTIONS, chiW.CHI_Z1E1_FULL_QUESTIONS, chiW.CHI_VOCAB_P1_QUESTIONS, chiW.CHI_VOCAB_P2_QUESTIONS),
   eng: [].concat(engW.ENG_CORE, engW.ENG_EX, engW.ENG_LEGACY_QS),
   gs:  [].concat(gsW.GS_CORE_BANK, gsW.GS_EX_BANK, gsW.GS_LEGACY_BANK),
-  math:[].concat(mathW.MATH_BANK, mathW.MATH_EX_HK_BANK, mathW.MATH_EX_PEP_BANK)
+  math:[].concat(mathW.MATH_BANK, mathW.MATH_EX_HK_BANK, mathW.MATH_EX_PEP_BANK, mathW.MATH_HK_P5A_BANK, mathW.MATH_P5B_BANK, mathW.MATH_P6A_BANK, mathW.MATH_P6B_BANK)
 };
 
 let totalErrors = 0;
@@ -57,6 +57,28 @@ for (const [subj, list] of Object.entries(banks)) {
     unmarkedDups.slice(0, 10).forEach(d => console.error(`  [DUP] ${d.firstId} <-> ${d.dupId}: ${d.sample}`));
   }
 }
+
+// 數學 8 份預設模擬試卷獨立驗證
+const mathPresets = mathW.MATH_PRESETS || [];
+const presetItems = [];
+const presetErrors = [];
+const presetIds = new Set();
+for (const pr of mathPresets) {
+  if (!pr.id || !pr.title || !Array.isArray(pr.items) || !pr.items.length) {
+    presetErrors.push(`模擬試卷 ${pr.id || '(no-id)'} 結構缺失`);
+    continue;
+  }
+  for (const q of pr.items) {
+    if (!q.id || presetIds.has(q.id)) presetErrors.push(`${q.id || '(no-id)'}: 試卷題 ID 重複或缺失`);
+    presetIds.add(q.id);
+    presetItems.push(q);
+  }
+}
+const presetRep = gov.validateQuestionBank(presetItems, 'math');
+totalErrors += presetErrors.length + presetRep.errorCount;
+console.log(`[MATH_PRESETS] papers=${mathPresets.length} | items=${presetItems.length} | errors=${presetErrors.length + presetRep.errorCount}`);
+presetErrors.slice(0, 10).forEach(e => console.error('  [ERROR]', e));
+presetRep.errors.slice(0, 10).forEach(e => console.error(`  [ERROR] ${e.id} (${e.code}): ${e.message}`));
 
 const dChi = gov.validateDictationBank(dictW.CHI_DICTATION_LESSONS, 'chi_dictation');
 const dEng = gov.validateDictationBank(dictW.DICTATION_LESSONS, 'eng_dictation');
@@ -105,4 +127,5 @@ if (totalErrors > 0 || totalUnmarkedDups > 0) {
   console.error(`\n[FAILED] 題庫變更檢查未通過：errors=${totalErrors}, unmarkedDups=${totalUnmarkedDups}`);
   process.exit(1);
 }
-console.log('\n[PASS] 全部題庫（1,827 靜態題＋8 項口試＋7 默書課次）結構、唯一性、解析、內容安全與超綱標記檢查通過！');
+const grandStatic = Object.values(banks).reduce((s, a) => s + a.length, 0) + presetItems.length + pthWritten.length;
+console.log(`\n[PASS] 全部題庫（${grandStatic.toLocaleString()} 靜態題＋8 項口試＋7 默書課次）結構、唯一性、解析、內容安全與超綱標記檢查通過！`);

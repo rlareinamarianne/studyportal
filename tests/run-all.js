@@ -67,7 +67,7 @@ console.log('=== 2. P0 題庫結構驗證、覆蓋率矩陣與內容安全 ===')
 const chiW = loadSandbox(['chi.js','chi_ex.js','chi_legacy.js','chi_p2.js','chi_qa.js','chi_tests_full.js','chi_z1_e1_full.js','chi_vocab_p1.js','chi_vocab_p2.js','chi_gen.js']);
 const engW = loadSandbox(['eng.js','eng_ex.js','eng_legacy.js','eng_gen.js']);
 const gsW  = loadSandbox(['gs.js','gs_ex.js','gs_legacy.js','gs_assets.js','gs_gen.js']);
-const mathW= loadSandbox(['math.js','math_ex_hk.js','math_ex_pep.js','math_gen.js']);
+const mathW= loadSandbox(['math.js','math_ex_hk.js','math_ex_pep.js','math_hk_p5a.js','math_p5b.js','math_p6a.js','math_p6b.js','math_presets.js','math_gen.js']);
 const dictW= loadSandbox(['chi_dictation.js','eng_dictation.js']);
 
 const banks = {
@@ -79,7 +79,7 @@ const banks = {
   ),
   eng: [].concat(engW.ENG_CORE, engW.ENG_EX, engW.ENG_LEGACY_QS),
   gs:  [].concat(gsW.GS_CORE_BANK, gsW.GS_EX_BANK, gsW.GS_LEGACY_BANK),
-  math:[].concat(mathW.MATH_BANK, mathW.MATH_EX_HK_BANK, mathW.MATH_EX_PEP_BANK)
+  math:[].concat(mathW.MATH_BANK, mathW.MATH_EX_HK_BANK, mathW.MATH_EX_PEP_BANK, mathW.MATH_HK_P5A_BANK, mathW.MATH_P5B_BANK, mathW.MATH_P6A_BANK, mathW.MATH_P6B_BANK)
 };
 
 for (const [subj, list] of Object.entries(banks)) {
@@ -88,7 +88,7 @@ for (const [subj, list] of Object.entries(banks)) {
     assert.strictEqual(rep.errorCount, 0, `${subj} errors: ${JSON.stringify(rep.errors.slice(0, 3))}`);
     assert.strictEqual(rep.normalized.length, list.length);
     for (const q of rep.normalized) {
-      assert(q.subject === subj && q.grade === 'P5' && q.unitCode && q.knowledgePoint && q.cognitiveLevel && q.difficulty && q.estimatedTimeSec > 0 && Array.isArray(q.tags) && q.tags.length >= 3 && q.version);
+      assert(q.subject === subj && (q.grade === 'P5' || q.grade === 'P6') && q.unitCode && q.knowledgePoint && q.cognitiveLevel && q.difficulty && q.estimatedTimeSec > 0 && Array.isArray(q.tags) && q.tags.length >= 3 && q.version);
     }
   });
   test(`p0:coverageMatrix:${subj}`, () => {

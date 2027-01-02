@@ -896,6 +896,56 @@
       color: #21405c;
     }
 
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .preset-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .preset-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(51, 92, 129, 0.08);
+    }
+    .preset-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .preset-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+    .preset-sub {
+      font-size: 0.84rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .preset-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .preset-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
     /* === Aligned Utility Styles: Timer & A4 Print === */
     .timer-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #eef3f8; color: #335c81; font-size: 0.84rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     #printSheet { display: none; }
@@ -920,6 +970,7 @@
       </div>
       <nav class="nav-tabs" role="tablist" aria-label="主要功能">
         <button class="tab-btn active" data-view="setup">練習</button>
+        <button class="tab-btn" data-view="presets">模擬試卷</button>
         <button class="tab-btn" data-view="mistakes">錯題本<span class="badge-count" id="mistakeBadge">0</span></button>
         <button class="tab-btn" data-view="overview">題庫</button>
       </nav>
@@ -935,11 +986,11 @@
           <div class="select-group">
             <select id="selGrade" class="gs-select" aria-label="選擇年級">
               <option value="P5" selected>五年級</option>
-              <option value="P6" disabled>六年級（待擴充）</option>
+              <option value="P6">六年級</option>
             </select>
             <select id="selTerm" class="gs-select" aria-label="選擇學期">
-              <option value="S1">上學期</option>
-              <option value="S2" disabled>下學期（待擴充）</option>
+              <option value="S1" selected>上學期</option>
+              <option value="S2">下學期</option>
             </select>
             <select id="selPeriod" class="gs-select" aria-label="選擇學段">
               <option value="all">全部</option>
@@ -1117,6 +1168,23 @@
       </div>
     </section>
 
+    <!-- PRESETS VIEW -->
+    <section id="view-presets" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <h2 style="margin:0; font-size:17px;">預設模擬試卷（五上至六下 · 共 8 份）</h2>
+          <div class="pill-group" id="presetFilterGroup" style="flex:0 1 auto;">
+            <button type="button" class="pill active" data-pfilter="all">全部 8 份</button>
+            <button type="button" class="pill" data-pfilter="P5_S1">五上</button>
+            <button type="button" class="pill" data-pfilter="P5_S2">五下</button>
+            <button type="button" class="pill" data-pfilter="P6_S1">六上</button>
+            <button type="button" class="pill" data-pfilter="P6_S2">六下</button>
+          </div>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+    </section>
+
     <!-- OVERVIEW VIEW -->
     <section id="view-overview" class="hidden">
       <div class="card">
@@ -1138,7 +1206,12 @@
   <script src="js/kid-ux.js"></script>
   <script src="data/math.js"></script>
   <script src="data/math_ex_hk.js"></script>
+  <script src="data/math_hk_p5a.js"></script>
   <script src="data/math_ex_pep.js"></script>
+  <script src="data/math_p5b.js"></script>
+  <script src="data/math_p6a.js"></script>
+  <script src="data/math_p6b.js"></script>
+  <script src="data/math_presets.js"></script>
   <script src="data/math_gen.js"></script>
   <script>
   (function () {
@@ -1150,20 +1223,44 @@
     const STREAKS_KEY = 'math_review_streaks_v1';
     const UNIT_STATS_KEY = 'math_review_unit_stats_v1';
     const MISTAKE_REASONS_KEY = 'math_review_reasons_v1';
+    const GRADE_TERM_KEY = 'math_review_grade_term_v1';
     const meta = window.MATH_META;
     const coreBank = window.MATH_BANK || [];
     const hkModules = window.MATH_EX_HK_MODULES || [];
-    const hkBank = window.MATH_EX_HK_BANK || [];
+    const hkBank = (window.MATH_EX_HK_BANK || []).concat(window.MATH_HK_P5A_BANK || []);
     const pepModules = window.MATH_EX_PEP_MODULES || [];
     const pepBank = window.MATH_EX_PEP_BANK || [];
+    const p5bMeta = window.MATH_P5B_META || { coreUnits: [] };
+    const p5bBank = window.MATH_P5B_BANK || [];
+    const p6aMeta = window.MATH_P6A_META || { coreUnits: [] };
+    const p6aBank = window.MATH_P6A_BANK || [];
+    const p6bMeta = window.MATH_P6B_META || { coreUnits: [] };
+    const p6bBank = window.MATH_P6B_BANK || [];
+    const presetPapers = window.MATH_PRESETS || [];
+    const presetAllItems = presetPapers.reduce((acc, p) => acc.concat(p.items || []), []);
 
     const allExtModules = hkModules.concat(pepModules);
     const allExtBank = hkBank.concat(pepBank);
-    const fullBank = coreBank.concat(allExtBank);
+    const p5aFullBank = coreBank.concat(allExtBank);
+    const allGradeBanks = p5aFullBank.concat(p5bBank, p6aBank, p6bBank);
+    const fullBank = allGradeBanks.concat(presetAllItems);
 
-    if (window.StudyGovernance && fullBank.length) {
-      window.StudyGovernance.normalizeBank(fullBank, 'math', { mutate: true });
-      const govReport = window.StudyGovernance.validateQuestionBank(fullBank, 'math');
+    const GRADE_TERM_PACKS = {
+      P5_S1: { label: '五年級上學期', units: (meta && meta.coreUnits) || [], core: coreBank, hasEx: true, hasDyn: true },
+      P5_S2: { label: '五年級下學期', units: p5bMeta.coreUnits || [], core: p5bBank, hasEx: false, hasDyn: false },
+      P6_S1: { label: '六年級上學期', units: p6aMeta.coreUnits || [], core: p6aBank, hasEx: false, hasDyn: false },
+      P6_S2: { label: '六年級下學期', units: p6bMeta.coreUnits || [], core: p6bBank, hasEx: false, hasDyn: false }
+    };
+    const ALL_CORE_UNITS = []
+      .concat(GRADE_TERM_PACKS.P5_S1.units)
+      .concat(GRADE_TERM_PACKS.P5_S2.units)
+      .concat(GRADE_TERM_PACKS.P6_S1.units)
+      .concat(GRADE_TERM_PACKS.P6_S2.units);
+
+    if (window.StudyGovernance && allGradeBanks.length) {
+      window.StudyGovernance.normalizeBank(allGradeBanks, 'math', { mutate: true });
+      window.StudyGovernance.normalizeBank(presetAllItems, 'math', { mutate: true });
+      const govReport = window.StudyGovernance.validateQuestionBank(allGradeBanks, 'math');
       window.__STUDY_BANK_REPORT__ = govReport;
       if (!govReport.ok) console.warn('[StudyGovernance][math] 題庫結構檢查發現錯誤:', govReport.errors);
     }
@@ -1178,10 +1275,25 @@
       return;
     }
 
+    function loadSavedGradeTerm() {
+      try {
+        const raw = localStorage.getItem(GRADE_TERM_KEY);
+        const obj = raw ? JSON.parse(raw) : null;
+        if (obj && (obj.grade === 'P5' || obj.grade === 'P6') && (obj.term === 'S1' || obj.term === 'S2')) {
+          return obj;
+        }
+      } catch (e) {}
+      return { grade: 'P5', term: 'S1' };
+    }
+    const savedGT = loadSavedGradeTerm();
+
     // ==================== STATE ====================
     const state = {
       view: 'setup',
+      grade: savedGT.grade, // 'P5' | 'P6'
+      term: savedGT.term,   // 'S1' | 'S2'
       period: 'all', // '1' | '2' | 'all'
+      presetFilter: 'all',
       selectedUnits: new Set(),
       includeEx: false,
       sourceFilter: 'all', // 'all' | 'hk' | 'pep' | 'lloyds'
@@ -1207,6 +1319,13 @@
       dynMistakes: loadDynMistakes(),
       seenIds: loadSeen()
     };
+
+    function getActivePack() {
+      return GRADE_TERM_PACKS[`${state.grade}_${state.term}`] || GRADE_TERM_PACKS.P5_S1;
+    }
+    function saveGradeTerm() {
+      try { localStorage.setItem(GRADE_TERM_KEY, JSON.stringify({ grade: state.grade, term: state.term })); } catch (e) {}
+    }
 
     function loadJsonObj(key) {
       try {
@@ -1368,6 +1487,7 @@
 
     function sourceBadge(q) {
       if (q.isDynamic) return '<span class="tag dyn">動態生成</span>';
+      if (q.sourceType === 'hk' && q.outOfP5ACore) return '<span class="tag hk">香港版</span>';
       if (q.scope === 'core') return '<span class="tag core">澳門核心</span>';
       if (q.sourceType === 'hk') return '<span class="tag hk">香港版</span>';
       if (q.sourceType === 'pep') return '<span class="tag pep">內地版</span>';
@@ -1385,23 +1505,24 @@
 
     // ==================== FILTER POOL ====================
     function getFilteredPool() {
-      let pool = coreBank.filter(q => {
+      const pack = getActivePack();
+      let pool = pack.core.filter(q => {
         if (state.period !== 'all') {
-          const uObj = meta.coreUnits.find(u => u.id === q.unit);
+          const uObj = pack.units.find(u => u.id === q.unit);
           if (!uObj || String(uObj.period) !== state.period) return false;
         }
         if (state.selectedUnits.size > 0 && !state.selectedUnits.has(q.unit)) return false;
         return true;
       });
 
-      if (state.includeEx) {
+      if (pack.hasEx && state.includeEx) {
         let ext = allExtBank.filter(q => {
           if (state.sourceFilter !== 'all' && q.sourceType !== state.sourceFilter) return false;
           if (q.crossTopic) {
             return state.includeCrossTopic && state.selectedUnits.size === 0;
           }
           if (state.period !== 'all' && q.relatedUnit) {
-            const uObj = meta.coreUnits.find(u => u.id === q.relatedUnit);
+            const uObj = pack.units.find(u => u.id === q.relatedUnit);
             if (!uObj || String(uObj.period) !== state.period) return false;
           }
           if (state.selectedUnits.size > 0 && !state.selectedUnits.has(q.relatedUnit)) return false;
@@ -1441,7 +1562,8 @@
 
     function launchMathAdaptive(opts) {
       if (!window.StudyLearning) return;
-      const pool = state.includeEx ? fullBank : coreBank;
+      const pack = getActivePack();
+      const pool = (pack.hasEx && state.includeEx) ? p5aFullBank : pack.core;
       const mEntries = getMathMistakeEntries();
       const res = window.StudyLearning.selectAdaptiveQuestions(pool, {
         subject: 'math',
@@ -1450,7 +1572,7 @@
         targetKnowledgePoint: (opts && opts.knowledgePoint) || '',
         mistakeIds: mEntries.map(e => e.q.id),
         seenIds: state.seenIds || [],
-        includeOutOfScope: false
+        includeOutOfScope: !pack.hasEx
       });
       if (res.questions.length) {
         showToast('🎯 ' + res.summary);
@@ -1461,16 +1583,21 @@
     }
 
     function renderSetup() {
+      const pack = getActivePack();
       if (window.KidUX && window.StudyLearning) {
         window.KidUX.renderLearningPathBox(document.getElementById('mathPathSlot'), {
           subject: 'math',
           lang: 'zh',
-          bank: state.includeEx ? fullBank : coreBank,
+          bank: (pack.hasEx && state.includeEx) ? p5aFullBank : pack.core,
           unitStats: state.unitStats,
           mistakeEntries: getMathMistakeEntries(),
           onStartRecommendation: (rec) => launchMathAdaptive({ unitCode: rec.unitCode, knowledgePoint: rec.knowledgePoint, count: rec.recommendedCount })
         });
       }
+      const selGrade = document.getElementById('selGrade');
+      if (selGrade) selGrade.value = state.grade;
+      const selTerm = document.getElementById('selTerm');
+      if (selTerm) selTerm.value = state.term;
       const selPeriod = document.getElementById('selPeriod');
       if (selPeriod) selPeriod.value = state.period;
       const selDiff = document.getElementById('selDiff');
@@ -1480,9 +1607,15 @@
 
       const exBtn = document.getElementById('exToggleBtn');
       const exDrawer = document.getElementById('exDrawer');
-      exBtn.classList.toggle('active', state.includeEx);
-      exBtn.textContent = state.includeEx ? '✓ 已含 EX 延伸' : '＋ 包含 EX 延伸';
-      exDrawer.classList.toggle('hidden', !state.includeEx);
+      if (pack.hasEx) {
+        exBtn.classList.remove('hidden');
+        exBtn.classList.toggle('active', state.includeEx);
+        exBtn.textContent = state.includeEx ? '✓ 已含 EX 延伸' : '＋ 包含 EX 延伸';
+        exDrawer.classList.toggle('hidden', !state.includeEx);
+      } else {
+        exBtn.classList.add('hidden');
+        exDrawer.classList.add('hidden');
+      }
 
       const srcOpts = [
         { id: 'all', label: '全部來源' },
@@ -1500,14 +1633,16 @@
       }));
 
       document.getElementById('crossTopicBtn').classList.toggle('active', state.includeCrossTopic);
-      document.getElementById('dynToggleBtn').classList.toggle('active', state.enableDynamic);
+      const dynBtn = document.getElementById('dynToggleBtn');
+      dynBtn.classList.toggle('active', state.enableDynamic && pack.hasDyn);
+      dynBtn.classList.toggle('hidden', !pack.hasDyn);
       document.getElementById('unseenToggleBtn').classList.toggle('active', state.prioritizeUnseen);
 
-      const visibleUnits = meta.coreUnits.filter(u => state.period === 'all' || String(u.period) === state.period);
+      const visibleUnits = pack.units.filter(u => state.period === 'all' || String(u.period) === state.period);
       const uGrid = document.getElementById('unitGrid');
       uGrid.innerHTML = visibleUnits.map(u => {
-        const coreCnt = coreBank.filter(q => q.unit === u.id).length;
-        const exCnt = state.includeEx ? allExtBank.filter(q =>
+        const coreCnt = pack.core.filter(q => q.unit === u.id).length;
+        const exCnt = (pack.hasEx && state.includeEx) ? allExtBank.filter(q =>
           q.relatedUnit === u.id && (state.sourceFilter === 'all' || q.sourceType === state.sourceFilter)
         ).length : 0;
         const totalCnt = coreCnt + exCnt;
@@ -1531,7 +1666,6 @@
       uGrid.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.unit;
         if (state.selectedUnits.size === 0) {
-          // 原本代表全選，點選某一格則改為排除該格或單選？跟隨直覺：切換成其他全部仍選取
           visibleUnits.forEach(u => { if (u.id !== id) state.selectedUnits.add(u.id); });
         } else if (state.selectedUnits.has(id)) {
           state.selectedUnits.delete(id);
@@ -1547,13 +1681,54 @@
       const seenSet = new Set(state.seenIds);
       const unseenCnt = pool.filter(q => !seenSet.has(q.id)).length;
       const mTotal = state.mistakes.length + state.dynMistakes.length;
-      const dynNote = state.enableDynamic ? ' · 動態換數' : '';
-      const exCntAll = allExtBank.length;
+      const dynNote = (pack.hasDyn && state.enableDynamic) ? ' · 動態換數' : '';
+      const scopeSummary = pack.hasEx
+        ? `五上核心 <strong>${coreBank.length}</strong> · 延伸 <strong>${allExtBank.length}</strong>`
+        : `${pack.label} <strong>${pack.core.length}</strong> 題`;
       document.getElementById('poolSummary').innerHTML =
-        `核心 <strong>${coreBank.length}</strong> · 延伸 <strong>${exCntAll}</strong> · 符合條件 <strong>${pool.length}</strong>（未練 ${unseenCnt}） · 錯題 <strong>${mTotal}</strong>${dynNote}`;
-      document.getElementById('startBtn').disabled = pool.length === 0 && !state.enableDynamic;
+        `${scopeSummary} · 符合條件 <strong>${pool.length}</strong>（未練 ${unseenCnt}） · 錯題 <strong>${mTotal}</strong>${dynNote}`;
+      document.getElementById('startBtn').disabled = pool.length === 0 && !(pack.hasDyn && state.enableDynamic);
       const qRetry = document.getElementById('btnRetryMistakesQuick');
       if (qRetry) qRetry.disabled = mTotal === 0;
+    }
+
+    function renderPresets() {
+      const fGroup = document.getElementById('presetFilterGroup');
+      if (fGroup) {
+        fGroup.querySelectorAll('button').forEach(b => {
+          b.classList.toggle('active', b.dataset.pfilter === state.presetFilter);
+        });
+      }
+      const list = presetPapers.filter(p => {
+        if (state.presetFilter === 'all') return true;
+        return `${p.grade}_S${p.term}` === state.presetFilter;
+      });
+      const grid = document.getElementById('presetGrid');
+      if (!grid) return;
+      grid.innerHTML = list.map(p => {
+        const seenSet = new Set(state.seenIds);
+        const doneCnt = (p.items || []).filter(q => seenSet.has(q.id)).length;
+        return `<div class="preset-card">
+          <div class="preset-card-head">
+            <span class="preset-title">${escapeHtml(p.title)}</span>
+            <span class="tag hk">${p.items.length} 題</span>
+          </div>
+          <div class="preset-sub">${escapeHtml(p.subtitle || '')}</div>
+          <div class="preset-note">${escapeHtml(p.omittedNote || '')}</div>
+          <div class="preset-foot">
+            <span class="meta-strip">已練 <strong>${doneCnt}</strong> / ${p.items.length}</span>
+            <button type="button" class="btn-primary" style="padding:8px 16px; border-radius:10px;" data-preset="${escapeHtml(p.id)}">整份開考</button>
+          </div>
+        </div>`;
+      }).join('');
+      grid.querySelectorAll('button[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const paper = presetPapers.find(p => p.id === btn.dataset.preset);
+          if (!paper || !paper.items || !paper.items.length) return;
+          showToast(`開始作答：${paper.title}（${paper.items.length} 題）`);
+          startQuiz(paper.items, true);
+        });
+      });
     }
 
     // ==================== QUIZ FLOW ====================
@@ -1911,10 +2086,11 @@
 
       const uSel = document.getElementById('mistakeUnitFilter');
       if (uSel && uSel.options.length <= 1) {
-        meta.coreUnits.forEach(u => {
+        ALL_CORE_UNITS.forEach(u => {
           const opt = document.createElement('option');
           opt.value = u.id;
-          opt.textContent = u.title;
+          const prefix = u.grade ? `${u.grade}${u.term === 2 ? '下' : '上'} ` : 'P5上 ';
+          opt.textContent = prefix + u.title;
           uSel.appendChild(opt);
         });
       }
@@ -1976,15 +2152,15 @@
       const hkOnly = hkBank.filter(q => q.sourceType === 'hk').length;
       const llOnly = hkBank.filter(q => q.sourceType === 'lloyds').length;
       const pepCnt = pepBank.length;
-      const xtCnt = allExtBank.filter(q => q.crossTopic).length;
 
       document.getElementById('overviewStats').innerHTML = [
-        { num: fullBank.length, lbl: '總題數' },
-        { num: coreBank.length, lbl: '澳門核心（L1–L24）' },
-        { num: hkOnly, lbl: '香港版延伸' },
-        { num: pepCnt, lbl: '內地版延伸' },
-        { num: llOnly, lbl: '樂思延伸' },
-        { num: xtCnt, lbl: '跨課題（crossTopic）' }
+        { num: fullBank.length, lbl: '總題數（含模擬卷）' },
+        { num: coreBank.length, lbl: '五上核心（L1–L24）' },
+        { num: hkOnly, lbl: '五上香港版延伸' },
+        { num: pepCnt + llOnly, lbl: '五上內地／樂思' },
+        { num: p5bBank.length, lbl: '五年級下學期' },
+        { num: p6aBank.length + p6bBank.length, lbl: '六年級上／下學期' },
+        { num: presetAllItems.length, lbl: `模擬試卷（${presetPapers.length} 份）` }
       ].map(s => `<div class="stat-box"><div class="stat-num">${s.num}</div><div class="stat-lbl">${s.lbl}</div></div>`).join('');
 
       const unitRows = meta.coreUnits.map(u => {
@@ -1994,7 +2170,7 @@
         const p = pepBank.filter(q => q.relatedUnit === u.id).length;
         return `<div class="list-item">
           <div class="list-item-body">
-            <div style="font-weight:700; color:var(--primary-dark);">${escapeHtml(u.title)}</div>
+            <div style="font-weight:700; color:var(--primary-dark);">五上｜${escapeHtml(u.title)}</div>
             <div class="list-item-hint">第 ${u.period} 段｜課次：${u.topics.map(t => t.id).join('、')}</div>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
@@ -2005,6 +2181,23 @@
           </div>
         </div>`;
       }).join('');
+
+      const upperRows = [
+        { tag: '五下', units: p5bMeta.coreUnits || [], bank: p5bBank },
+        { tag: '六上', units: p6aMeta.coreUnits || [], bank: p6aBank },
+        { tag: '六下', units: p6bMeta.coreUnits || [], bank: p6bBank }
+      ].map(sec => sec.units.map(u => {
+        const cnt = sec.bank.filter(q => q.unit === u.id).length;
+        return `<div class="list-item">
+          <div class="list-item-body">
+            <div style="font-weight:700; color:var(--primary-dark);">${sec.tag}｜${escapeHtml(u.title)}</div>
+            <div class="list-item-hint">第 ${u.period} 段｜${escapeHtml((u.topics && u.topics[0] && u.topics[0].title) || '')}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="tag hk">${sec.tag} ${cnt} 題</span>
+          </div>
+        </div>`;
+      }).join('')).join('');
 
       const modRows = allExtModules.filter(m => m.crossTopic).map(m => {
         const cnt = allExtBank.filter(q => q.unit === m.id).length;
@@ -2021,7 +2214,7 @@
         </div>`;
       }).join('');
 
-      document.getElementById('overviewUnits').innerHTML = unitRows + modRows;
+      document.getElementById('overviewUnits').innerHTML = unitRows + upperRows + modRows;
     }
 
     // ==================== NAVIGATION & EVENTS ====================
@@ -2032,13 +2225,14 @@
     function switchView(v) {
       if (v !== 'quiz') stopMathTimer();
       state.view = v;
-      ['setup', 'quiz', 'mistakes', 'overview'].forEach(id => {
+      ['setup', 'quiz', 'presets', 'mistakes', 'overview'].forEach(id => {
         document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v);
       });
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.view === v || (v === 'quiz' && b.dataset.view === 'setup'));
       });
       if (v === 'setup') renderSetup();
+      if (v === 'presets') renderPresets();
       if (v === 'mistakes') renderMistakes();
       if (v === 'overview') renderOverview();
     }
@@ -2071,13 +2265,14 @@
         showToast('請至少選擇一個單元');
         return;
       }
+      const pack = getActivePack();
       const pool = getFilteredPool();
       const targetN = state.count === 'all' ? pool.length : state.count;
       let chosen = [];
 
       const visibleUnits = state.selectedUnits.size > 0
         ? Array.from(state.selectedUnits)
-        : meta.coreUnits.filter(u => state.period === 'all' || String(u.period) === state.period).map(u => u.id);
+        : pack.units.filter(u => state.period === 'all' || String(u.period) === state.period).map(u => u.id);
 
       let orderedPool = shuffle(pool);
       if (state.prioritizeUnseen) {
@@ -2090,12 +2285,16 @@
         }
       }
 
-      if (state.enableDynamic && state.count !== 'all') {
+      if (pack.hasDyn && state.enableDynamic && state.count !== 'all') {
         const desiredStatic = Math.max(0, targetN - Math.max(1, Math.round(targetN * 0.45)));
         const staticItems = orderedPool.slice(0, desiredStatic);
         const dynNeeded = Math.max(0, targetN - staticItems.length);
         const dynItems = generateDynamicForUnits(visibleUnits, dynNeeded);
         chosen = staticItems.concat(dynItems);
+        if (chosen.length < targetN) {
+          const extraStatic = orderedPool.slice(staticItems.length, staticItems.length + (targetN - chosen.length));
+          chosen = chosen.concat(extraStatic);
+        }
       } else {
         chosen = orderedPool.slice(0, targetN);
       }
@@ -2399,6 +2598,31 @@
     }
 
     // GS-style Setup Controls
+    const selGradeEl = document.getElementById('selGrade');
+    if (selGradeEl) selGradeEl.addEventListener('change', e => {
+      state.grade = e.target.value;
+      state.period = 'all';
+      state.selectedUnits.clear();
+      saveGradeTerm();
+      renderSetup();
+    });
+    const selTermEl = document.getElementById('selTerm');
+    if (selTermEl) selTermEl.addEventListener('change', e => {
+      state.term = e.target.value;
+      state.period = 'all';
+      state.selectedUnits.clear();
+      saveGradeTerm();
+      renderSetup();
+    });
+    const presetFilterGroupEl = document.getElementById('presetFilterGroup');
+    if (presetFilterGroupEl) {
+      presetFilterGroupEl.querySelectorAll('button[data-pfilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.presetFilter = btn.dataset.pfilter;
+          renderPresets();
+        });
+      });
+    }
     const selPeriodEl = document.getElementById('selPeriod');
     if (selPeriodEl) selPeriodEl.addEventListener('change', e => {
       state.period = e.target.value;

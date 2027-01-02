@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const BUDGET = {
   appTotalKB: 840,       // HTML + JS + CSS + SW + Manifest
-  dataTotalKB: 1350,     // data/*.js 全部題庫（含補齊後的 393 題英文解析）
+  dataTotalKB: 1650,     // data/*.js 全部題庫（含五上補強、五下、六年級與 8 份數學模擬試卷）
   singleAppFileKB: 200,  // 單一應用檔上限
   singleDataFileKB: 320  // 單一題庫檔上限
 };
